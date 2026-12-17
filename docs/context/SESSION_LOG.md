@@ -65,3 +65,25 @@ Verification performed: ...
   next checkpoint).
 - **Verification performed:** `scripts/check_docs.py` green before commit;
   push verification after commit.
+
+### S-001 / Stage C — design research and design system
+
+- **Work completed:** reference audit of Pump.fun (public web app, patterns
+  P1–P6) and the FOMO app (fomo.family, patterns F1–F5) with an explicit
+  honesty log of inaccessible surfaces; design philosophy; proposed visual
+  identity (semantic colour tokens, type scale, iconography); design system
+  plan (token architecture + 13-component inventory); information
+  architecture (17-screen inventory, sitemap, depth rules); navigation
+  specification (4 tabs + central add); interaction specification; 
+  accessibility commitments and test plan; animation guidelines.
+- **Documents changed:** all of `docs/design/`, plus checkpoint updates to
+  `PROJECT_STATE.md`, `CHANGELOG.md`, `scripts/check_docs.py`.
+- **Decisions made:** none new (design proposals remain pending owner
+  sign-off — OQ-08).
+- **Research performed:** design research consolidated from SRC-001/002/003
+  (already opened in Stage A); no new sources.
+- **Problems encountered:** none.
+- **Commits created:** `docs: document UI UX research and design system`
+  (hash recorded at the next checkpoint).
+- **Verification performed:** `scripts/check_docs.py` green before commit;
+  push verification after commit.

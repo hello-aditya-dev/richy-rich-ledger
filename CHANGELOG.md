@@ -33,3 +33,9 @@ This project's planning documentation tracks versions as
   transfers, recurring entries, analytics, budgeting, reports and exports,
   multi-currency, net worth, savings goals, search and filters, security
   and privacy, and settings.
+- UI/UX research and design direction: reference audit of Pump.fun and the
+  FOMO app (public surfaces only, honesty log for the inaccessible ones),
+  design philosophy, proposed visual identity tokens, design system plan,
+  information architecture with sitemap, navigation specification
+  (4 tabs + central add), interaction specification, accessibility
+  commitments and animation guidelines.

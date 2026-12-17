@@ -70,6 +70,15 @@ REQUIRED_FILES = [
     "docs/features/SEARCH_AND_FILTERS.md",
     "docs/features/SECURITY_AND_PRIVACY.md",
     "docs/features/SETTINGS.md",
+    "docs/design/DESIGN_PHILOSOPHY.md",
+    "docs/design/DESIGN_REFERENCE_AUDIT.md",
+    "docs/design/VISUAL_IDENTITY.md",
+    "docs/design/DESIGN_SYSTEM_PLAN.md",
+    "docs/design/INFORMATION_ARCHITECTURE.md",
+    "docs/design/NAVIGATION_SPECIFICATION.md",
+    "docs/design/INTERACTION_SPECIFICATION.md",
+    "docs/design/ACCESSIBILITY.md",
+    "docs/design/ANIMATION_GUIDELINES.md",
 ]
 
 SECRET_PATTERNS = [

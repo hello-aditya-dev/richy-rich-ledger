@@ -15,8 +15,8 @@
 | --- | --- | --- |
 | A | Access, repository, context infrastructure | Complete |
 | B | Product specification (`docs/product/`, `docs/features/`) | Complete |
-| C | Design research and design system (`docs/design/`) | In progress (next) |
-| D | Technical architecture and accounting engine (`docs/architecture/`) | Not started |
+| C | Design research and design system (`docs/design/`) | Complete |
+| D | Technical architecture and accounting engine (`docs/architecture/`) | In progress (next) |
 | E | Engineering and business planning (`docs/engineering/`, `docs/business/`) | Not started |
 | F | Full repository audit and final handoff | Not started |
 
@@ -42,16 +42,19 @@
   competitor analysis, feature catalogue, MVP scope with release gates,
   13-phase roadmap with dependency graph, success metrics — plus 16
   per-feature specifications in `docs/features/`.
+- [x] Stage C: design research and design system — reference audit
+  (Pump.fun + fomo.family, honest about inaccessible surfaces), design
+  philosophy, visual identity tokens, design system plan, information
+  architecture with sitemap, navigation, interaction, accessibility and
+  animation guidelines.
 
 ## Incomplete tasks (highest first)
 
-1. Stage C: design research (FOMO/Pump.fun audit) and design system
-   documents in `docs/design/`.
-2. Stage D: architecture set, including the accounting engine specification
+1. Stage D: architecture set, including the accounting engine specification
    with the mandatory worked examples.
-3. Stage E: engineering standards, testing strategy, APK distribution plan,
+2. Stage E: engineering standards, testing strategy, APK distribution plan,
    business and monetisation documents.
-4. Stage F: full audit, link checks, final state and handoff update.
+3. Stage F: full audit, link checks, final state and handoff update.
 
 ## Approved decisions
 
@@ -89,11 +92,13 @@ offline-first sync posture, D-012 categories-as-accounts — see
 
 ## Exact next actions
 
-1. Execute Stage C (design research and design system): the nine
-   `docs/design/` documents, led by the reference audit of Pump.fun and the
-   FOMO app; commit `docs: document UI UX research and design system`.
-2. Then Stage D (architecture; two commits), Stage E (two commits), and
-   the Stage F audit — see `HANDOFF.md` § 12 for the exact sequence.
+1. Execute Stage D (technical architecture): the twelve
+   `docs/architecture/` documents, led by the accounting engine
+   specification with all worked examples; commits
+   `docs: define technical architecture` and
+   `docs: design accounting engine and transaction lifecycle`.
+2. Then Stage E (engineering + business, two commits), and the Stage F
+   audit — see `HANDOFF.md` § 12.
 3. Owner answers the pending decisions in
    `docs/context/PENDING_DECISIONS.md` (framework, licence, pricing,
    FOMO identity) to close Phase 1.
