@@ -320,3 +320,18 @@ passed; measurement methodology is documented in ADR-0001.
    (DATABASE_SCHEMA.md) with migration tests, the atomic repository
    (kill-mid-write), and derived queries parity (property: query
    results == domain-computed values).
+
+### S-003 addendum — Track 1 begun: tasks 1.1 and 1.6 complete
+
+- **1.1 Money type** (`ecdde16`): minor units + per-currency exponent
+  (JPY=0, BHD/KWD=3 in the test matrix), lakh/western formatting, checked
+  overflow arithmetic, typed CurrencyMismatch. 10 tests green.
+- **1.6 SQLDelight schema v0.2** (`102764c`): the full schema in
+  SQLDelight (sqlite-3.35 dialect) — 16 tables, v_posted_posting view,
+  INV-7 posting-immutability triggers, exactly-once recurring run-book,
+  contentless FTS5 index. 11 tests against real in-memory SQLite (UNIQUE
+  idempotency/guid/reverses constraints, trigger enforcement, CHECKs,
+  balance sums, run-book, FTS). `verifyMigrations` enabled; v0.2 is
+  schema version 1 — every future change ships a forward .sqm migration.
+- Next in strict order: 1.7 atomic repository (idempotency, kill-mid-write
+  integration tests) then 1.8 derived-queries parity.

@@ -82,10 +82,9 @@ ratification still invited.
 ## Exact next actions
 
 1. **Next session:** continue Track 1 in strict order
-   (`docs/context/IMPLEMENTATION_BACKLOG.md`): 1.1 Money type
-   (per-currency exponent, JPY=0/BHD=3, overflow guards) → 1.2/1.3/1.4/1.5
-   (largely satisfied by the ported engine — formalise against the
-   backlog's criteria) → 1.6 SQLDelight schema v0.2 + migrations →
+   (`docs/context/IMPLEMENTATION_BACKLOG.md`). **Done this session:** 1.1
+   Money type (`ecdde16`) and 1.6 the SQLDelight schema v0.2 (`102764c`).
+   **Next:** →
    1.7 atomic repository (idempotency, posting immutability,
    kill-mid-write tests) → 1.8 derived queries parity. Gate 1: the full
    E1–E33 suite green in core:domain CI (already green — keep it so).
