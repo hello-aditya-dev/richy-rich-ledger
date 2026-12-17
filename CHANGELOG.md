@@ -65,3 +65,7 @@ This project's planning documentation tracks versions as
   channels, phased launch plan, customer acquisition funnel, support
   strategy, and India legal/compliance research (DPDP Act 2023 and
   DPDP Rules 2025, notified 14 Nov 2025, enforcement 14 May 2027).
+- Stage F audit: final audit report (`docs/context/FINAL_AUDIT.md`)
+  verifying the directive's quality checklist against actual contents;
+  full-history secret scan; GitHub API verification of every commit's
+  authorship; final state, handoff, session log and priorities updated.

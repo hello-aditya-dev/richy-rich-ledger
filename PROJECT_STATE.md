@@ -5,9 +5,9 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-17 (session S-001)
+- **Snapshot date:** 2026-12-17 (session S-001, all stages complete)
 - **Repository:** https://github.com/hello-aditya-dev/richy-rich-ledger (public, branch `main`)
-- **Overall phase:** Phase 0 — repository and planning infrastructure
+- **Overall phase:** Phase 0 — repository and planning infrastructure — **complete** (see `docs/context/FINAL_AUDIT.md`); awaiting owner decisions for Phase 1 closure
 
 ## Session S-001 progress (foundation directive)
 
@@ -18,7 +18,9 @@
 | C | Design research and design system (`docs/design/`) | Complete |
 | D | Technical architecture and accounting engine (`docs/architecture/`) | Complete |
 | E | Engineering and business planning (`docs/engineering/`, `docs/business/`) | Complete |
-| F | Full repository audit and final handoff | In progress (next) |
+| F | Full repository audit and final handoff | Complete |
+
+All six stages of the foundation directive are complete (session S-001).
 
 ## Completed tasks
 
@@ -64,9 +66,14 @@
 
 ## Incomplete tasks (highest first)
 
-1. Stage F: full audit — run the documentation checker, verify internal
-   links and consistency, verify all commits and authorship, update the
-   final state and handoff.
+No directive stages remain. The outstanding items are owner inputs:
+
+1. Owner decisions in `docs/context/PENDING_DECISIONS.md` — FOMO identity
+   confirmation, framework approval (D-007), licence (D-004), pricing
+   validation approach (D-010), implementation start authorisation.
+2. Willingness-to-pay validation with real users (post-beta).
+3. Professional legal review before commercial launch (OQ-07).
+4. Visual-identity mockup sign-off (OQ-08) during Phase 2.
 
 ## Approved decisions
 
@@ -102,12 +109,24 @@ offline-first sync posture, D-012 categories-as-accounts — see
   commit"). The remote `main` HEAD is always the authoritative baseline —
   verify with `git ls-remote`.
 
+## Latest verified repository commit
+
+All eight stage commits were verified after their pushes; the full table
+is in `HANDOFF.md` § 10. The session's final commit is
+`docs: final audit, update project handoff`. Always verify the remote
+HEAD directly:
+
+```sh
+git ls-remote https://github.com/hello-aditya-dev/richy-rich-ledger.git main
+```
+
 ## Exact next actions
 
-1. Stage F audit: `python scripts/check_docs.py`, consistency review
-   (decisions, feature tiers, requirements IDs), update `HANDOFF.md`,
-   `docs/context/SESSION_LOG.md` and this file with final verified
-   commits; final commit `docs: final audit, update project handoff`.
-2. Owner answers the pending decisions in
-   `docs/context/PENDING_DECISIONS.md` (framework, licence, pricing,
-   FOMO identity) to close Phase 1.
+1. **Owner:** answer `docs/context/PENDING_DECISIONS.md` (FOMO identity,
+   framework, licence, pricing, implementation start) and rotate the
+   GitHub token used during S-001.
+2. **Next session:** execute `docs/context/CONTEXT_RECOVERY.md`, record
+   the owner's answers in `DECISIONS.md`, close Phase 1, then begin
+   Phase 2 (design mockups) per `docs/product/PRODUCT_ROADMAP.md`.
+3. Implementation work starts only with explicit owner authorisation and
+   a new development repository (D-002).

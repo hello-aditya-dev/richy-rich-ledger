@@ -41,6 +41,7 @@ REQUIRED_FILES = [
     "docs/context/PENDING_DECISIONS.md",
     "docs/context/NEXT_CHAT_INSTRUCTIONS.md",
     "docs/context/CHAT_STARTER_PROMPT.md",
+    "docs/context/FINAL_AUDIT.md",
     "docs/research/RESEARCH_INDEX.md",
     "docs/research/SOURCE_REGISTER.md",
     "docs/research/OPEN_QUESTIONS.md",

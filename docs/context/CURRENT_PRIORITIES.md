@@ -4,50 +4,44 @@
 > `docs/context/PENDING_DECISIONS.md` — nothing listed as "owner decision"
 > there may be decided by an agent.
 
-## 1 — Complete the foundation directive (session S-001)
+## 1 — Owner decisions (unlock Phase 1)
 
-Ordered by stage; each stage ends with a verified commit:
+From `docs/context/PENDING_DECISIONS.md`, in impact order:
 
-1. **Stage B:** product specification — `docs/product/` (vision,
-   requirements, audience, personas, journeys, competitor analysis), then
-   feature catalogue, MVP scope, roadmap, success metrics and the 16
-   per-feature documents in `docs/features/`.
-2. **Stage C:** design research and design system — `docs/design/`
-   (reference audit of Pump.fun and FOMO, philosophy, visual identity,
-   design system plan, information architecture, navigation, interaction,
-   accessibility, animation).
-3. **Stage D:** architecture — `docs/architecture/` (system, technology
-   decisions, data architecture, database schema, accounting engine with the
-   mandatory worked examples, transaction lifecycle, offline-first, backup,
-   security, synchronisation, API, application structure).
-4. **Stage E:** engineering and business — `docs/engineering/` and
-   `docs/business/`.
-5. **Stage F:** full audit — run `python scripts/check_docs.py`, fix every
-   issue, verify internal links and consistency, update the context files,
-   final verified commit.
-
-## 2 — Owner decisions that unlock the next phase
-
-Answer the questions in `docs/context/PENDING_DECISIONS.md`:
-
-1. Confirm the FOMO reference identity (`fomo.family`?).
-2. Approve or reject the framework recommendation (D-007).
-3. Licence position (D-004).
+1. Confirm the FOMO reference identity (`fomo.family`?) — affects the
+   design audit's final wording.
+2. Approve or reject the framework recommendation: Kotlin + Jetpack
+   Compose (D-007) — gates the entire implementation sequence.
+3. Licence position (D-004) — recommended: remain all-rights-reserved.
 4. Pricing validation approach (D-010).
+5. Authorise when implementation starts (pending decision 5).
 
-## 3 — After approvals (Phase 1 → Phase 2 preview)
+## 2 — Next session work (once decisions are recorded)
 
-- Convert `docs/engineering/IMPLEMENTATION_SEQUENCE.md` into the concrete
-  build plan for the accounting engine core.
-- Validate the design direction with static mockups before writing UI code.
-- Set up the future development repository and CI (separate from this
-  planning repository).
+1. Execute `docs/context/CONTEXT_RECOVERY.md`; record the owner's answers
+   in `DECISIONS.md`; update this file, `PROJECT_STATE.md` and
+   `HANDOFF.md`; commit, push, verify. Phase 1 closes.
+2. Phase 2 (design): high-fidelity mockups of the five key screens in
+   both themes from `../design/VISUAL_IDENTITY.md`; contrast audit; owner
+   sign-off on tokens (OQ-08).
+3. Phase 3 preparation: create the development repository (separate from
+   this planning repository) and seed it per
+   `../engineering/DEVELOPMENT_PREREQUISITES.md` and
+   `../engineering/IMPLEMENTATION_SEQUENCE.md` — the worked-example test
+   suite (`../architecture/ACCOUNTING_ENGINE.md` § 9) comes first.
+
+## 3 — Post-beta (later, in order)
+
+1. Willingness-to-pay validation with real users (no invented numbers —
+   `../business/PRICING_STRATEGY.md` § 3).
+2. Professional legal review before any commercial launch (OQ-07).
+3. Cloud-sync feasibility assessment if demand appears (D-011 gate).
 
 ## Not priorities now (do not start)
 
-- Any application implementation — prohibited until the owner authorises
-  the implementation phase (D-002).
-- Domain purchase, paid services, Play Store registration — all require
-  explicit owner permission and budget.
+- Any application implementation — requires explicit owner authorisation
+  and a development repository (D-002).
+- Domain purchase, paid services, Play Store registration — explicit
+  owner permission and budget required.
 - Cloud synchronisation infrastructure — future capability, separate
   assessment.

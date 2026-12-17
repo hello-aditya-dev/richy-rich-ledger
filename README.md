@@ -60,14 +60,14 @@ The repository is the single source of truth; never rely on chat history.
 
 | Area | Documents |
 | --- | --- |
-| Product | `docs/product/` — vision, requirements, audience, personas, journeys, feature catalogue, MVP scope, roadmap, success metrics, competitor analysis |
-| Design | `docs/design/` — philosophy, reference audit, visual identity, design system plan, information architecture, navigation, interaction, accessibility, animation |
-| Architecture | `docs/architecture/` — system architecture, technology decisions, data architecture, database schema, accounting engine, transaction lifecycle, offline-first, backup, security, sync, API, application structure |
-| Features | `docs/features/` — per-feature specifications (dashboard, accounts, transactions, ledger, budgets, analytics, …) |
-| Engineering | `docs/engineering/` — prerequisites, implementation sequence, coding standards, testing, performance, release engineering, APK distribution, troubleshooting |
-| Business | `docs/business/` — business model, monetisation, pricing, go-to-market, launch, acquisition, support, legal |
+| Product | [`docs/product/`](docs/product/PRODUCT_VISION.md) — vision, requirements, audience, personas, journeys, feature catalogue, MVP scope, roadmap, success metrics, competitor analysis |
+| Design | [`docs/design/`](docs/design/DESIGN_PHILOSOPHY.md) — philosophy, reference audit, visual identity, design system plan, information architecture, navigation, interaction, accessibility, animation |
+| Architecture | [`docs/architecture/`](docs/architecture/SYSTEM_ARCHITECTURE.md) — system architecture, technology decisions, data architecture, database schema, accounting engine, transaction lifecycle, offline-first, backup, security, sync, API, application structure |
+| Features | [`docs/features/`](docs/features/DASHBOARD.md) — per-feature specifications (dashboard, accounts, transactions, ledger, budgets, analytics, …) |
+| Engineering | [`docs/engineering/`](docs/engineering/DEVELOPMENT_PREREQUISITES.md) — prerequisites, implementation sequence, coding standards, testing, performance, release engineering, APK distribution, troubleshooting |
+| Business | [`docs/business/`](docs/business/BUSINESS_MODEL.md) — business model, monetisation, pricing, go-to-market, launch, acquisition, support, legal |
 | Research | [`docs/research/RESEARCH_INDEX.md`](docs/research/RESEARCH_INDEX.md) — research index, source register, open questions |
-| Context | [`docs/context/SESSION_LOG.md`](docs/context/SESSION_LOG.md) — session log, context recovery, current priorities, pending decisions, next-chat instructions, chat starter prompt |
+| Context | [`docs/context/SESSION_LOG.md`](docs/context/SESSION_LOG.md) — session log, context recovery, current priorities, pending decisions, next-chat instructions, chat starter prompt, final audit |
 
 ## Product principles
 

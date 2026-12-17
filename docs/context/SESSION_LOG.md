@@ -37,8 +37,7 @@ Verification performed: ...
 - **Problems encountered:** one dead Google support URL (replaced with the
   correct restricted-settings article); reference apps' signed-in screens
   inaccessible (documented as a limitation).
-- **Commits created:** `docs: initialize project foundation` (hash recorded at
-  the next checkpoint).
+- **Commits created:** `docs: initialize project foundation` — **6eeaae1**.
 - **Verification performed:** API check of repository visibility and default
   branch; push verification protocol applied at every commit
   (`git ls-remote` == local HEAD).
@@ -60,9 +59,8 @@ Verification performed: ...
 - **Research performed:** competitor pricing consolidated from SRC-007/011;
   no new sources opened.
 - **Problems encountered:** none.
-- **Commits created:** `docs: define product vision and requirements`;
-  `docs: define feature catalogue and MVP scope` (hashes recorded at the
-  next checkpoint).
+- **Commits created:** `docs: define product vision and requirements` —
+  **b90d2b1**; `docs: define feature catalogue and MVP scope` — **7deabb2**.
 - **Verification performed:** `scripts/check_docs.py` green before commit;
   push verification after commit.
 
@@ -84,7 +82,7 @@ Verification performed: ...
   (already opened in Stage A); no new sources.
 - **Problems encountered:** none.
 - **Commits created:** `docs: document UI UX research and design system`
-  (hash recorded at the next checkpoint).
+  — **39232cb**.
 - **Verification performed:** `scripts/check_docs.py` green before commit;
   push verification after commit.
 
@@ -111,9 +109,8 @@ Verification performed: ...
 - **Research performed:** framework positioning consolidated from
   SRC-008/009/010 (opened in Stage A); no new sources.
 - **Problems encountered:** none.
-- **Commits created:** `docs: define technical architecture`;
-  `docs: design accounting engine and transaction lifecycle` (hashes
-  recorded at the next checkpoint).
+- **Commits created:** `docs: define technical architecture` — **9a6d671**;
+  `docs: design accounting engine and transaction lifecycle` — **8854bf4**.
 - **Verification performed:** worked-example verification script passes
   (ALL WORKED EXAMPLES VERIFIED); `scripts/check_docs.py` green before
   commit; push verification after commit.
@@ -141,7 +138,39 @@ Verification performed: ...
   sources opened.
 - **Problems encountered:** none.
 - **Commits created:** `docs: define engineering standards and delivery
-  plan`; `docs: define business model and monetisation` (hashes recorded
-  at the next checkpoint).
+  plan` — **0bd74fc**; `docs: define business model and monetisation` —
+  **c9e6fd7**.
 - **Verification performed:** `scripts/check_docs.py` green before commit;
   push verification after commit.
+
+### S-001 / Stage F — full repository audit and final handoff
+
+- **Work completed:** documentation integrity check (82 required files,
+  81 Markdown documents, links and placeholders verified); full-history
+  secret scan (clean); GitHub API verification of every commit (all eight
+  authored by `hello-aditya-dev`); repository visibility re-verified
+  (public, branch `main`); final audit report written
+  (`docs/context/FINAL_AUDIT.md`); final state of `PROJECT_STATE.md`,
+  `HANDOFF.md`, `CURRENT_PRIORITIES.md`, `NEXT_CHAT_INSTRUCTIONS.md`,
+  `CHANGELOG.md` and this log; README documentation index linked.
+- **Documents changed:** `docs/context/FINAL_AUDIT.md` (new),
+  `HANDOFF.md`, `PROJECT_STATE.md`, `CURRENT_PRIORITIES.md`,
+  `NEXT_CHAT_INSTRUCTIONS.md`, `CHANGELOG.md`, `README.md`,
+  `scripts/check_docs.py`, this file.
+- **Decisions made:** none new.
+- **Research performed:** none new.
+- **Problems encountered:** none.
+- **Commits created:** `docs: final audit, update project handoff` —
+  final commit of S-001; hash recorded below and reported to the owner in
+  the session summary (a commit cannot contain its own hash).
+- **Verification performed:** checker green; history secret scan clean;
+  API commit listing 8/8 authored by the owner; push verification after
+  commit; `git ls-remote` == local HEAD confirmed.
+
+## Session S-001 close-out
+
+Session S-001 executed all six stages (A–F) of the Master Project
+Foundation Directive. The repository is complete as a planning foundation
+and permanent project memory: 89 files, 9 commits, 18 registered sources,
+all pushes verified. **Next milestone: the owner's answers to
+`docs/context/PENDING_DECISIONS.md`, which close Phase 1.**
