@@ -41,7 +41,29 @@
   plain-language "what we will never ask for" copy
   (`../business/SUPPORT_STRATEGY.md` FAQ).
 
-## 4. Signing (never commit keys)
+## 4. Application identity and versioning
+
+- **Application ID (package name): permanent after first install** —
+  changing it orphans every installed copy. Recommendation (owner may
+  substitute at Phase 3 day 1, never after): `io.github.helloadityadev.richyrich`
+  (the GitHub-namespaced convention, valid for a project without a
+  purchased domain; dashes in the username are dropped because Java
+  package segments allow only letters, digits and underscores).
+  Alternative if the owner prefers the future website's domain:
+  `app.richyrich.ledger` — but that presumes eventual ownership of
+  `richyrich.app` or similar, so it must not be chosen casually.
+- **Versioning:** SemVer for public naming + a monotonically increasing
+  integer `versionCode` (never reused, never decremented — Android
+  refuses downgrades over an installed app). Data-model changes bump at
+  least MINOR and pair with migration notes
+  (`../engineering/RELEASE_ENGINEERING.md`).
+- **Signing-key ownership:** the key that signs the first public APK is
+  the app's identity forever — losing it means users cannot update; it
+  is generated once in CI secret storage with an **offline owner-held
+  backup** (encrypted drive and/or print in a safe). Never in any
+  repository.
+
+## 5. Signing (never commit keys)
 
 - Release signing (v2/v3/v4 schemes) in CI only; the keystore is generated
   once, stored in CI secret storage, with an **offline backup** (owner-held,
@@ -51,7 +73,7 @@
   `.keystore` files or passwords; secret scanning with push protection is
   enabled (Stage A).
 
-## 5. Update mechanism (design constraints)
+## 6. Update mechanism (design constraints)
 
 - The app **declares no INTERNET permission** (Option A,
   `OFFLINE_FIRST_ARCHITECTURE.md`), so it cannot fetch anything itself.
@@ -69,21 +91,21 @@
   (`RELEASE_ENGINEERING.md` § 5) — and the help page says plainly that
   uninstalling keeps data only via backups.
 
-## 6. Upgrade compatibility (data protection during updates)
+## 7. Upgrade compatibility (data protection during updates)
 
 - Database migrations forward-only and tested from every version;
   update-install test on the full device matrix is a release gate.
 - Encrypted backups are the user's safety net; the updater nudges a fresh
   backup before major upgrades.
 
-## 7. Website hosting options (Phase 11 decision)
+## 8. Website hosting options (Phase 11 decision)
 
 Static site on free/cheap static hosting (GitHub Pages initially, custom
 domain later when the owner approves purchases); the download itself can
 link to GitHub Releases assets (free bandwidth, SRC-005) or website-hosted
 files. Decision deferred to Phase 11 — no purchases in the planning phase.
 
-## 8. Acceptance criteria (when implemented)
+## 9. Acceptance criteria (when implemented)
 
 1. A user with no technical background installs, updates and restores,
    guided only by the help page (task test).

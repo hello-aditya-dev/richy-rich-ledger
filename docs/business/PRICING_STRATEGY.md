@@ -52,8 +52,13 @@ actually learn them:
 - Existing subscribers' terms are honoured (price rises apply to new
   subscriptions; grandfathering is the default policy).
 - The guarantees (`MONETISATION.md` § 1) are never traded for revenue.
-- Payment costs (Razorpay ~2.36% effective — SRC-006) must be modelled
-  into any price change.
+- Payment costs are mechanically verified: Razorpay 2% + 18% GST on the
+  fee = **₹11.78 on ₹499 (₹487.22 net) and ₹23.58 on ₹999 (₹975.42 net),
+  an effective 2.36%** — recomputed in
+  `../../scripts/verification/business_economics.py` (Phase 0.1); any
+  price change re-runs that arithmetic. The zero-server cost structure
+  (static site + gateway + serverless licence signer) absorbs this
+  without change: the fees do not alter the hypotheses' viability.
 
 ## 5. What this is not
 

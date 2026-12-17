@@ -52,9 +52,10 @@ until launch**; the table exists to show the *shape* of the business.
 | Base | Community-led growth via design/product quality evangelists | Retention D30 ≥ 25% (hypothesis) |
 | Upside | A public endorsement moment (indie/product communities) | Treat as luck, not plan |
 
-At ₹499/year: 200 Pro subscribers ≈ ₹99,800/year revenue (before ~2.36%
-payment costs — SRC-006: 2% + GST on fee). The first milestone per the
-directive is **the first paying customers**, not scale.
+At ₹499/year: 200 Pro subscribers ≈ ₹99,800/year gross, **≈ ₹97,444/year
+net of payment costs** (2% + 18% GST on the fee — mechanically verified in
+`../../scripts/verification/business_economics.py`, SRC-006). The first
+milestone per the directive is **the first paying customers**, not scale.
 
 ## 5. Retention and conversion principles
 

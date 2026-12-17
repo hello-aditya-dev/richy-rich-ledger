@@ -189,9 +189,12 @@ app lock, encrypted backups, privacy-by-design, DPDP Act 2023 alignment
 
 Full citations: `docs/research/SOURCE_REGISTER.md`.
 
-- India's DPDP Rules 2025 were notified on 14 Nov 2025; substantive
-  provisions of the DPDP Act take effect 14 May 2027 — compliance planning
-  must land before commercial launch (SRC-012/013/014).
+- India's DPDP Rules 2025 were notified in mid-November 2025, and
+  commencement is **phased** (re-verified Phase 0.1, SRC-020..022):
+  Consent Manager registration (Rule 4) has applied since 13 November
+  2026; the main operating duties (notice, security, breach reporting,
+  retention) commence mid-May 2027 — compliance planning must land before
+  the website/payments launch.
 - Walnut was folded into Axio and the brand now focuses on credit; the
   automatic-SMS tracking category has largely collapsed in India (SRC-017).
 - Competitor pricing (India, Nov 2026): Money Manager ₹1,799/year, Fold
