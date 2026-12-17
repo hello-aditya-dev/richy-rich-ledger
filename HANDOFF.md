@@ -81,21 +81,26 @@ this file, `PROJECT_STATE.md`, `SESSION_LOG.md` (S-004),
 
 ### 5. Unfinished tasks (exact next actions)
 
-1. **UI/UX reference audit** (continuation directive §7.1): research the
-   listed Compose references (Jetsnack/Reply/NowInAndroid, expense
-   trackers with privacy audits) plus a broader search — ≥25 repos
-   scanned, ≥8 shortlisted, ≥5 deep-inspected at pinned SHAs → write
-   `docs/research/UI_UX_REFERENCE_AUDIT.md` here. Distinguish official
-   references, design inspiration and finance-domain references; licence
-   notes; what must not be copied.
-2. **Richy Rich design system** (§7.3): `core:designsystem` module —
-   semantic light/dark tokens, typography scale with tabular numerals,
-   spacing/shape/elevation, motion rules, component catalogue with
-   multi-state previews. Tokens marked as proposals.
-3. **Track 2** (§8): app shell + the four-tab navigation + hero add,
-   Hilt wiring, app lock (PIN/pattern/BiometricPrompt), encrypted DB
-   decision + Argon2id calibration ADR, RICHY-BACKUP v1, settings +
-   base-currency setup, no-network enforcement (already active in CI).
+**DONE since the section above was first written** (S-004 continued):
+the UI/UX reference audit is complete
+(`docs/research/UI_UX_REFERENCE_AUDIT.md`, `7d8f0f5`) and the design
+system's first increment is live (dev `1c387c9`: core:designsystem
+tokens + theme + RR components, 4 token tests, app shell themed).
+
+1. **Track 2, task 2.1 — THE EXACT NEXT TASK:** app shell + navigation
+   in the dev repo's `app` module: the documented four-tab structure +
+   central hero add action, Hilt wiring at the app level only,
+   view-model state survival, design tokens applied to the shell
+   (bottom bar, FAB, tab transitions inside the ≤350 ms motion
+   envelope). Acceptance: navigation smoke test, light/dark render,
+   CI green.
+2. **Track 2.2+:** app lock (PIN/pattern + BiometricPrompt +
+   FLAG_SECURE), encryption-spike ADR + Argon2id calibration,
+   RICHY-BACKUP v1 container + round-trip tests, settings +
+   base-currency setup (E8), the no-network enforcement is already
+   active in CI.
+3. **Track 3 P0 journeys** after Track 2 (accounts → entry flow →
+   ledger → search → dashboard → recurring → CSV export).
 
 ### 6. Owner actions outstanding
 
@@ -107,9 +112,8 @@ available (methodology in dev ADR-0001).
 ### 7. Last verified commits
 
 **Development repository** (all pushed, remote-verified):
-`275ceaf` (CI repair) → `2779b12` (validation gap-closers) →
-`40ecdaf` (1.7+1.8, Gate 1) → `db3df93` (ADR CI confirmation).
-CI green: `50157413378` on `275ceaf`, green on `2779b12`;
-`40ecdaf`/`db3df93` follow the same pipeline — verify the newest run
-before building on them.
+`275ceaf` (CI repair) → `2779b12` (gap-closers) → `40ecdaf` (1.7+1.8,
+Gate 1) → `db3df93` (ADR CI confirmation) → `1c387c9` (design system).
+CI green on ALL FIVE: runs 50157413378, 50157798620, 50159380762,
+50159419313, 50162153079.
 **Planning repository:** this session's checkpoint commit (this push).

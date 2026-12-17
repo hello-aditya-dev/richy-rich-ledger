@@ -415,3 +415,40 @@ CI run `50157413378` green (all three jobs).
 **Gate 1: passed** (with the two hardware-only measures explicitly open).
 Track 2 (app shell, lock, backup, settings) and the design system are
 next; S-004 continues into that work.
+
+### S-004 addendum — design research, the design system, session close-out
+
+- **UI/UX reference audit** (continuation §7.1) —
+  `docs/research/UI_UX_REFERENCE_AUDIT.md`: 37 repositories scanned via
+  the live GitHub API; 6 deep-inspected at pinned commit SHAs
+  (nowinandroid `2982e63c`, nkuppan/expensemanager `4b85a308`,
+  Finance-Manager `db207de3`, Expenso `0b495c97`, perako `3c8b13d5`,
+  Compose-Expense `d2171949`) — manifests audited for permissions,
+  catalogues for telemetry/network, design-system inventories mapped.
+  Transferable patterns: nowinandroid's core:designsystem module shape,
+  token screenshot galleries (nkuppan), token unit tests
+  (Finance-Manager), Expenso's permissionless posture. Rejected:
+  Firebase/INTERNET stacks, GPL-3 licences, wrong-platform noise.
+- **The Richy Rich design system** (dev `1c387c9`): `core:designsystem`
+  — proposal-status tokens (rich ink + gold + spring mint; light+dark),
+  tabular-figure money typography, 4dp spacing grid, motion envelope
+  (≤350 ms, no shaders in MVP), `RichyRichTheme` entry point, RR
+  components (RRAmount/RRCard/RRPrimaryButton/RRBalancePill) with
+  light/dark previews, 4 token-discipline tests. The app shell now
+  themes with it.
+- **CI chain at close-out:** five consecutive green runs —
+  `50157413378` (275ceaf), `50157798620` (2779b12), `50159380762`
+  (40ecdaf), `50159419313` (db3df93), `50162153079` (1c387c9).
+- **Session totals:** dev repo 102764c → 1c387c9 (7 commits, all pushed
+  and remote-verified); 93+ tests green across modules (56 domain, 30
+  database, 4 designsystem, 3 app); full `./gradlew build` green; ktlint
+  + detekt clean; Option A manifest audit clean.
+- **Credential hygiene:** all pushes used the one-time-credential
+  discipline (never stored in remote URLs/config/commits, never echoed);
+  the chat-exposed token file was REMOVED from the workspace at session
+  end after the final push. The owner must still rotate the token
+  server-side (agent-verifiable only as "removed locally"; rotation is
+  an owner action).
+- **Not started (next session):** Track 2 app shell/navigation + Hilt,
+  app lock, encrypted-DB ADR, RICHY-BACKUP v1, settings; then Track 3
+  P0 journeys. The device-bound P-06/P-01 measurements remain open.

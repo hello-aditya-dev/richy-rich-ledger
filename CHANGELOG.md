@@ -18,10 +18,20 @@ This project's planning documentation tracks versions as
   1.7/1.8 completion evidence, Gate 1 assessment (passed; two
   hardware-only measurements honestly open).
 
+### Added (S-004 close-out)
+
+- `docs/research/UI_UX_REFERENCE_AUDIT.md`: 37 repositories scanned, 6
+  deep-inspected at pinned SHAs — transferable patterns vs privacy
+  rejections, FOMO/pump.fun quality translation, licence notes.
+- Design system first increment in the dev repo (`1c387c9`):
+  core:designsystem proposal tokens (light/dark), tabular money
+  typography, motion envelope, RR components with previews, 4 token
+  tests; the app shell now themed with it.
+
 ### Changed
 
-- `PROJECT_STATE.md`, `HANDOFF.md`: S-004 snapshot — Gate 1 passed; next
-  actions are the UI/UX reference audit, the design system and Track 2.
+- `PROJECT_STATE.md`, `HANDOFF.md`: S-004 close-out snapshot — next task
+  is Track 2.1 (app shell + navigation + Hilt).
 - `docs/context/IMPLEMENTATION_BACKLOG.md`: Track 1 tasks marked done
   with commit SHAs and test evidence.
 

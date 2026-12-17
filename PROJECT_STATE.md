@@ -6,7 +6,8 @@
 > and fix this file.
 
 - **Snapshot date:** 2026-12-18 (session S-004 — CI repair, Track 1
-  complete, Gate 1 passed; continuing into the design system + Track 2)
+  complete, Gate 1 passed, UI/UX research + design system landed; closed
+  out before Track 2)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
@@ -25,7 +26,9 @@
 | 1.7 atomic repository | Atomic writes, idempotency, typed errors, crash/restart tests | Complete (`40ecdaf`) |
 | 1.8 derived-query parity | Balances/net worth/flows/running vs domain engine | Complete (`40ecdaf`) |
 | Gate 1 | All criteria green; device measures stay open | **Passed** |
-| Design system + Track 2 | In progress (S-004 continues) | See HANDOFF |
+| UI/UX reference audit | 37 scanned, 6 deep at pinned SHAs | Complete (dev docs/research + `7d8f0f5`) |
+| Design system | core:designsystem tokens/theme/components, 4 tests | Complete (`1c387c9`) |
+| Track 2 app shell/lock/backup | not started | Next session (HANDOFF §5) |
 
 ## Verified facts (S-004)
 
