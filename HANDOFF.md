@@ -6,144 +6,110 @@
 > Never write vague instructions like "continue developing the project" —
 > this file names exact files and tasks.
 
-## Session S-003 — 2026-12-17 — Implementation start: Track 0 validation spike
+## Session S-004 — 2026-12-18 — CI repair, Track 1 complete, Gate 1
 
 ### 1. Session objective
 
-Execute the owner's chat directive: begin implementation of the Richy
-Rich Android application following
-`docs/context/IMPLEMENTATION_STARTER_PROMPT.md` verbatim — recover
-context, create the development repository, run the Track 0 validation
-spike, commit and push every meaningful step.
+Execute the owner's continuation directive: recover the live state, repair
+the failing CI (SQLDelight migration verification), audit and complete
+Track 1, verify Gate 1, then continue into the design system and Track 2
+with everything recorded in both repositories.
 
 ### 2. Actual accomplishments
 
-- **Context recovered** (Step 1): full read chain + the harness reproduced
-  locally: 46/46, ALL CHECKS PASSED.
-- **Development repository created:** `hello-aditya-dev/richy-rich-app`
-  (D-017), bootstrapped with CI from the first commit: build + unit
-  tests, ktlint (1.8.0, SHA-256-pinned) + detekt (1.23.8,
-  SHA-256-pinned), and the Option A no-network permission audit job.
-- **The accounting acceptance baseline is live in the dev repo**
-  (backlog 0.3): the Python reference model and the E1–E33 + P01–P12
-  suite are ported to `core:domain` (pure Kotlin, zero Android deps).
-  `HarnessOutputTest` asserts the suite's output is **byte-identical**
-  to a golden file generated from the Python harness; the property
-  tests run on a bit-exact MT19937 port of CPython `random.Random`
-  (parity proven against a Python 3.12 fixture). 48 JUnit tests,
-  0 failures, all commits.
-- **Compose ledger prototype** (backlog 0.2): 10k deterministic rows,
-  perf-shaped (immutable rows, precomputed running balances, stable
-  keys + content type). Release-unsigned APK **0.94 MB** (budget
-  ≤ 25 MB — PASS). Option A verified on the merged manifests: zero
-  network permissions. ADR-0001 records the spike honestly, including
-  the two device-bound measurements that remain open (60 fps scroll
-  P-06; cold start ≤ 2 s P-01) with their exact methodology.
-- All commits pushed and remote-verified; authorship `hello-aditya-dev`
-  throughout.
+- **Baseline recorded** (see SESSION_LOG S-004): both repos at the
+  documented SHAs, Python harness 46/46 reproduced, CI run 50149923673
+  failure diagnosed (missing schema snapshot for verifyMigrations).
+- **CI repaired** (`275ceaf`): added
+  `:core:database:generateSchemaSnapshot` (JavaExec over the test
+  classpath; writes `<version>.db` from SQLDelight's own generated Schema
+  object), committed `core/database/src/main/sqldelight/1.db`,
+  `MigrationBaselineTest` (committed catalog == fresh generation;
+  version pinned). Verification stayed fully enabled. CI green:
+  run `50157413378` (all three jobs).
+- **Track 1.2–1.5 audited** (`docs/audits/TRACK_1_ENGINEERING_AUDIT.md`
+  in this repository; gap-closers in dev `2779b12`): 8 new named tests —
+  wrong-currency rejection, user-category/equity on transfer rejected,
+  reserved-FX allowed, refund-of-reversal/refund rejected, empty entry,
+  rate validation, reversal-target existence.
+- **Track 1.7 atomic repository** (dev `40ecdaf`): `JournalRepository`
+  with one transaction per entry (header+postings+event), typed
+  `RepositoryError` hierarchy, idempotent replay + duplicate-key
+  semantics with the UNIQUE constraint as the cross-connection backstop,
+  no update/delete path, insert+rowid pinned inside transactions. 12
+  tests on real file-backed SQLite: atomicity, rollback on both failure
+  paths, crash-mid-write (connection dropped in an open transaction →
+  journal rollback), restart recovery, two-connection duplicate and
+  conflicting submissions.
+- **Track 1.8 parity** (same commit): accountTotals / netWorthAtBookValue
+  / flowTotals / ledger-with-running-positions; 5 property tests compare
+  every derived value with the pure domain engine over a 120+ entry
+  seeded journal (same-date tie-breaks, transfers, card expenses, void
+  mirror pairs, FX entries) — all equal.
+- **Gate 1: passed** (all criteria green; the two hardware-only Track 0
+  measurements remain explicitly open in dev ADR-0001).
 
-### 3. Files created (development repository)
+### 3. Engineering findings worth keeping
 
-`app/` (prototype screen, theme, manifest — no network permissions),
-`core/domain/` (the engine port + the verification suite),
-`gradle/libs.versions.toml` (pinned stack), `.github/workflows/ci.yml`,
-`config/detekt/detekt.yml`, `.editorconfig`, `docs/adr/0001-validation-spike.md`.
+- SQLDelight 2.4.1 registers no snapshot generator for `verifyMigrations`
+  — the committed `generateSchemaSnapshot` task is now the project's
+  generator; every schema change ships a `.sqm` + a regenerated
+  `<version>.db`.
+- File-backed SQLDelight JDBC drivers pool non-transactional statements
+  across connections: `last_insert_rowid()` outside a transaction
+  returned 0 and produced `account_id=0` postings (SQLite FKs are off by
+  default, so nothing failed loudly). Rule: insert+rowid always inside
+  `transactionWithResult`. Caught by the parity tests, fixed in the
+  repository.
+- LEFT-JOIN aggregate queries widen SQLDelight's inferred column types to
+  Double — money columns must never be inferred as Double; the
+  accountTotals query uses inner joins + a Kotlin merge for zero-activity
+  accounts.
 
-### 4. Files modified (this planning repository)
+### 4. Files created/modified
 
-`PROJECT_STATE.md` (S-003 snapshot), this file,
-`docs/context/SESSION_LOG.md` (S-003 appended), `DECISIONS.md` (D-017),
-`docs/context/PENDING_DECISIONS.md` (item 7 resolved; 2/3 updated),
+**Development repository:** `core/database/.../repo/JournalRepository.kt`,
+`repo/RepositoryErrors.kt`, `GenerateSchemaSnapshot.kt`,
+`MigrationBaselineTest.kt`, `JournalRepositoryTest.kt`,
+`DerivedQueryParityTest.kt`, `1.db`, posting.sq (postingsLedger,
+accountTotals, postingFlowBetween), domain
+`ValidationGateRulesTest.kt`, build files, ADR-0001 addenda.
+**Planning repository:** `docs/audits/TRACK_1_ENGINEERING_AUDIT.md`,
+this file, `PROJECT_STATE.md`, `SESSION_LOG.md` (S-004),
+`docs/context/IMPLEMENTATION_BACKLOG.md` (status evidence),
 `CHANGELOG.md`.
 
-### 5. Research completed
+### 5. Unfinished tasks (exact next actions)
 
-Toolchain verification against live repositories (Gradle/AGP/Kotlin/
-SQLDelight/Compose versions), AGP 9 built-in-Kotlin migration behavior
-(https://developer.android.com/build/releases/agp-9-0-0-release-notes),
-ktlint 1.8 property syntax, Compose-BOM↔compileSdk requirements
-(BOM 2026.12.00 requires ≥ 37.1 → compileSdk 37.2).
+1. **UI/UX reference audit** (continuation directive §7.1): research the
+   listed Compose references (Jetsnack/Reply/NowInAndroid, expense
+   trackers with privacy audits) plus a broader search — ≥25 repos
+   scanned, ≥8 shortlisted, ≥5 deep-inspected at pinned SHAs → write
+   `docs/research/UI_UX_REFERENCE_AUDIT.md` here. Distinguish official
+   references, design inspiration and finance-domain references; licence
+   notes; what must not be copied.
+2. **Richy Rich design system** (§7.3): `core:designsystem` module —
+   semantic light/dark tokens, typography scale with tabular numerals,
+   spacing/shape/elevation, motion rules, component catalogue with
+   multi-state previews. Tokens marked as proposals.
+3. **Track 2** (§8): app shell + the four-tab navigation + hero add,
+   Hilt wiring, app lock (PIN/pattern/BiometricPrompt), encrypted DB
+   decision + Argon2id calibration ADR, RICHY-BACKUP v1, settings +
+   base-currency setup, no-network enforcement (already active in CI).
 
-### 6. Decisions taken
+### 6. Owner actions outstanding
 
-D-017 recorded (implementation start + dev repo naming, owner-directed
-via chat per this register's rules). The stack and Option A network
-posture are implemented as the starter prompt directs; formal
-ratification of D-007/D-014 in the register remains invited.
+Rotate the chat-exposed credential (S-003 token; only the owner can);
+confirm the FOMO reference identity (PENDING-1); formal ratification of
+D-007/D-014; supply reference-hardware measurements for P-06/P-01 when
+available (methodology in dev ADR-0001).
 
-### 7. Problems encountered
+### 7. Last verified commits
 
-- AGP 9 rejects the `org.jetbrains.kotlin.android` plugin (built-in
-  Kotlin); fixed by removing it and pinning KGP 2.5.0 once at the root.
-- Compose BOM 2026.12.00 artifacts require compileSdk ≥ 37.1: now on
-  platform `android-37.2` via `compileSdkMinor`.
-- Two CI iterations for hosted-runner specifics (sdkmanager PATH;
-  detekt CLI does not accept `--fail-fast`). Both fixed and pushed.
-- The 4 GB build sandbox OOM-killed R8 at large daemon heaps; the dev
-  repo's `gradle.properties` is calibrated (-Xmx1536m) and lint-vital is
-  deferred to CI/Track 4 (ADR-0001).
-
-### 8. Verification performed
-
-`:core:domain:test` 48/48; `:app:testDebugUnitTest` 3/3; ktlint +
-detekt clean; `aapt2 dump permissions` on debug and release APKs (no
-network permissions); every push verified (`git ls-remote` == local
-HEAD); remote commit list attributed to `hello-aditya-dev`.
-
-### 9. Unfinished tasks
-
-Track 0's two device measurements (frame budget P-06, cold start P-01)
-— hardware-bound, methodology documented in ADR-0001. Track 1 onward
-not yet started.
-
-### 10. Last verified commits
-
-**Development repository** (`richy-rich-app`, all pushed):
-
-| Commit | Message |
-| --- | --- |
-| `df18274` | chore: bootstrap development repository (backlog task 0.1) |
-| `bf42bc9` | feat(domain): port the double-entry reference model to pure Kotlin |
-| `a5e3a8f` | test(domain): port E1–E33 + P01–P12 — reproduces harness 46/46 exactly |
-| `3bd8fa3` | fix(ci): locate sdkmanager by absolute path on hosted runners |
-| `98281da` | feat(app): Compose ledger-scrolling prototype (backlog task 0.2) + spike ADR |
-| `a4204e2` | fix(ci): drop unsupported --fail-fast flag from the detekt CLI invocation |
-
-**Planning repository:** this session's state-file commit (this push).
-
-### 11. Repository verification status
-
-Both repositories: branch `main`, clean tree at checkpoint, every commit
-authored by `hello-aditya-dev`, no secrets in any commit (credentials
-used only as one-time push credentials, never stored or echoed).
-
-### 12. Next exact actions
-
-**For the next AI session (continue implementation):**
-1. Execute `docs/context/CONTEXT_RECOVERY.md`; verify both remotes match
-   the local HEADs.
-2. Read the development repository's ADR-0001 and the backlog; continue
-   **Track 1 in strict order** — 1.1 `Money` type in `core:domain`
-   (minor units, per-currency exponent, JPY=0/BHD=3, overflow guards),
-   then formalise 1.2–1.5 against the ported engine, then 1.6 the
-   SQLDelight schema v0.2 (this repository's `DATABASE_SCHEMA.md`) with
-   migration tests, 1.7 the atomic repository (idempotency, posting
-   immutability triggers, kill-mid-write integration tests), 1.8 derived
-   queries parity. Small conventional commits; push and remote-verify
-   each; keep the E1–E33 suite green on every commit.
-3. At each milestone, update this repository's `PROJECT_STATE.md`,
-   `HANDOFF.md`, `SESSION_LOG.md`.
-
-**For the owner:**
-1. Revoke/rotate the chat-shared push credential (housekeeping, same
-   rule as S-002).
-2. Confirm the FOMO reference identity (PENDING item 1); ratify D-007
-   and D-014 formally in `DECISIONS.md` when convenient.
-3. When reference hardware is available: run the ADR-0001 measurements
-   (frame budget on 10k-row scroll; cold start) to close Track 0.
-
-### 13. Recommended next-session starting point
-
-The development repository's `docs/adr/0001-validation-spike.md` → this
-repository's `docs/context/IMPLEMENTATION_BACKLOG.md` Track 1 table →
-`docs/architecture/DATABASE_SCHEMA.md` (the schema to build in 1.6).
+**Development repository** (all pushed, remote-verified):
+`275ceaf` (CI repair) → `2779b12` (validation gap-closers) →
+`40ecdaf` (1.7+1.8, Gate 1) → `db3df93` (ADR CI confirmation).
+CI green: `50157413378` on `275ceaf`, green on `2779b12`;
+`40ecdaf`/`db3df93` follow the same pipeline — verify the newest run
+before building on them.
+**Planning repository:** this session's checkpoint commit (this push).

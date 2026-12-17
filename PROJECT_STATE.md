@@ -5,91 +5,72 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-17 (session S-003 — implementation start,
-  Track 0 validation spike, in progress)
+- **Snapshot date:** 2026-12-18 (session S-004 — CI repair, Track 1
+  complete, Gate 1 passed; continuing into the design system + Track 2)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
-  (public, branch `main`) — created this session (D-017); the planning
-  repository remains the permanent project memory and never holds
-  application code.
-- **Overall phase:** Phase 1 (implementation) — **authorised by the owner
-  in chat on 2026-12-17** (pending decision 7 resolved by explicit owner
-  instruction). Track 0 of the implementation backlog is complete except
-  two device-bound measurements; Track 1 is next.
+  (public, branch `main`) — holds all application code, tests, CI and ADRs
+- **Overall phase:** Phase 1 implementation. **Track 0** complete except
+  two hardware-only measurements; **Track 1 complete** (1.1–1.8, evidence
+  in `docs/audits/TRACK_1_ENGINEERING_AUDIT.md`); **Gate 1 passed**.
 
-## Session S-003 progress (implementation start)
+## Session S-004 progress
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| Step 1 | Context recovery, harness reproduction (46/46), environment build-out | Complete |
-| 0.1 | Development repository + CI from first commit | Complete (`df18274`) |
-| 0.3 | E1–E33 + P01–P12 ported to core:domain (pure Kotlin) | Complete — output byte-identical to the Python harness (`a5e3a8f`) |
-| 0.2 | Compose ledger prototype scrolling 10k rows | Prototype complete (`98281da`); frame-budget measurement (P-06) pending reference hardware |
-| 0.4 | APK size + cold start | Size PASS: release-unsigned 0.94 MB (≤ 25 MB); cold start (P-01 ≤ 2 s) pending reference hardware |
-| CI | build+tests, ktlint+detekt (pinned), Option A audit | Active; intermediate failures fixed in-session (`3bd8fa3`, `a4204e2`) |
+| Baseline recovery | Live remote HEADs verified, Python 46/46 reproduced, CI failure diagnosed | Complete |
+| CI repair | SQLDelight migration-verification baseline (`generateSchemaSnapshot` task + committed `1.db`) | Complete (`275ceaf`, CI run 50157413378 green) |
+| 1.2–1.5 audit | Requirement→code→test mapping + 8 gap-closer tests | Complete (`2779b12`) |
+| 1.7 atomic repository | Atomic writes, idempotency, typed errors, crash/restart tests | Complete (`40ecdaf`) |
+| 1.8 derived-query parity | Balances/net worth/flows/running vs domain engine | Complete (`40ecdaf`) |
+| Gate 1 | All criteria green; device measures stay open | **Passed** |
+| Design system + Track 2 | In progress (S-004 continues) | See HANDOFF |
 
-## Implementation facts (established this session)
+## Verified facts (S-004)
 
-- **Toolchain:** Gradle 9.9.4 · AGP 9.5.3 with **built-in Kotlin** (the
-  `org.jetbrains.kotlin.android` plugin is gone; KGP 2.5.0 pinned once at
-  the root build) · SQLDelight 2.4.1 (catalog-pinned, not yet applied —
-  Track 1.6) · Compose BOM 2026.12.00 · **compileSdk 37.2** /
-  targetSdk 37 / minSdk 26 (the Compose BOM artifacts require ≥ 37.1;
-  platform `android-37.2` from the stable channel).
-- **The acceptance baseline is live in CI:** `:core:domain:test` asserts
-  the harness output against a golden file generated from the Python
-  harness, and the property tests run on a bit-exact MT19937 port of
-  CPython's `random.Random` — 48 tests, 0 failures.
-- **Option A verified on the artifact:** the merged debug and release
-  manifests declare zero network permissions (aapt2 audit); the CI
-  no-network job guards the sources.
-- Full details and honest measurement status: `ADR-0001` in the
-  development repository (`docs/adr/0001-validation-spike.md`).
+- CI: all three jobs green on `275ceaf` and `2779b12`
+  (`https://github.com/hello-aditya-dev/richy-rich-app/actions/runs/50157413378`);
+  later commits follow the same pipeline — check the Actions page for the
+  newest run.
+- Dev-repo tests at `40ecdaf`: 56 domain (48 harness + 8 gap-closers) +
+  30 database (11 schema + 2 migration baseline + 12 repository + 5
+  parity) + 3 app = **89 tests, 0 failures**.
+- Full local `./gradlew build` green (includes
+  `verifyMainRichyRichDatabaseMigration`), ktlint + detekt clean.
+- Merged-manifest Option A audit clean (no network permissions).
 
 ## Push status
 
-All session commits in both repositories are pushed and remote-verified
-(`git ls-remote` == local HEAD at each checkpoint). The working
-credential was supplied by the owner in chat and is used only as a
-one-time push credential (never stored in remote URLs, git config,
-files or commits, never echoed in output). Because it was shared in
-plaintext chat, it must be **revoked/rotated once the session's pushes
-are complete** — the same rule the S-002 credential followed.
+All commits in both repositories pushed and remote-verified at each
+checkpoint. Working credential: one-time push use only, chmod-600
+gitignored sandbox file, never in remote URLs/config/commits/logs —
+**exposed in chat during S-003; the owner must rotate it** (owner action
+required; not claimable by an agent).
 
 ## Approved decisions
 
-D-001, D-002 (amended S-002), D-003, D-013 — see `DECISIONS.md`.
-
-## Decisions directed by the owner this session (recorded, ratification invited)
-
-D-017 (implementation start + development repository naming). The owner's
-chat directive also instructed following the starter prompt verbatim,
-which fixes the stack (D-007: Kotlin + Compose, SQLDelight, minSdk 26)
-and the Option A network posture (D-014) for implementation purposes;
-`DECISIONS.md` records these as owner-directed with formal register
-ratification still invited.
+D-001, D-002 (amended), D-003, D-013, and D-017 (owner-directed, S-003).
+D-007/D-014 are implemented as the starter prompt directs; formal
+ratification invited (unchanged).
 
 ## Known problems and blockers
 
-1. **Device measurements pending** (not blockers for Track 1): 60 fps
-   scroll (P-06) and cold start ≤ 2 s (P-01) need reference hardware;
-   methodology documented in ADR-0001.
-2. Two CI iterations were needed for hosted-runner specifics
-   (sdkmanager path; detekt CLI flags) — resolved; watch the next runs
-   to confirm green.
+1. **Owner actions:** rotate the chat-exposed credential; confirm FOMO
+   identity (PENDING-1); formal ratification of D-007/D-014.
+2. **Hardware-only measurements open** (P-06 60 fps / zero jank >32 ms on
+   the 10k-row scroll; P-01 cold start ≤2 s) — methodology in dev-repo
+   ADR-0001; close only with real measurements.
+3. Design-system tokens remain PROPOSALS until the owner reviews the
+   visual direction (per the design plan) — implementation proceeds with
+   the tokens marked as such.
 
 ## Exact next actions
 
-1. **Next session:** continue Track 1 in strict order
-   (`docs/context/IMPLEMENTATION_BACKLOG.md`). **Done this session:** 1.1
-   Money type (`ecdde16`) and 1.6 the SQLDelight schema v0.2 (`102764c`).
-   **Next:** →
-   1.7 atomic repository (idempotency, posting immutability,
-   kill-mid-write tests) → 1.8 derived queries parity. Gate 1: the full
-   E1–E33 suite green in core:domain CI (already green — keep it so).
-2. **Owner (housekeeping):** revoke/rotate the chat-shared credential;
-   confirm the FOMO identity (PENDING-1); ratify D-007/D-014 formally in
-   `DECISIONS.md` when convenient.
-3. Keep updating this repository's state files at every milestone — the
-   repository, not any chat, is the memory.
+1. **Continuation of S-004:** the UI/UX reference audit
+   (`docs/research/UI_UX_REFERENCE_AUDIT.md`) and the Richy Rich design
+   system (core:designsystem: tokens, typography, motion, component
+   catalogue with previews), then Track 2 app shell/navigation, app lock,
+   backup, settings — per the continuation directive's §7/§8 sequence.
+2. Keep CI green on every push; keep the E1–E33 suite green on every
+   commit; update this repository's state files at every milestone.

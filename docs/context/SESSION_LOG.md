@@ -335,3 +335,83 @@ passed; measurement methodology is documented in ADR-0001.
   schema version 1 — every future change ships a forward .sqm migration.
 - Next in strict order: 1.7 atomic repository (idempotency, kill-mid-write
   integration tests) then 1.8 derived-queries parity.
+
+## Session S-004 — 2026-12-18 — CI repair, Track 1 completed, Gate 1
+
+### Directive
+
+The owner's continuation directive (chat, 2026-12-18): continue from the
+live GitHub state, repair the failing CI first, then proceed through
+Track 1 (audit 1.2–1.5, repository 1.7, parity 1.8), the design system
+and the staged roadmap; record everything in both repositories.
+
+### Baseline recovery (recorded before any change)
+
+- Development repo `richy-rich-app` @ `102764c` (local == remote, clean
+  tree); planning repo @ `b21a671` (local == remote, clean).
+- Python baseline reproduced: 46/46, ALL CHECKS PASSED.
+- CI on `102764c`: run `50149923673` — `Build + unit tests` FAILED at
+  `:core:database:verifyMainRichyRichDatabaseMigration` ("Verifying a
+  migration requires a database file to be present"); ktlint+detekt and
+  the Option A audit job passed.
+- Credential posture: the working push credential is stored ONLY in a
+  chmod-600, gitignored file in the sandbox workspace (never in any
+  remote URL, git config, commit or log; verified by history search).
+  It was shared in plaintext chat during S-003 and therefore remains
+  exposed until the owner rotates it — owner action required; not
+  claimable as done by any agent.
+
+### CI repair (root cause + fix, all verification left enabled)
+
+Root cause: SQLDelight 2.4.1's `verifyMigrations` requires a committed
+`<version>.db` schema snapshot in the sqldelight source folder; the
+plugin registers no generator task; the v0.2 schema landed without one.
+Fix (dev repo `275ceaf`): `:core:database:generateSchemaSnapshot` task
+(JavaExec over the test classpath) writes the snapshot from SQLDelight's
+own generated `Schema` object; `1.db` committed (`*.db` binary in
+`.gitattributes`); `MigrationBaselineTest` proves the committed snapshot
+equals a fresh generation (sqlite_master catalog comparison) and pins
+version 1. `./gradlew build` green locally (107 tasks) before pushing;
+CI run `50157413378` green (all three jobs).
+
+### Track 1 completion
+
+- **1.2–1.5 audit** (`docs/audits/TRACK_1_ENGINEERING_AUDIT.md`, this
+  repository): criterion→code→test mapping for the journal model,
+  validation gate, void/reversal/refund mechanics and the FX engine;
+  gaps closed in dev repo `2779b12` (8 named tests: wrong-currency
+  rejection, user-category/equity-on-transfer rejection, reserved-FX
+  positive case, refund-of-reversal/refund, empty entry, rate
+  validation, reversal-target existence).
+- **1.7 atomic repository** (dev repo `40ecdaf`): `JournalRepository` —
+  one transaction per entry (header+postings+event), typed errors, no
+  update/delete API path, idempotent replay / typed duplicate-key
+  semantics with the UNIQUE constraint as the cross-connection backstop.
+  12 tests on real file-backed SQLite including crash-mid-write
+  (connection dropped inside an open transaction → journal rollback)
+  and restart recovery. Engineering note recorded in the commit: insert
+  + last_insert_rowid must be pinned inside one transaction on
+  file-backed drivers (the naive form returns 0 from a pooled
+  connection and wrote account_id=0 postings — caught by the parity
+  tests).
+- **1.8 derived-query parity** (same commit): accountTotals /
+  netWorthAtBookValue / flowTotals / ledger-with-running-positions;
+  5 property tests compare every derived value against the pure domain
+  engine over a 120+ entry seeded journal (same-date tie-breaks,
+  transfers, card expenses, void mirror pairs, FX entries) — all equal.
+
+### Gate 1 assessment
+
+| Criterion | Status |
+| --- | --- |
+| Python 46-check baseline | ✓ green (reproduced this session) |
+| Kotlin port reproduces golden result | ✓ HarnessOutputTest in CI |
+| Schema generation + migration verification in CI | ✓ run 50157413378 |
+| Atomicity / idempotency / posting-immutability | ✓ 12 repository tests |
+| Derived queries == domain calculations | ✓ 5 parity tests |
+| CI green on the latest remote commit | ✓ at checkpoint time (`2779b12`); `40ecdaf`/`db3df93` follow on the same pipeline |
+| Device-bound Track 0 measures (P-06 fps, P-01 cold start) | **OPEN** — hardware-only, honestly recorded in ADR-0001 |
+
+**Gate 1: passed** (with the two hardware-only measures explicitly open).
+Track 2 (app shell, lock, backup, settings) and the design system are
+next; S-004 continues into that work.

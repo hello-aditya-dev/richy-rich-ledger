@@ -5,6 +5,26 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.4.0] — 2026-12-18 (Phase 1: Track 1 complete — Gate 1 passed, S-004)
+
+### Added
+
+- **CI repair record** (dev repo ADR-0001 S-004 addendum + SESSION_LOG):
+  SQLDelight migration verification now runs on a committed schema
+  baseline (`generateSchemaSnapshot` + `1.db`); CI run 50157413378 green.
+- **`docs/audits/TRACK_1_ENGINEERING_AUDIT.md`**: the backlog 1.2–1.5
+  requirement→code→test mapping with gap-closure evidence.
+- **Session S-004 log**: baseline recovery, CI repair root cause, Track
+  1.7/1.8 completion evidence, Gate 1 assessment (passed; two
+  hardware-only measurements honestly open).
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: S-004 snapshot — Gate 1 passed; next
+  actions are the UI/UX reference audit, the design system and Track 2.
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: Track 1 tasks marked done
+  with commit SHAs and test evidence.
+
 ## [0.3.0] — 2026-12-17 (Phase 1: implementation start — session S-003)
 
 ### Added

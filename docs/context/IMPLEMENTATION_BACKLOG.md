@@ -24,17 +24,20 @@ revisited with evidence (Flutter runner-up documented).
 
 | # | Task | Verification |
 | --- | --- | --- |
-| 1.1 | `Money` type: minor units + per-currency exponent; formatting | Unit tests incl. JPY=0, BHD=3, overflow guards |
-| 1.2 | Journal model: entries, postings, links (`reverses` UNIQUE, `refund_of`, `supersedes`, `payload_json`) | Property tests INV-1/2/3 on random journals |
-| 1.3 | Validation gate (E13 rules incl. FX:\* transfer rule, self-transfer) | Every invalid shape rejected with typed errors |
-| 1.4 | Void/reversal/refund mechanics incl. cumulative caps | E9–E11, E16–E18, E28–E33 pass |
-| 1.5 | FX average-cost engine (outflow release, explicit gains/losses, rounding residual) | E12, E24–E27, E33 + P06 replay consistency |
-| 1.6 | Schema v0.2 in SQLDelight + migrations + `txn_events` + `recurring_instance` | Migration tests; schema matches `DATABASE_SCHEMA.md` |
-| 1.7 | Repository: atomic writes, idempotency (UUID keys, retry-safe), posting immutability triggers | E14/E15 + P07/P08 as DB integration tests incl. kill-mid-write |
-| 1.8 | Derived queries: balances (`v_posted_posting`), running balances, net worth at book value | Query results == domain-computed values (property) |
+| 1.1 | `Money` type: minor units + per-currency exponent; formatting | Unit tests incl. JPY=0, BHD=3, overflow guards — **DONE (S-003 `ecdde16`; MoneyTest 10/10)** |
+| 1.2 | Journal model: entries, postings, links (`reverses` UNIQUE, `refund_of`, `supersedes`, `payload_json`) | Property tests INV-1/2/3 on random journals — **DONE (see TRACK_1_ENGINEERING_AUDIT.md; P01 + E9/E14 + DB UNIQUE tests)** |
+| 1.3 | Validation gate (E13 rules incl. FX:\* transfer rule, self-transfer) | Every invalid shape rejected with typed errors — **DONE (E13 + ValidationGateRulesTest 8/8, S-004 `2779b12`)** |
+| 1.4 | Void/reversal/refund mechanics incl. cumulative caps | E9–E11, E16–E18, E28–E33 pass — **DONE (harness green; DB triggers tested)** |
+| 1.5 | FX average-cost engine (outflow release, explicit gains/losses, rounding residual) | E12, E24–E27, E33 + P06 replay consistency — **DONE (harness green)** |
+| 1.6 | Schema v0.2 in SQLDelight + migrations + `txn_events` + `recurring_instance` | Migration tests; schema matches `DATABASE_SCHEMA.md` — **DONE (S-003 `102764c` + S-004 CI repair `275ceaf`: generateSchemaSnapshot + committed 1.db + MigrationBaselineTest)** |
+| 1.7 | Repository: atomic writes, idempotency (UUID keys, retry-safe), posting immutability triggers | E14/E15 + P07/P08 as DB integration tests incl. kill-mid-write — **DONE (S-004 `40ecdaf`: JournalRepositoryTest 12/12 on real SQLite)** |
+| 1.8 | Derived queries: balances (`v_posted_posting`), running balances, net worth at book value | Query results == domain-computed values (property) — **DONE (S-004 `40ecdaf`: DerivedQueryParityTest 5/5)** |
 
 **Gate 1 (Track 1 exit):** the full E1–E33 suite green in `core:domain`
 CI; property tests green; nothing downstream starts before this gate.
+**PASSED 2026-12-18 (S-004)** — all criteria green, CI green
+(run 50157413378 chain); the two hardware-only Track 0 measurements stay
+explicitly open (dev ADR-0001).
 
 ## Track 2 — Application infrastructure
 
