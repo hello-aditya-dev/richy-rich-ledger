@@ -19,8 +19,12 @@
 - Net worth = total assets − total liabilities, per the journal at "now".
 - Breakdown: each account's contribution; liabilities listed without shame
   framing (information, not judgment).
-- Multi-currency accounts convert at stored per-entry/last-known rates with
-  the basis disclosed ("at stored rates, as of …").
+- Foreign-currency accounts convert at their **weighted-average-cost book
+  value** — the only basis the journal supports without valuation entries
+  (policy: `../architecture/ACCOUNTING_ENGINE.md` § 9). Where a recent
+  stored rate exists, a clearly labelled market view ("if converted today:
+  ₹X, unrealised +₹Y") is disclosed **beside**, never inside, the net-worth
+  figure.
 
 ## History (P2, Pro)
 
@@ -33,16 +37,23 @@
 
 - Transfers between own accounts never change net worth (worked example 3)
   — a property test asserts this across random journals.
-- Credit-card spending raises a liability without touching net worth; paying
-  the card from a bank account lowers the bank asset and the liability
-  together.
+- Credit-card spending is an expense **when it happens**: assets
+  unchanged, the liability rises, and **net worth falls by the purchase
+  amount** (worked example 4). Paying the card from a bank account later
+  lowers the bank asset and the liability together — **net worth does
+  not change** on repayment, and no second expense is recorded (worked
+  example 5).
 - Loans: principal drawn increases liability; repayments reduce it; interest
   is an expense — each is a separate posting, never merged.
+- Net worth always equals equity + income − expenses at book value (the
+  accounting equation, proven by harness property P12).
 
 ## Acceptance criteria
 
 1. Net worth == Σ assets − Σ liabilities from the journal, always
-   (property test).
+   (property test); it also equals equity + income − expenses at book
+   value.
 2. Any single-currency transfer leaves net worth unchanged.
 3. The displayed conversion basis is explicit whenever non-base currencies
-   exist.
+   exist: book value in net worth; the market view is disclosed
+   separately and never journalled.

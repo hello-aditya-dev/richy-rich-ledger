@@ -24,9 +24,12 @@
 - **Credit-card repayment:** a transfer from bank to the card liability
   account (worked example 5) — not an expense.
 - **Cross-currency transfer** (sell USD for INR): both legs record original
-  amounts and the stored rate; any conversion residual posts to an explicit
-  FX gain/loss (income/expense) account rather than vanishing (policy:
-  `../architecture/ACCOUNTING_ENGINE.md` § multi-currency).
+  amounts and the stored rate. The FX account releases base value at the
+  account's **weighted-average cost** and the transaction-date value of the
+  proceeds differs by an explicit realised FX gain/loss posting — the
+  conversion is never silent, and the FX account's balance always equals
+  the cumulative realised differences (worked examples 24 and 25; policy:
+  `../architecture/ACCOUNTING_ENGINE.md` § 9).
 
 ## UI/UX requirements
 
@@ -42,5 +45,6 @@
    (property test).
 2. ATM withdrawal flow produces exactly one transfer entry; cash and bank
    ledgers reflect it.
-3. Cross-currency transfer journals balance including the FX residual, and
-   the FX account's balance equals the cumulative residuals.
+3. Cross-currency transfers journal the average-cost release plus an
+   explicit FX gain/loss; the FX account's balance equals the cumulative
+   realised gains/losses exactly (harness E24/E25/P06).

@@ -59,16 +59,18 @@
 
 | Stage | Behaviour |
 | --- | --- |
-| Draft | Entry sheets persist drafts locally; drafts survive process death |
-| Pending (scheduled) | Recurring/future entries visible, excluded from balances |
-| Posted | Immutable; corrections via linked entries |
-| Voided | Retained with reason + counter-entry; excluded from balances, visible in history |
+| Draft | Entry sheets persist drafts locally; drafts survive process death; drafts carry no postings |
+| Pending (scheduled) | Recurring/future entries visible, carry no postings, so balances are untouched by construction |
+| Posted | Immutable postings; corrections via linked entries |
+| Voided | Retained in the journal together with its counter-entry; the pair nets to zero in every balance — "voided" is a derived display state, never a balance filter (E11, P11) |
 | Archived (accounts) | Hidden from active surfaces; fully retained in reports |
 
 ## 6. Integrity verification
 
 A user-invocable integrity self-check (settings surface, SET-03) verifies:
 (a) every journal entry balances; (b) no posting references a missing
-account; (c) voided entries have their counter-entries; (d) attachment
+account; (c) every reversal links to a posted original, and no entry has
+two reversals; (d) refund totals never exceed the original amounts;
+(e) FX accounts replay exactly at weighted-average cost; (f) attachment
 hashes match. Results render as a designed trust surface, not a console
 dump (journey J6).

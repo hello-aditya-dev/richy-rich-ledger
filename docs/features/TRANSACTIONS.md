@@ -53,7 +53,7 @@
 
 ## Acceptance criteria
 
-1. All worked examples 1–15 pass as UI-driven E2E tests.
+1. All worked examples 1–33 pass as UI-driven E2E tests.
 2. Time-to-entry ≤ 10 s / ≤ 3 taps for a recurring expense (task test).
 3. No code path can physically delete a posted transaction.
 4. A forced process kill during save leaves the journal valid and no

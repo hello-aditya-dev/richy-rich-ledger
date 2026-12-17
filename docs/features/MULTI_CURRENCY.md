@@ -21,16 +21,22 @@
    attribute (rate + base equivalent), never an overwrite.
 2. **Minor-unit exponents are per currency** (ISO 4217: INR=2, JPY=0,
    BHD/KWD=3); arithmetic never mixes exponents across currencies.
-3. **Net worth** converts each account's balance at its stored last-known
-   rate, disclosed as "as of" — no pretending rates are live.
-4. **Conversion residuals** (FX gain/loss) post to an explicit FX account
-   — money never appears or disappears (worked example 12 and
-   `../architecture/ACCOUNTING_ENGINE.md` § multi-currency).
+3. **Carrying policy: weighted-average cost.** Foreign-currency accounts
+   carry (native balance, base book value); out-flows release base at the
+   account's average rate at that moment, with the basis difference booked
+   immediately to `FX:Realised gain`/`FX:Realised loss`. Net worth converts
+   FX accounts **at book value** — never an unjournalled market figure
+   (worked examples 12, 24, 25; `../architecture/ACCOUNTING_ENGINE.md`
+   § 9).
+4. **Conversion residuals** (rounding differences between an entry's
+   independently rounded legs) post to `FX:Rounding` — money never appears
+   or disappears (worked example 33).
 
 ## Free (P1) vs Pro (P2)
 
 - **Free:** accounts in any currency; entries in original currency; manual
-  rate entry at transaction time; base-currency dashboard conversion.
+  rate entry at transaction time; base-currency dashboard conversion at
+  book value with the market view disclosed.
 - **Pro:** historical rate register, realised/unrealised FX reporting,
   automatic rate lookup (P3 — must degrade gracefully offline).
 
@@ -38,13 +44,14 @@
 
 - Currency selection at account level; the entry keypad shows the active
   currency's symbol and exponent behaviour (0/2/3 decimals).
-- Reports state their conversion basis plainly ("INR at stored rates, as of
-  entry dates").
+- Reports state their conversion basis plainly ("net worth at book value
+  (average cost); market view disclosed separately").
 
 ## Acceptance criteria
 
 1. A JPY account (0 decimals) never renders or stores paise-like fractions.
-2. Cross-currency transfers produce balanced journals including FX residual
-   accounts.
-3. Net worth equals the sum of converted account balances with the stated
-   basis — verified by property test.
+2. Cross-currency transfers produce balanced journals including explicit
+   FX gain/loss postings at average cost (worked examples 24, 25).
+3. Net worth equals the sum of converted account balances at **book
+   value** — verified by property test; the market view is derived and
+   clearly labelled, never journalled (harness P06/P12).

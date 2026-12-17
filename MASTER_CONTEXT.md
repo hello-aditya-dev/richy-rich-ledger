@@ -91,8 +91,11 @@ spending money, committing secrets, or claiming unverified accomplishments.
 
 Allowed: documentation, diagrams, research, architecture proposals, data
 models on paper, implementation plans, repository templates, checklists and
-decision registers. The only executable script in this repository is
-`scripts/check_docs.py` (CI documentation integrity checker).
+decision registers. The executable code in this repository is limited to
+tooling, never application code: `scripts/check_docs.py` (CI documentation
+integrity checker) and `scripts/verification/` (the accounting
+specification's independent verification harness, authorised by the Phase 0.1
+directive and recorded in DECISIONS.md D-002 amendment).
 
 ## 6. Accounting direction
 
@@ -104,8 +107,10 @@ decision registers. The only executable script in this repository is
 - **Money as signed integers in minor units** (proposed D-006): paise, cents,
   and non-2-decimal currencies (JPY = 0, BHD/KWD = 3) handled via per-currency
   exponents. No floating-point for authoritative values.
-- **Immutability and audit trail:** corrections via reversal entries; deletion
-  via voiding (soft state + counter-entry); every entry keeps its history.
+- **Immutability and audit trail:** corrections via reversal entries;
+  deletion does not exist — a void appends a linked counter-entry and both
+  stay in the journal (the pair nets to zero; "voided" is a display state,
+  never a balance filter); every entry keeps its history.
 - The full specification, including the mandatory set of **15+ worked
   examples** (income ₹10,000, expense ₹2,000, transfers, credit card purchase
   and repayment, refund, split, opening balance, reversal, edit, void,
@@ -222,7 +227,9 @@ verified remote commit is always the recovery baseline.
 - **Minor units** — the smallest currency unit (₹1 = 100 paise); integers.
 - **Chart of accounts** — user's accounts and categories modelled uniformly
   as accounts of types: asset, liability, income, expense, equity.
-- **Void** — soft-deletion that preserves history and posts a counter-entry.
+- **Void** — a linked counter-entry that stays in the journal together
+  with the original; the pair nets to zero and "voided" is a derived
+  display state, never a balance filter.
 - **Reversal** — a mirror journal entry linked to the entry being corrected.
 - **Idempotency key** — unique client-generated key preventing duplicate
   posting of the same transaction.

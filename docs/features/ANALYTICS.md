@@ -32,10 +32,13 @@
 
 - Every aggregate must reconcile exactly with the ledger for the same
   window (cross-check test on every chart).
-- Voided entries excluded; refunds shown net in "net mode" and gross in
+- Voided pairs (original + reversal) net to zero automatically — reports
+  need no special-casing; refunds are shown net in "net mode" and gross in
   "gross mode" (explicit toggle, never a hidden choice).
-- Multi-currency aggregation converts at stored per-entry rates with the
-  "as of" caveat disclosed — no silent mixing of rates.
+- Multi-currency aggregation converts postings at their stored per-entry
+  base amounts (journal truth); account-level FX effects are already
+  booked explicitly in the FX accounts, so no silent mixing of rates can
+  occur (`../architecture/ACCOUNTING_ENGINE.md` § 9).
 - Charts respect the accessibility palette and remain legible with colour
   vision deficiencies (`../design/ACCESSIBILITY.md`).
 

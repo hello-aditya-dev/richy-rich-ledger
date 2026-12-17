@@ -42,8 +42,10 @@ links deeper — every number is a door into the ledger, never a dead end.
 - Every figure is **derived from the journal** (running queries over
   postings); the dashboard never stores its own balances.
 - Net worth = assets − liabilities, computed in the base currency with
-  per-account stored rates; multi-currency accounts use last-known rate with
-  an "as of" disclosure.
+  foreign-currency accounts carried at **weighted-average-cost book
+  value** (policy: `../architecture/ACCOUNTING_ENGINE.md` § 9); the
+  market view ("if converted today") is a labelled disclosure beside the
+  figure, never inside it.
 - Month figures respect period edges (see `LEDGER.md` period semantics);
   pending (future-dated) entries are excluded until posted.
 
