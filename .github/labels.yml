@@ -1,0 +1,34 @@
+# Declarative label registry for hello-aditya-dev/richy-rich-ledger.
+# These labels are also created on the repository via the GitHub API.
+# Format is compatible with common label-sync actions.
+
+- name: product
+  color: c2e0d6
+  description: Product vision, requirements and roadmap
+- name: design
+  color: f29a4e
+  description: Design system and UI/UX
+- name: architecture
+  color: 0e8a16
+  description: System and technical architecture
+- name: accounting
+  color: fbca04
+  description: Accounting engine and ledger rules
+- name: business
+  color: 1d76db
+  description: Business model, monetisation and pricing
+- name: research
+  color: 5319e7
+  description: Research and source register
+- name: context
+  color: bfd4f2
+  description: Project memory, handoff and recovery
+- name: pending-approval
+  color: d93f0b
+  description: Awaiting explicit user decision
+- name: mvp
+  color: 98fb98
+  description: MVP scope
+- name: blocked
+  color: b60205
+  description: Blocked, needs input

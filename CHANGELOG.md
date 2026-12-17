@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this repository's documentation are recorded here.
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+This project's planning documentation tracks versions as
+`major.minor.patch` where `minor` marks a completed planning milestone.
+
+## [0.1.0] — 2026-12-17
+
+### Added
+
+- Public repository `richy-rich-ledger` created, configured and verified;
+  secret scanning, push protection and private vulnerability reporting
+  enabled; topics and labels configured.
+- Project foundation: `README.md`, `MASTER_CONTEXT.md`, `PROJECT_STATE.md`,
+  `HANDOFF.md`, `DECISIONS.md`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `CHANGELOG.md`, `LICENSE_DECISION.md`.
+- Context-preservation system under `docs/context/`: session log, context
+  recovery protocol, current priorities, pending decisions, next-chat
+  instructions, chat starter prompt.
+- Research register under `docs/research/`: research index, source register
+  (17 sources, all accessed 2026-12-17), open questions.
+- GitHub infrastructure: issue templates (bug, feature), issue-template
+  config, pull-request template, declarative label registry, and a
+  `docs-integrity` CI workflow with `scripts/check_docs.py`.

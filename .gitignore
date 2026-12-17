@@ -1,0 +1,31 @@
+# Richy Rich planning repository
+#
+# NOTE: This is a planning and project-memory repository. Application source
+# code will live in a development repository once Phase 1 is approved and
+# implementation begins.
+
+# Secrets and credentials — must never be committed
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+secrets/
+credentials/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Future application artifacts (kept out of the planning repository)
+build/
+dist/
+*.apk
+*.aab
+node_modules/
+.gradle/

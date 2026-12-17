@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project context recovery (read this first if you are an AI agent)
+    url: https://github.com/hello-aditya-dev/richy-rich-ledger/blob/main/docs/context/CONTEXT_RECOVERY.md
+    about: The mandatory recovery protocol for continuing work on this project.
+  - name: Current project state
+    url: https://github.com/hello-aditya-dev/richy-rich-ledger/blob/main/PROJECT_STATE.md
+    about: The authoritative snapshot of phase, tasks, decisions and blockers.
+  - name: Pending decisions awaiting the owner
+    url: https://github.com/hello-aditya-dev/richy-rich-ledger/blob/main/docs/context/PENDING_DECISIONS.md
+    about: Decisions that must not be made without explicit owner approval.
+  - name: Chat starter prompt for fresh AI sessions
+    url: https://github.com/hello-aditya-dev/richy-rich-ledger/blob/main/docs/context/CHAT_STARTER_PROMPT.md
+    about: A paste-ready prompt that brings any new AI session up to speed.
