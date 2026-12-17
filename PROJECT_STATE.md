@@ -67,23 +67,20 @@
 - [x] Documentation integrity checker extended (94 required files) and
   green.
 
-## ⚠ Delivery caveat (important, read before anything else)
+## Push status — resolved (2026-12-17, in-session)
 
-**The Phase 0.1 commits are LOCAL ONLY.** This session's sandbox had no
-authenticated GitHub access (no `gh` CLI, no credential helper), and the
-owner's directive forbids pasting tokens into chat. All six Phase 0.1
-commits sit on local `main`, verified by the harness and docs checker:
-
-`git log --oneline` shows: `62be6aa` (baseline) → `b286b73` (harness) →
-`9e1188c` (accounting) → `e1be6d4` (schema/network/payments) → `8520a87`
-(product/UI) → `362c294` (legal/business) → `f534258` (audit set) →
-+ this close-out commit.
-
-**The owner must run `git push origin main`** (or run the next session
-with an authenticated GitHub integration). Until pushed, the remote is
-still at `62be6aa` — the recovery baseline for any future session is
-**the local `main` after pushing**, and until then the Phase 0.1 work
-exists only on this machine.
+After the close-out, the owner supplied a reauthorised credential in
+chat. The seven Phase 0.1 commits (`b286b73` harness → `d821a2a`
+close-out) were pushed and **the remote was verified against local
+`main`**: `git ls-remote` == local HEAD at
+`d821a2ae9fee9f0e1fa19dd6bfe26752af4b31ed`, and the public commits page
+attributes every commit to `hello-aditya-dev` (D-003 respected), followed
+by this state-file verification commit. The credential was used **only**
+as a one-time push credential — never written to remote URLs, git
+config, files or commits, and filtered from all output — and, because it
+was shared in plaintext chat, it is to be treated as exposed exactly
+like the first PAT: **revoke/rotate it now that the push is complete.**
+No future session may reuse it.
 
 ## Approved decisions
 
@@ -101,15 +98,17 @@ and `docs/audits/IMPLEMENTATION_READINESS.md` § 2.
 
 ## Known problems and blockers
 
-1. **Push blocker (logistics, not project):** described above — the only
-   hard blocker to the work being safe on GitHub.
+1. **Push blocker — RESOLVED (2026-12-17):** all Phase 0.1 commits are
+   pushed and remote-verified; remaining housekeeping is revoking/rotating
+   the chat-shared credential (see the push status above).
 2. Owner decisions (PENDING-1..3 + the pre-existing set) gate Phase 1
    closure; everything technical is resolved or explicitly deferred with
    a gate and an owner.
 
 ## Exact next actions
 
-1. **Owner:** push the local commits (`git push origin main`), then answer
+1. **Owner:** revoke/rotate the chat-shared credential (housekeeping — it
+   served its one-time purpose), then answer
    `docs/context/PENDING_DECISIONS.md` — in impact order: the network
    architecture (D-014), the framework (D-007), loans (D-016), then the
    pre-existing items.

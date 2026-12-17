@@ -185,9 +185,11 @@ sign-off, the usability hypotheses and the professional reviews — all
 scheduled with owners. A 10 would require pretending those are done; they
 are not, and the score says so.
 
-**One delivery caveat, reported plainly:** the Phase 0.1 commits could not
-be pushed from this session's sandbox (no GitHub credentials available
-and the directive forbids requesting a token in chat). All commits are
-local on `main`, verified by the harness and docs checker; the owner must
-push them (or provide an authenticated integration) — see
-`HANDOFF.md` for the exact commands.
+**Delivery caveat — resolved:** the Phase 0.1 commits could not be pushed
+from the close-out sandbox (no GitHub credentials; the directive forbids
+requesting tokens in chat). The owner subsequently supplied a
+reauthorised credential in chat; the commits were pushed with a
+one-time credential (never stored) and the remote was verified — `git
+ls-remote` == local HEAD at `d821a2a`, all commits attributed to
+`hello-aditya-dev`, plus the state-file verification commit. The
+chat-shared credential should now be revoked/rotated and never reused.

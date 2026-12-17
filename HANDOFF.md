@@ -108,11 +108,16 @@ recommendations awaiting ratification — see PENDING_DECISIONS 1–4.
 
 ### 7. Problems encountered
 
-- **No authenticated GitHub access in this sandbox** (no `gh` CLI, no
+- **No authenticated GitHub access at close-out** (no `gh` CLI, no
   credential helper; the directive forbids requesting a token in chat):
-  all Phase 0.1 commits are **local on `main`** — the owner must
-  `git push origin main` (or provide an authenticated integration next
-  session). Nothing was claimed pushed that was not.
+  the close-out recorded all commits as local-only and asked the owner to
+  push — nothing was claimed pushed that was not. **Resolved in-session
+  (same day):** the owner supplied a reauthorised credential in chat; the
+  commits were pushed with a one-time credential (never stored, never
+  echoed) and the remote was verified (`git ls-remote` == local HEAD at
+  `d821a2a`; the public commits page confirms every commit attributed to
+  `hello-aditya-dev`). Because the credential was shared in plaintext
+  chat, it must be revoked/rotated and never reused.
 - The first harness run failed 18 checks — treated as the tool working:
   the failures exposed one specification-level defect (transfers could not
   touch liability accounts, breaking repayments/loan draws) and several
@@ -147,10 +152,12 @@ not started).
 | `8520a87` | docs: product consistency (loan P0→P1 F-011, currency scope, P0 traceability matrix), stack finalisation, screen-level specs, FOMO re-verification (SRC-019) |
 | `362c294` | docs: legal re-verification (phased DPDP commencement, SRC-020..024), application identity, exact fee arithmetic |
 | `f534258` | docs: Phase 0.1 audit set — findings register, independent review, readiness report, backlog, starter prompt, decision register updates |
-| (this commit) | docs: Phase 0.1 close-out — project state, handoff, session log, changelog |
+| `d821a2a` | docs: Phase 0.1 close-out — project state, handoff, session log, changelog, priorities, next-chat instructions, README |
 
-**All Phase 0.1 commits are LOCAL — push pending (see § 7).** After the
-owner pushes, verify:
+**All Phase 0.1 commits are pushed and verified** — the remote matched
+local `main` at `d821a2a`, followed by the state-file verification
+commit recording this. Any future session verifies synchronisation the
+standard way:
 
 ```sh
 git ls-remote https://github.com/hello-aditya-dev/richy-rich-ledger.git main
@@ -166,9 +173,8 @@ secret-pattern scan green on every run).
 ### 12. Next exact actions
 
 **For the owner:**
-1. `git push origin main` from this machine (or re-run with an
-   authenticated integration) — until then the Phase 0.1 work exists only
-   locally.
+1. Revoke/rotate the chat-shared credential — it served its one-time
+   purpose (the verified push) and must not be reused.
 2. Answer `docs/context/PENDING_DECISIONS.md`, in impact order:
    the network architecture (D-014/Option A — item 3), the framework
    (D-007 — item 2), loans (D-016 — item 4), then the pre-existing items

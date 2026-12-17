@@ -26,10 +26,13 @@
    the conflict first, then update `DECISIONS.md` after authorisation.
 3. Keep this file short: resolved items move out into `DECISIONS.md` entries.
 
-## Note on pushing Phase 0.1 commits (not a decision — a logistics item)
+## Note on the Phase 0.1 push (resolved — housekeeping remains)
 
-The Phase 0.1 session could not push from its sandbox (no GitHub
-credentials available; the directive forbids pasting tokens into chat).
-All Phase 0.1 commits are **local on `main`** and verified; the owner
-should push them (`git push origin main`) or run the next session with an
-authenticated GitHub integration available. Exact state: `HANDOFF.md`.
+The Phase 0.1 session initially closed without pushing (no authenticated
+GitHub access in the sandbox; the directive forbids requesting tokens in
+chat). The owner subsequently supplied a reauthorised credential in
+chat; the commits were pushed with it **once** — never stored anywhere —
+and the remote was verified (`git ls-remote` == local HEAD at `d821a2a`).
+Because the credential was shared in plaintext chat, it should now be
+revoked or rotated; no future session may reuse it. Exact state:
+`HANDOFF.md` § 10.

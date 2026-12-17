@@ -18,16 +18,11 @@ specifications, the legal timeline is re-verified, and the audit set
 independent review, a 9.0/10 readiness report, an implementation backlog
 and an implementation starter prompt.
 
-**⚠ First check — were the Phase 0.1 commits pushed?** They were local
-at session end. Verify:
-
-```sh
-git ls-remote https://github.com/hello-aditya-dev/richy-rich-ledger.git main
-```
-
-If the remote does not match `HANDOFF.md` § 10's latest commit, ask the
-owner to push (the session had no authenticated GitHub access) — do not
-rebuild anything; the work exists locally on this machine's `main`.
+The Phase 0.1 commits were **pushed and verified in-session** (the owner
+supplied a reauthorised credential in chat; used once as a one-time push
+credential, never stored — it must now be revoked/rotated and never
+reused). Remote `main` equalled local `main` at close-out; step 1 below
+re-verifies synchronisation the standard way.
 
 ## First steps of the next session
 

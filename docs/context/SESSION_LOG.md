@@ -229,7 +229,19 @@ all pushes verified. **Next milestone: the owner's answers to
 
 The foundation is now audited, corrected and implementation-ready
 (readiness 9.0/10 with all deductions scheduled and explained). Next
-milestone: the owner pushes the local commits and answers
-`docs/context/PENDING_DECISIONS.md` (items 1–9; the network architecture
-D-014 is the highest-impact new one), then implementation begins via
+milestone: the owner answers `docs/context/PENDING_DECISIONS.md`
+(items 1–9; the network architecture D-014 is the highest-impact new
+one), then implementation begins via
 `docs/context/IMPLEMENTATION_STARTER_PROMPT.md` in a fresh chat.
+
+### S-002 postscript — push completed (same day)
+
+After the close-out recorded the push blocker, the owner supplied a
+reauthorised credential in chat. All Phase 0.1 commits were pushed with
+a one-time credential (never stored in any config, file or commit; never
+echoed in output) and the remote was verified against local `main`
+(`d821a2ae9fee9f0e1fa19dd6bfe26752af4b31ed`; the public commits page
+confirms every commit attributed to `hello-aditya-dev`), followed by
+this state-file verification commit. **The chat-shared credential is to
+be treated as exposed and revoked/rotated — no future session may reuse
+it.**

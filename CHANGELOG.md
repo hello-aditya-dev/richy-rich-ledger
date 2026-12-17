@@ -87,10 +87,11 @@ This project's planning documentation tracks versions as
 
 ### Notes
 
-- **The 0.2.0 commits are local on `main` — push pending** (the session
-  sandbox had no authenticated GitHub access; the directive forbids
-  pasting tokens into chat). See `HANDOFF.md` § 7 and
-  `PROJECT_STATE.md`'s delivery caveat.
+- The 0.2.0 commits were pushed and remote-verified after the owner
+  supplied a reauthorised credential in chat (used once as a one-time
+  push credential, never stored; to be revoked/rotated because of the
+  plaintext exposure). See `HANDOFF.md` § 7 and `PROJECT_STATE.md`'s
+  push status.
 
 ## [0.1.0] — 2026-12-17
 

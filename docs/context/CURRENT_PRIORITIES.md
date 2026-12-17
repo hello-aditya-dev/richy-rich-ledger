@@ -4,14 +4,13 @@
 > `docs/context/PENDING_DECISIONS.md` — nothing listed as "owner decision"
 > there may be decided by an agent.
 
-## 0 — Push the Phase 0.1 commits (logistics, before anything)
+## 0 — Housekeeping: revoke/rotate the chat-shared credential
 
-The Phase 0.1 session could not push from its sandbox (no authenticated
-GitHub access; tokens may not be pasted into chat). All commits are
-local on `main`, verified by the harness and the docs checker. **The
-owner runs `git push origin main` from this machine** (or re-runs with an
-authenticated integration) — then verify the remote HEAD matches
-`HANDOFF.md` § 10.
+The Phase 0.1 commits are **pushed and verified** (remote `main` ==
+local `main`; see `PROJECT_STATE.md`'s push status). The credential the
+owner supplied in chat was used only as a one-time push credential and
+never stored; because it was shared in plaintext, it should now be
+revoked/rotated, and no future session may reuse it.
 
 ## 1 — Owner decisions (unlock Phase 1)
 
