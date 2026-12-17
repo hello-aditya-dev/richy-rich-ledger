@@ -27,6 +27,7 @@
 | SRC-016 | Crossmint — fomo case study | https://www.crossmint.com/case-study/fomo-crossmint-onramp | Search snippet | 2026-12-17 | fomo trades across Solana, Base, BNB and Monad with one balance; fiat on-ramp integration |
 | SRC-017 | FinTra — "Walnut Expense Tracker Alternative (2026)" | https://fintrahq.com/compare/walnut-expense-tracker-alternative | Search snippet | 2026-12-17 | Walnut, the automatic SMS expense tracker, was folded into axio and the brand now focuses on credit |
 | SRC-018 | TrackMyRupee — "Axio vs Walnut: Same App, New Name" | https://trackmyrupee.com/alternatives/axio-vs-walnut | Search snippet | 2026-12-17 | Walnut was renamed Axio; lending and tracking brought under one brand |
+| SRC-019 | fomo.family — official landing page (Phase 0.1 re-verification) | https://fomo.family | Page opened | 2026-12-17 | Identity re-confirmed live: "where traders become legends.", lowercase casual voice, social grid (leaderboard/feed/alerts), 4,000,000+ users claim, iOS/Android/web, Apple Pay funding, cross-device continuity — consistent with SRC-003/015/016; owner confirmation of the design-reference identity remains formally open (OQ-01) |
 
 ## Standing note on the FOMO reference
 

@@ -6,7 +6,7 @@
 
 | # | Question | Why it matters | Path to resolution | Status |
 | --- | --- | --- | --- | --- |
-| OQ-01 | Is the FOMO design reference the app at `fomo.family`? | The entire design-reference audit is calibrated to this candidate; a wrong identification would misdirect the design system | Owner confirms (pending decision 1) | Open — strong evidence for fomo.family (SRC-003/015/016) |
+| OQ-01 | Is the FOMO design reference the app at `fomo.family`? | The entire design-reference audit is calibrated to this candidate; a wrong identification would misdirect the design system | Owner confirms (pending decision 1) | Open — evidence strengthened: re-verified live 2026-12-17 (SRC-003/015/016/019); only the owner's formal confirmation remains |
 | OQ-02 | Which framework? Kotlin + Compose (recommended) vs Flutter vs React Native | Determines the entire application structure, testing strategy and implementation sequence | Owner approves D-007 after reviewing `docs/architecture/TECHNOLOGY_DECISIONS.md` | Open |
 | OQ-03 | Licence for the public repository? | Legal reuse rights to the published material | Owner decides D-004 after reviewing `LICENSE_DECISION.md` | Open — recommendation: remain all-rights-reserved |
 | OQ-04 | Are the pricing hypotheses (₹499/yr Pro, ₹999 lifetime) worth testing as-is? | Shapes free/pro feature labels and revenue scenarios | Owner decision + willingness-to-pay validation with real users (survey/beta) — no invented conversion numbers | Open |

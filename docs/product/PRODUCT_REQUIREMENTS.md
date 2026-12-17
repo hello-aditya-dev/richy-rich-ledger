@@ -10,15 +10,26 @@
 ### Accounts (ACC) — see `../features/ACCOUNTS.md`
 
 - ACC-01 (P0, Free): create accounts of types bank, cash, digital wallet,
-  credit card, loan; INR default with other ISO 4217 currencies supported.
+  credit card; INR accounts in the MVP (the engine already supports other
+  ISO 4217 currencies — tested by the verification harness — but
+  multi-currency accounts are the CUR-01/P1 feature).
 - ACC-02 (P0, Free): set opening balances; balances always derived from the
   journal plus opening equity entries.
 - ACC-03 (P0, Free): archive (never delete) accounts with history; archived
-  accounts leave active lists but remain in reports.
+  accounts leave active lists but remain in reports; close (P1) requires a
+  zero balance with a final adjustment entry (E31).
 - ACC-04 (P1, Free): account-specific ledgers with running balances.
 - ACC-05 (P1, Free): distinct visual representation per account (colour,
   icon, typography).
 - ACC-06 (P2, Pro): account-level analytics and statements.
+- ACC-07 (P1, Free): loan accounts (liability type) with draw, EMI
+  (principal + interest split) and extra-principal entries (E21–E23).
+  *Phase 0.1 resolution of the P0/P1 conflict (finding F-011): the MVP
+  already carries liability mechanics via credit cards; full loan/EMI
+  treatment is its own first-follow-up release, consistent with
+  `FEATURE_CATALOG.md`, `../features/ACCOUNTS.md` and
+  `MVP_SCOPE.md`. The owner may override to promote loans into the MVP —
+  the engine and schema already support it.*
 
 ### Transactions (TXN) — see `../features/TRANSACTIONS.md`
 
@@ -106,8 +117,9 @@
 - SEC-01 (P0, Free): local encrypted backup files and restore; verify on
   restore.
 - SEC-02 (P0, Free): app lock (PIN/pattern + biometric via Android Keystore).
-- SEC-03 (P0, Free): no account, no network requirement, no telemetry by
-  default; optional crash reporting strictly opt-in.
+- SEC-03 (P0, Free): no account, no network capability at all — the app
+  declares **no INTERNET permission** (Option A); no telemetry; support
+  diagnostics are user-initiated exports only.
 - SEC-04 (P1, Free): automatic scheduled backups.
 - SEC-05 (P2, Pro): end-to-end encrypted cloud backup to user-chosen storage.
 

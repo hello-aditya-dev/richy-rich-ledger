@@ -17,10 +17,15 @@
   (SRC-002). Identity: unambiguous.
 - **FOMO** — identified as **fomo.family** ("fomo — never miss out"),
   a social-first memecoin/altcoin trading app on iOS/Android/web (SRC-003,
-  SRC-015, SRC-016). Identity is a strong match for the directive's
-  description but **owner confirmation is pending** (pending decision 1);
-  multiple unrelated products use the name FOMO. This audit is written
-  against fomo.family.
+  SRC-015, SRC-016). **Re-verified 2026-12-17 (Phase 0.1, SRC-019):** the
+  live landing page confirms the identity — "where traders become
+  legends.", lowercase voice, social features grid (leaderboard, feed,
+  alerts), "join 4,000,000+ users", iOS/Android/web availability, Apple
+  Pay funding, cross-device continuity. The evidence is now very strong;
+  **owner confirmation is still formally requested** (pending decision 1)
+  because multiple unrelated products use the name FOMO and the project's
+  rules require the owner to close a design-reference decision. This
+  audit is written against fomo.family.
 
 ## 2. Audit — pump.fun (public web app)
 

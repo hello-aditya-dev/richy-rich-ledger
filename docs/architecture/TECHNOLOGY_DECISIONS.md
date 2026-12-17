@@ -77,24 +77,45 @@ research.)*
   second choice. Its costs: a larger APK baseline, Dart's smaller talent
   pool, and no direct transfer of the user's existing skills.
 
-## 5. Recommendation
+## 5. Recommendation — the complete stack (Phase 0.1 finalisation)
 
-**Primary: Kotlin + Jetpack Compose**, with:
+**Primary: Kotlin + Jetpack Compose.** The full stack, each choice with
+its one-line justification (all *proposed*, D-007/D-008, pending owner
+approval; nothing here is implementation — it is the approved-shape
+blueprint the implementation phase follows):
 
-| Area | Choice (ADR) |
-| --- | --- |
-| Language | Kotlin; accounting core in pure Kotlin (no Android imports) |
-| UI | Jetpack Compose + Material 3 as base, custom design system on top |
-| Database | SQLDelight (D-008; Room acceptable alternative) |
-| DI | Hilt |
-| Async | Coroutines + Flow |
-| Backup crypto | Android Keystore + AES-256-GCM |
+| Area | Choice | Why this and not the alternative |
+| --- | --- | --- |
+| Language | Kotlin (JVM 21 toolchain); accounting core in **pure Kotlin, zero Android imports** | JVM-domain testability at milliseconds; the accounting correctness must run in CI without a device |
+| UI | Jetpack Compose + **Material 3 as a foundation only** — the custom design system (`../design/DESIGN_SYSTEM_PLAN.md`) is the real skin | Highest animation/typography ceiling; direct platform APIs (Keystore, biometric, haptics) |
+| Database | SQLite via **SQLDelight** (schema as SQL, JVM-testable queries, KMP optionality) over Room | Room's annotation magic hides SQL; the accounting journal deserves schema-as-reviewed-SQL and JVM-query tests. Room remains acceptable if the Phase 3 spike surfaces a blocking SQLDelight issue — same underlying SQLite |
+| min / target SDK | **minSdk 26 (Android 8.0)** · targetSdk/compileSdk = latest stable at Phase 3 start | API 26 covers the essentially-entire 2026 Indian Android base; below it, Keystore/biometric/back-compat shims begin to dominate. BiometricPrompt runs via androidx for 26/27 |
+| DI | Hilt (app level only); `core:domain` uses plain constructors | Wiring at the shell, testability everywhere else |
+| Async | Coroutines + Flow | Reactive UI over SQLDelight queries; structured concurrency |
+| Navigation | Navigation-Compose, single activity | Deep links (`richy://…`), back-stack state preservation |
+| Crypto | Android Keystore (+ StrongBox where available), platform AES-256-GCM, standard Argon2id | `SECURITY_ARCHITECTURE.md` — no custom cryptography |
+| Biometrics | BiometricPrompt (androidx) | Never custom biometric code |
+| Testing | JUnit + kotlin.test (unit/property: `kotlin.test` + the verification harness ported), Turbine (Flow), kotlinx-coroutines-test, Robolectric (light Android), Compose UI testing, Espresso/UiAutomator (E2E), Macrobenchmark (P-0x budgets) | The pyramid in `../engineering/TESTING_STRATEGY.md` |
+| Build | Gradle version catalog + lockfile; convention plugins per module | Reproducible, reviewable dependency sets |
+| CI | GitHub Actions: build + unit on every push; integration/UI nightly; Macrobenchmark + matrix pre-release; docs-integrity on every push (already active) | Free tier covers the whole plan; releases built only in CI |
+| APK signing | Keystore generated once, CI secret storage only, offline owner backup; v2/v3/v4 schemes | `../engineering/RELEASE_ENGINEERING.md`; keys never in any repository |
+| Build reproducibility | CI-only release builds from the tagged commit; published SHA-256 per artifact | Bit-identical APKs are best-effort (signing timestamps defeat byte-identity); provenance + checksums are the practical guarantees |
 
 **Runner-up: Flutter** (activate only if iOS becomes a near-term goal).
 **Not recommended now: React Native** (revisit only if a web client takes
 priority over native quality).
 
-## 6. Validation procedure (for the implementation phase, per directive § 19)
+## 6. Budgets that pin the stack to reality
+
+- **APK size ≤ 25 MB baseline** (P-12), memory ≤ 200 MB steady state
+  (P-11) — both measured on the low-end reference device class.
+- **Cold start ≤ 2 s to ledger-ready** (P-01) on the concrete reference
+  set in `../engineering/DEVELOPMENT_PREREQUISITES.md` (a named ~2020
+  budget device, 4 GB RAM — not an abstraction).
+- The **3-day validation spike** (§ 7 below) must reproduce these numbers
+  on hardware before Phase 3 commits the stack.
+
+## 7. Validation procedure (for the implementation phase, per directive § 19)
 
 If the owner wants implementation confidence before committing: a 3-day
 spike that (a) builds a Compose ledger screen scrolling 10k rows at 60 fps,
@@ -102,7 +123,7 @@ spike that (a) builds a Compose ledger screen scrolling 10k rows at 60 fps,
 size and cold start. Success criteria: all three pass the NFR-01/03/04
 targets (`../product/PRODUCT_REQUIREMENTS.md`).
 
-## 7. Decision records
+## 8. Decision records
 
 Framework: D-007 (proposed). Database: D-008 (proposed). Money
 representation and the double-entry core: D-005/D-006 (proposed). All await

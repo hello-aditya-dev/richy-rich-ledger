@@ -14,17 +14,25 @@
 | Git | ≥ 2.40 | Version control; commits authored with the owner's identity |
 | A device or emulator | See device matrix below | Real-world performance and sideload testing |
 
-## Device matrix (reference set)
+## Device matrix (reference set — concrete, not abstract)
 
-| Class | Example | Role |
-| --- | --- | --- |
-| Low-end reference | ~2020 budget device, 4 GB RAM | Performance floor (NFR-01..04) |
-| Mid-range reference | ~2022 mid-range | Default tuning target |
-| High-end | Current flagship | Animation polish ceiling |
-| Tablet/foldable | One of each | Responsive layouts |
+Performance budgets are only measurable against named devices. These are
+**reference classes**: the specific model may be substituted for an
+equivalent (same era, same RAM class, same API level) — but every budget
+claim must name the class it was measured on.
 
-Sideloading must be tested physically on all four classes (APK install,
-update over previous version, restricted-settings prompts — SRC-004).
+| Class | Reference device (example) | API level at test | Role |
+| --- | --- | --- | --- |
+| Low-end reference | Redmi 9A / 9i class (Helio G25/G35, 4 GB RAM, eMMC) | 29–30 | **Performance floor** — P-01..P-12, Argon2id calibration, encryption spike |
+| Mid-range reference | ~2022 mid-range (e.g. Pixel 6a class, 6 GB RAM) | 33+ | Default tuning target |
+| High-end | Current flagship | latest | Animation polish ceiling |
+| Tablet/foldable | One of each | latest | Responsive layouts, two-pane ledger |
+
+- **minSdk 26** (Android 8.0) per the finalised stack
+  (`../architecture/TECHNOLOGY_DECISIONS.md` § 5); targetSdk = latest
+  stable at Phase 3 start.
+- Sideloading must be tested physically on all four classes (APK install,
+  update over previous version, restricted-settings prompts — SRC-004).
 
 ## Project bootstrap checklist (Phase 3, day 1)
 
