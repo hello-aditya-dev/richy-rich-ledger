@@ -29,18 +29,26 @@ app's Pro surface — trust is the conversion strategy.
 | Premium customisation (themes, icons) | — | Yes |
 | E2EE cloud backup/sync (post-assessment) | — | Yes (if built) |
 
-## 3. Payment processing (researched)
+## 3. Payment processing (researched + designed)
 
 - **Razorpay** (India-appropriate): flat 2% platform fee per successful
   transaction (UPI carries zero MDR; fee is platform-level), + **18% GST
-  on the fee**, T+2 settlement (SRC-006, accessed 2026-12-17).
-- UPI-first checkout (ubiquitous in India), cards and netbanking as
-  fallback; no wallets lock-in.
-- Implementation notes: subscription renewals via Razorpay subscriptions;
-  a Pro lapse **pauses Pro views, never data** (journey J7).
-- Refund policy: honest and boring — pro-rated within 14 days; refunds
-  cost nothing on Razorpay platform fee per SRC-006's published terms
-  (verify at integration time).
+  on the fee**, T+2 settlement (SRC-006, accessed 2026-12-17). On ₹499:
+  ≈ ₹11.78 in fees (net ≈ ₹487.22); on ₹999: ≈ ₹23.58 (net ≈ ₹975.42).
+- **Checkout happens in the browser, not in the app.** The app declares
+  no INTERNET permission (Option A,
+  `../architecture/OFFLINE_FIRST_ARCHITECTURE.md`); the website runs the
+  UPI-first checkout, and proof of payment returns as an
+  **offline-verified, Ed25519-signed licence key** the user types or
+  scans in — the full lifecycle design (renewal, restore, device
+  change, refund, revocation, key rotation, clock tolerance):
+  `../architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`.
+- **Renewals:** the MVP model is an **annual pass** with a local renewal
+  reminder (auto-renewing mandates are deferred — they need network in
+  the app). A Pro lapse **pauses Pro views, never data** (journey J7).
+- **Refund policy:** honest and boring — pro-rated within 14 days;
+  refunded order ids are published on the signed revocation list
+  (`PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md` § 6).
 
 ## 4. Lifetime Founder plan — the caution
 

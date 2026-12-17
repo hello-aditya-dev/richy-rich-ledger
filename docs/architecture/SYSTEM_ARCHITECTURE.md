@@ -79,9 +79,13 @@ Rules:
 ## 6. Logging and diagnostics
 
 - No logs leave the device. Local, ring-buffered diagnostics aid
-  user-initiated bug reports (share-sheet export).
-- **Crash reporting strictly opt-in** and anonymised (NFR-07 /
-  `../features/SECURITY_AND_PRIVACY.md`).
+  user-initiated bug reports (share-sheet export; the export previews its
+  contents — no amounts by default).
+- **Crash reporting is not in the MVP**: the app declares no INTERNET
+  permission (Option A, `OFFLINE_FIRST_ARCHITECTURE.md`), so no silent
+  upload path exists. Users can attach a diagnostics export to a support
+  issue manually. Crash reporting may be revisited only under an Option B
+  decision.
 - **Performance monitoring is local:** frame metrics and query timings are
   visible to developers via debug builds only, never shipped silently.
 

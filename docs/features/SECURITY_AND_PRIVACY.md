@@ -24,12 +24,16 @@
 
 ## Data privacy (P0)
 
-- **No account, no cloud, no telemetry by default.** Crash reporting is
-  strictly opt-in and anonymised.
+- **No account, no cloud, no telemetry.** The app declares **no INTERNET
+  permission at all** (Option A) — "cannot phone home" is a
+  manifest-verifiable fact, not a promise
+  (`../architecture/OFFLINE_FIRST_ARCHITECTURE.md`). Crash reporting is
+  not in the MVP; support uses user-initiated diagnostics exports.
 - **Never requested:** banking passwords, UPI PINs, OTPs, net-banking
   credentials (a hard product rule, stated in onboarding and marketing).
-- Permissions: the app asks for none at install for its core (storage
-  access only via the system file picker for backups/exports).
+- Permissions: none at install for the core (camera and notifications are
+  runtime, optional, off by default; the full matrix:
+  `../architecture/OFFLINE_FIRST_ARCHITECTURE.md` § 4).
 - **Export is a right** (`REPORTS_AND_EXPORTS.md`) — data hostage-taking is
   prohibited by decision D-010.
 

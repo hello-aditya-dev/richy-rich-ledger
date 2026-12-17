@@ -53,14 +53,21 @@
 
 ## 5. Update mechanism (design constraints)
 
+- The app **declares no INTERNET permission** (Option A,
+  `OFFLINE_FIRST_ARCHITECTURE.md`), so it cannot fetch anything itself.
+  "Check for updates" is an honest browser hand-off: the button deep-links
+  to the website's download page, where the current version, its
+  SHA-256 and the changelog are always published.
 - A **version manifest** (JSON: version, versionCode, URL, SHA-256,
-  minVersion, notes URL) hosted on the website/GitHub Pages is fetched
-  only when the user opens "Check for updates" or at most on app start
-  (never silently auto-installing; the core app otherwise has no network
-  permission — `OFFLINE_FIRST_ARCHITECTURE.md` § 3 exception list).
+  minVersion, notes URL) is published on the website for power users and
+  tooling — but it is fetched by the browser/page, never by the app.
+- Android verifies signature continuity automatically when installing an
+  update over an existing install (same signing key = same app identity);
+  our published SHA-256 lets users verify the artifact itself.
 - Update installs must be forward-only (Android enforces versionCode
   monotonicity); downgrade is the documented uninstall+restore path
-  (`RELEASE_ENGINEERING.md` § 5).
+  (`RELEASE_ENGINEERING.md` § 5) — and the help page says plainly that
+  uninstalling keeps data only via backups.
 
 ## 6. Upgrade compatibility (data protection during updates)
 

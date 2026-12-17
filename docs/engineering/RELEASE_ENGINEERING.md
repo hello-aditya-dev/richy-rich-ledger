@@ -32,8 +32,11 @@ flowchart LR
   per `SECURITY.md` rules; it is **never committed** and never present on
   developer machines; a backup copy is kept offline per the key-backup
   plan (`APK_DISTRIBUTION.md` § signing).
-- **Checksums:** every artifact ships with a published SHA-256; the
-  in-app updater verifies checksums before applying.
+- **Checksums:** every artifact ships with a published SHA-256 on the
+  download page; Android's signature check (same key = same app identity)
+  guards update installs, and the published checksum lets anyone verify
+  the artifact itself. The app never downloads updates itself
+  (no INTERNET permission — Option A).
 
 ## 3. Release gates
 
@@ -45,9 +48,11 @@ be fully green before tagging. No exceptions for correctness issues.
 
 1. **Beta channel first** (GitHub Releases, `beta` tag) for early users.
 2. **Staged website rollout** after 1–2 weeks clean.
-3. **Update notifications:** in-app check against a version manifest
-  (latest version, URL, SHA-256, minimum required version) — the app never
-  silently auto-downloads; it informs and links.
+3. **Update notifications:** none in-app by default (the app cannot and
+   does not phone home); the website's download page, the version
+   manifest and community posts carry the news — the help article
+   explains the "check for updates" browser hand-off
+   (`APK_DISTRIBUTION.md` § 5).
 
 ## 5. Rollback strategy
 
