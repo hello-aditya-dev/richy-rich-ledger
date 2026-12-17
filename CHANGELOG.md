@@ -52,3 +52,16 @@ This project's planning documentation tracks versions as
   void, multi-currency with FX residuals, invalid-entry rejection,
   duplicate prevention, interrupted-write atomicity) — each mechanically
   verified by simulation during documentation.
+- Engineering delivery plan: development prerequisites and device matrix,
+  exact implementation sequence with verification gates, coding standards
+  (no floats for money; journal immutability), complete testing strategy
+  with release gates, 13 measurable performance budgets, release
+  engineering pipeline, direct-APK distribution plan (sideloading
+  guidance, signing, checksums, update mechanism, rollback), and a
+  troubleshooting playbook.
+- Business and legal planning: freemium business model with guarantees,
+  monetisation and payment processing (Razorpay 2% + GST research),
+  pricing strategy against the sourced competitor landscape, go-to-market
+  channels, phased launch plan, customer acquisition funnel, support
+  strategy, and India legal/compliance research (DPDP Act 2023 and
+  DPDP Rules 2025, notified 14 Nov 2025, enforcement 14 May 2027).

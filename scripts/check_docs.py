@@ -91,6 +91,22 @@ REQUIRED_FILES = [
     "docs/architecture/SYNCHRONISATION_PLAN.md",
     "docs/architecture/API_ARCHITECTURE.md",
     "docs/architecture/APPLICATION_STRUCTURE.md",
+    "docs/engineering/DEVELOPMENT_PREREQUISITES.md",
+    "docs/engineering/IMPLEMENTATION_SEQUENCE.md",
+    "docs/engineering/CODING_STANDARDS.md",
+    "docs/engineering/TESTING_STRATEGY.md",
+    "docs/engineering/PERFORMANCE_REQUIREMENTS.md",
+    "docs/engineering/RELEASE_ENGINEERING.md",
+    "docs/engineering/APK_DISTRIBUTION.md",
+    "docs/engineering/TROUBLESHOOTING.md",
+    "docs/business/BUSINESS_MODEL.md",
+    "docs/business/MONETISATION.md",
+    "docs/business/PRICING_STRATEGY.md",
+    "docs/business/GO_TO_MARKET.md",
+    "docs/business/LAUNCH_PLAN.md",
+    "docs/business/CUSTOMER_ACQUISITION.md",
+    "docs/business/SUPPORT_STRATEGY.md",
+    "docs/business/LEGAL_AND_COMPLIANCE.md",
 ]
 
 SECRET_PATTERNS = [

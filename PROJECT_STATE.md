@@ -17,8 +17,8 @@
 | B | Product specification (`docs/product/`, `docs/features/`) | Complete |
 | C | Design research and design system (`docs/design/`) | Complete |
 | D | Technical architecture and accounting engine (`docs/architecture/`) | Complete |
-| E | Engineering and business planning (`docs/engineering/`, `docs/business/`) | In progress (next) |
-| F | Full repository audit and final handoff | Not started |
+| E | Engineering and business planning (`docs/engineering/`, `docs/business/`) | Complete |
+| F | Full repository audit and final handoff | In progress (next) |
 
 ## Completed tasks
 
@@ -53,13 +53,20 @@
   accounting engine with all 15 worked examples (mechanically verified),
   transaction lifecycle, offline-first architecture, backup and
   restoration, synchronisation assessment frame, security architecture.
+- [x] Stage E: engineering plan — development prerequisites, exact
+  implementation sequence, coding standards, full testing strategy with
+  release gates, measurable performance budgets, release engineering,
+  direct-APK distribution plan (sourced), troubleshooting. Business plan —
+  business model, monetisation with guarantees, pricing strategy with
+  sourced competitor landscape, go-to-market, phased launch plan,
+  customer acquisition, support strategy, legal and compliance research
+  (DPDP Act 2023 / Rules 2025).
 
 ## Incomplete tasks (highest first)
 
-1. Stage E: engineering standards, testing strategy, APK distribution plan,
-   business and monetisation documents (`docs/engineering/`,
-   `docs/business/`).
-2. Stage F: full audit, link checks, final state and handoff update.
+1. Stage F: full audit — run the documentation checker, verify internal
+   links and consistency, verify all commits and authorship, update the
+   final state and handoff.
 
 ## Approved decisions
 
@@ -97,13 +104,10 @@ offline-first sync posture, D-012 categories-as-accounts — see
 
 ## Exact next actions
 
-1. Execute Stage E: the eight `docs/engineering/` documents (prerequisites,
-   implementation sequence, coding standards, testing strategy,
-   performance requirements, release engineering, APK distribution,
-   troubleshooting) and the eight `docs/business/` documents; commits
-   `docs: define engineering standards and delivery plan` and
-   `docs: define business model and monetisation`.
-2. Then the Stage F audit — see `HANDOFF.md` § 12.
-3. Owner answers the pending decisions in
+1. Stage F audit: `python scripts/check_docs.py`, consistency review
+   (decisions, feature tiers, requirements IDs), update `HANDOFF.md`,
+   `docs/context/SESSION_LOG.md` and this file with final verified
+   commits; final commit `docs: final audit, update project handoff`.
+2. Owner answers the pending decisions in
    `docs/context/PENDING_DECISIONS.md` (framework, licence, pricing,
    FOMO identity) to close Phase 1.

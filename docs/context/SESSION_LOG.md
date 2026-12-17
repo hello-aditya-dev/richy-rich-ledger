@@ -117,3 +117,31 @@ Verification performed: ...
 - **Verification performed:** worked-example verification script passes
   (ALL WORKED EXAMPLES VERIFIED); `scripts/check_docs.py` green before
   commit; push verification after commit.
+
+### S-001 / Stage E — engineering and business planning
+
+- **Work completed:** engineering set — prerequisites and device matrix,
+  ordered implementation sequence with per-task verification, coding
+  standards, testing strategy with release gates, 13 performance budgets,
+  release engineering (CI, signing, checksums, staged rollout, rollback),
+  direct-APK distribution plan (sideload guidance per SRC-004, signing,
+  update mechanism), troubleshooting playbook. Business set — business
+  model (zero-infrastructure free core), monetisation with the five
+  guarantees and Razorpay cost model (SRC-006), pricing strategy against
+  the sourced landscape (SRC-007/011), go-to-market channels, phased
+  launch plan (alpha → beta → GA), customer acquisition funnel, support
+  strategy, and legal/compliance research (DPDP Rules 2025 —
+  SRC-012/013/014).
+- **Documents changed:** all of `docs/engineering/` and `docs/business/`,
+  plus checkpoint updates to `PROJECT_STATE.md`, `CHANGELOG.md`,
+  `scripts/check_docs.py`.
+- **Decisions made:** none new; D-009/D-010 exercised in plans, remain
+  proposed.
+- **Research performed:** consolidation of existing sources only; no new
+  sources opened.
+- **Problems encountered:** none.
+- **Commits created:** `docs: define engineering standards and delivery
+  plan`; `docs: define business model and monetisation` (hashes recorded
+  at the next checkpoint).
+- **Verification performed:** `scripts/check_docs.py` green before commit;
+  push verification after commit.
