@@ -5,6 +5,28 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.3.0] — 2026-12-17 (Phase 1: implementation start — session S-003)
+
+### Added
+
+- **D-017** (owner-directed): implementation start + the development
+  repository `richy-rich-app`; pending decision 7 resolved by explicit
+  owner chat instruction. The stack (D-007) and Option A network
+  posture (D-014) are implemented as the starter prompt directs, with
+  formal ratification invited.
+- **Session S-003 log** (`docs/context/SESSION_LOG.md`): Track 0
+  validation-spike record — context recovery, environment build-out,
+  the harness port (byte-identical 46/46), the Compose prototype,
+  ADR-0001, toolchain findings (AGP 9 built-in Kotlin, compileSdk 37.2).
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: S-003 snapshot — the development
+  repository now exists and carries the implementation; the planning
+  repository remains the permanent project memory.
+- `docs/context/PENDING_DECISIONS.md`: item 7 resolved; items 2 and 3
+  note the owner-directed implementation posture.
+
 ## [0.2.0] — 2026-12-17 (Phase 0.1: critical audit & implementation readiness)
 
 ### Added

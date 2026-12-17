@@ -245,3 +245,78 @@ confirms every commit attributed to `hello-aditya-dev`), followed by
 this state-file verification commit. **The chat-shared credential is to
 be treated as exposed and revoked/rotated — no future session may reuse
 it.**
+
+## Session S-003 — 2026-12-17 — Implementation begins: Track 0 validation spike
+
+### Directive
+
+The owner directed implementation to start in chat (2026-12-17):
+"Read the attached RICHY_RICH_MASTER_BUILD_PROMPT.md completely. Treat it
+as the master development directive… Recover the current context from
+GitHub, verify the project state, and begin implementation in the exact
+sequence specified. Every meaningful step must be documented, committed
+and pushed." Per this register's own rules (explicit owner chat
+instruction), pending decision 7 — implementation start — is resolved.
+The directive also supplies the working credential for pushes (same
+handling rules as before: one-time use per push, never stored or echoed;
+revoke/rotate after the session — see PROJECT_STATE § credential).
+
+### Recovery and environment (Step 1–2 of the starter prompt)
+
+- Planning repo cloned and the full context chain read (README,
+  PROJECT_STATE, MASTER_CONTEXT, HANDOFF, IMPLEMENTATION_READINESS,
+  IMPLEMENTATION_BACKLOG, ACCOUNTING_ENGINE, the verification harness
+  sources, APPLICATION_STRUCTURE, TECHNOLOGY_DECISIONS §5,
+  CODING_STANDARDS).
+- `python3 scripts/verification/run_all.py` reproduced locally: 46/46,
+  ALL CHECKS PASSED (the baseline is intact).
+- Development repository created: **`hello-aditya-dev/richy-rich-app`**
+  (D-017). Build environment verified and assembled: Gradle 9.9.4,
+  AGP 9.5.3 (built-in Kotlin, KGP 2.5.0 pinned at root), SQLDelight
+  2.4.1, Compose BOM 2026.12.00, compileSdk 37.2 / targetSdk 37 /
+  minSdk 26, Android SDK + JDK 21 (Temurin, checksum-verified).
+
+### Work completed (development repository, conventional commits)
+
+| Commit | Content |
+| --- | --- |
+| `df18274` | chore: bootstrap — CI (build+tests, ktlint 1.8.0 + detekt 1.23.8 SHA-256-pinned, Option A no-network audit), version catalog, wrapper, core:domain skeleton |
+| `bf42bc9` | feat(domain): the double-entry reference model ported to pure Kotlin |
+| `a5e3a8f` | test(domain): E1–E33 + P01–P12 — **reproduces the Python harness 46/46 output byte-for-byte**, incl. a bit-exact MT19937 port of CPython's random.Random verified against a Python 3.12 fixture (the property tests exercise the identical journals Python did) |
+| `3bd8fa3` | fix(ci): sdkmanager located by absolute path on hosted runners |
+| `98281da` | feat(app): Compose ledger-scrolling prototype (10k deterministic rows, perf-shaped: immutable rows, precomputed running balances, stable keys) + ADR-0001; release-unsigned APK **0.94 MB** (budget ≤ 25 MB — PASS); Option A verified: the merged manifest declares **zero network permissions** |
+| `a4204e2` | fix(ci): detekt CLI flag fix |
+
+### Verification performed
+
+- `:core:domain:test` — 48 tests, 0 failures; harness output
+  byte-identical to the golden file generated from the Python harness.
+- `:app:testDebugUnitTest` — 3 tests, 0 failures (formatter/ledger data).
+- ktlint + detekt clean on all sources (Compose conventions configured
+  in .editorconfig + detekt.yml).
+- Merged release + debug manifests audited with aapt2: no INTERNET, no
+  network permissions of any kind (Option A holds from the first APK).
+- Every push remote-verified (`git ls-remote` == local HEAD at each
+  step); all commits authored as `hello-aditya-dev` (D-003).
+
+### Track 0 status (ADR-0001 in the dev repo)
+
+0.1 ✅ done · 0.3 ✅ done (the critical gate) · 0.2 ◐ prototype built,
+frame-budget measurement (P-06, 60 fps / zero jank > 32 ms) pending
+reference hardware · 0.4 ◐ APK size 0.94 MB PASS vs 25 MB, cold-start
+(P-01 ≤ 2 s) pending reference hardware. Nothing unmeasured is claimed
+passed; measurement methodology is documented in ADR-0001.
+
+### Known deviations / notes for the next session
+
+1. `ktlint` + `detekt` had to learn the @Composable PascalCase
+   convention (editorconfig + detekt ignoreAnnotated) — a tooling
+   accommodation, not a blueprint deviation.
+2. lint-vital (`checkReleaseBuilds`) is deferred to CI/Track 4
+   (memory ceiling in constrained build environments) — recorded in
+   ADR-0001.
+3. Next: Track 1 in strict order — 1.1 Money type (exponents JPY=0,
+   BHD=3, overflow guards), then the SQLDelight schema v0.2
+   (DATABASE_SCHEMA.md) with migration tests, the atomic repository
+   (kill-mid-write), and derived queries parity (property: query
+   results == domain-computed values).

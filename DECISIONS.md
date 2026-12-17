@@ -236,3 +236,31 @@
   the licence model; both are product decisions the audit deliberately
   routes rather than takes (PENDING-2, and the payment design's own
   ratification rides with PENDING-1).
+
+## D-017 — Implementation start; development repository `richy-rich-app`
+
+- **Date:** 2026-12-17 (S-003) · **Status:** Owner-directed (chat);
+  formal register ratification invited
+- **Context:** pending decision 7 (implementation start) was the only
+  hard blocker; the starter prompt also requires a development
+  repository separate from this planning repository, but no name was
+  ever fixed.
+- **Selected:** the owner directed implementation to begin in chat
+  ("Treat it as the master development directive… begin implementation
+  in the exact sequence specified. Every meaningful step must be
+  documented, committed and pushed"), which per this register's own
+  rules (explicit owner chat instruction) resolves PENDING-7. The
+  development repository is **`hello-aditya-dev/richy-rich-app`**
+  (public; application id `io.github.helloadityadev.richyrich` per the
+  starter prompt). The same directive instructs following the starter
+  prompt verbatim, so the recommended stack (D-007: Kotlin + Compose,
+  SQLDelight, minSdk 26) and the Option A network posture (D-014) are
+  **implemented as directed**; their formal register ratification
+  remains invited and is unchanged in substance.
+- **Recorded effects:** Phase 1 (implementation) is open; Track 0 of
+  the backlog ran to completion-with-two-open-measurements (ADR-0001 in
+  the dev repo); all work lands in the development repository with
+  this repository as permanent memory.
+- **Owner override:** none expected; the owner may rename the
+  development repository or adjust the directive at any time before
+  external users depend on it.

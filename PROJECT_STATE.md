@@ -5,117 +5,92 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-17 (session S-002 — Phase 0.1 critical audit,
-  complete)
-- **Repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
+- **Snapshot date:** 2026-12-17 (session S-003 — implementation start,
+  Track 0 validation spike, in progress)
+- **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
-- **Overall phase:** Phase 0 complete + **Phase 0.1 (critical audit and
-  implementation readiness) complete** — the blueprint is now internally
-  consistent, mechanically verified where verifiable, and implementation-
-  ready. Awaiting owner decisions for Phase 1 closure.
+- **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
+  (public, branch `main`) — created this session (D-017); the planning
+  repository remains the permanent project memory and never holds
+  application code.
+- **Overall phase:** Phase 1 (implementation) — **authorised by the owner
+  in chat on 2026-12-17** (pending decision 7 resolved by explicit owner
+  instruction). Track 0 of the implementation backlog is complete except
+  two device-bound measurements; Track 1 is next.
 
-## Session S-002 progress (Phase 0.1 directive)
+## Session S-003 progress (implementation start)
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| M0 | Repository recovery + credential posture | Complete |
-| M1 | Full documentation read + verification harness | Complete (46/46 checks) |
-| M2 | Accounting corrections (E4, void model, FX policy, E16–E33) | Complete |
-| M3 | Database schema v0.2 + traceability matrix | Complete |
-| M4 | Network Option A decision + payment/entitlement architecture + security/backup depth | Complete |
-| M5 | Product consistency + stack finalisation + screen-level specs | Complete |
-| M6 | Legal re-verification + application identity + fee arithmetic | Complete |
-| M7 | Findings register + independent adversarial review | Complete |
-| M8 | Readiness report + backlog + implementation starter prompt | Complete |
-| M9 | Context close-out (this update) | Complete |
+| Step 1 | Context recovery, harness reproduction (46/46), environment build-out | Complete |
+| 0.1 | Development repository + CI from first commit | Complete (`df18274`) |
+| 0.3 | E1–E33 + P01–P12 ported to core:domain (pure Kotlin) | Complete — output byte-identical to the Python harness (`a5e3a8f`) |
+| 0.2 | Compose ledger prototype scrolling 10k rows | Prototype complete (`98281da`); frame-budget measurement (P-06) pending reference hardware |
+| 0.4 | APK size + cold start | Size PASS: release-unsigned 0.94 MB (≤ 25 MB); cold start (P-01 ≤ 2 s) pending reference hardware |
+| CI | build+tests, ktlint+detekt (pinned), Option A audit | Active; intermediate failures fixed in-session (`3bd8fa3`, `a4204e2`) |
 
-## Completed in S-002 (summary)
+## Implementation facts (established this session)
 
-- [x] Repository verified against remote at baseline `62be6aa`; local ==
-  remote before work began.
-- [x] **Independent accounting verification harness** in
-  `scripts/verification/` — deterministic, 46/46 checks green (E1–E33 +
-  P01–P12); business-economics arithmetic script added.
-- [x] **Critical accounting corrections, all harness-proven:** credit-card
-  purchase reduces net worth (F-001); append-only void model (F-002);
-  weighted-average-cost FX policy with a single net-worth basis (F-007,
-  F-008); 18 new worked examples E16–E33 (F-024).
-- [x] **Schema v0.2:** `txn_events`, `recurring_instance` run-book,
-  `settings` (base currency), local-date semantics, `payload_json`,
-  unique-reversal constraint, PK'd rates, closable accounts + the full
-  feature-to-schema traceability matrix.
-- [x] **Network architecture resolved:** Option A (no INTERNET permission)
-  selected and documented with the full permission/egress matrices;
-  browser checkout + offline-verified Ed25519 licence keys designed
-  end-to-end (new `PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`).
-- [x] **Security & backup depth:** key classes, nonce discipline, Argon2id
-  calibration honesty, full RICHY-BACKUP container format, expanded
-  threat model and testing suite.
-- [x] **Product consistency:** loans P1 (F-011), currency scope (F-016),
-  P0 traceability matrix, gates updated to the 33-example suite.
-- [x] **Stack finalised:** full table with SQLDelight justification,
-  minSdk 26, testing frameworks, CI, reproducibility (D-007 pending).
-- [x] **UI/UX:** screen-level specifications for all MVP screens +
-  component-to-screen matrix; FOMO identity re-verified live (SRC-019).
-- [x] **Legal:** phased DPDP commencement documented (Rule 4 already in
-  force since 13 Nov 2026; main duties mid-May 2027); confirmed/good-
-  practice/assumption/professional separation; sources SRC-020..024.
-- [x] **Audit set:** `docs/audits/` — findings register (30 findings: 27
-  resolved, 3 routed to owner), independent review (6 additional findings,
-  all resolved), readiness report (scored 9.0/10 with deductions
-  explained), backlog, implementation starter prompt.
-- [x] Documentation integrity checker extended (94 required files) and
-  green.
+- **Toolchain:** Gradle 9.9.4 · AGP 9.5.3 with **built-in Kotlin** (the
+  `org.jetbrains.kotlin.android` plugin is gone; KGP 2.5.0 pinned once at
+  the root build) · SQLDelight 2.4.1 (catalog-pinned, not yet applied —
+  Track 1.6) · Compose BOM 2026.12.00 · **compileSdk 37.2** /
+  targetSdk 37 / minSdk 26 (the Compose BOM artifacts require ≥ 37.1;
+  platform `android-37.2` from the stable channel).
+- **The acceptance baseline is live in CI:** `:core:domain:test` asserts
+  the harness output against a golden file generated from the Python
+  harness, and the property tests run on a bit-exact MT19937 port of
+  CPython's `random.Random` — 48 tests, 0 failures.
+- **Option A verified on the artifact:** the merged debug and release
+  manifests declare zero network permissions (aapt2 audit); the CI
+  no-network job guards the sources.
+- Full details and honest measurement status: `ADR-0001` in the
+  development repository (`docs/adr/0001-validation-spike.md`).
 
-## Push status — resolved (2026-12-17, in-session)
+## Push status
 
-After the close-out, the owner supplied a reauthorised credential in
-chat. The seven Phase 0.1 commits (`b286b73` harness → `d821a2a`
-close-out) were pushed and **the remote was verified against local
-`main`**: `git ls-remote` == local HEAD at
-`d821a2ae9fee9f0e1fa19dd6bfe26752af4b31ed`, and the public commits page
-attributes every commit to `hello-aditya-dev` (D-003 respected), followed
-by this state-file verification commit. The credential was used **only**
-as a one-time push credential — never written to remote URLs, git
-config, files or commits, and filtered from all output — and, because it
-was shared in plaintext chat, it is to be treated as exposed exactly
-like the first PAT: **revoke/rotate it now that the push is complete.**
-No future session may reuse it.
+All session commits in both repositories are pushed and remote-verified
+(`git ls-remote` == local HEAD at each checkpoint). The working
+credential was supplied by the owner in chat and is used only as a
+one-time push credential (never stored in remote URLs, git config,
+files or commits, never echoed in output). Because it was shared in
+plaintext chat, it must be **revoked/rotated once the session's pushes
+are complete** — the same rule the S-002 credential followed.
 
 ## Approved decisions
 
-D-001, D-002 (amended S-002: verification utilities authorised), D-003,
-D-013 — see `DECISIONS.md`.
+D-001, D-002 (amended S-002), D-003, D-013 — see `DECISIONS.md`.
 
-## Proposed decisions (await the owner)
+## Decisions directed by the owner this session (recorded, ratification invited)
 
-D-004 licence; D-005/D-006 accounting core; D-007 framework (PENDING-3);
-D-008 SQLDelight; D-009 APK distribution; D-010 pricing; D-011 sync;
-D-012 categories-as-accounts; **D-014 network Option A (PENDING-1 — the
-key new one)**; D-015 FX carrying policy; D-016 loans-P1 + licence keys.
-Full list with consequences: `docs/context/PENDING_DECISIONS.md` (9 items)
-and `docs/audits/IMPLEMENTATION_READINESS.md` § 2.
+D-017 (implementation start + development repository naming). The owner's
+chat directive also instructed following the starter prompt verbatim,
+which fixes the stack (D-007: Kotlin + Compose, SQLDelight, minSdk 26)
+and the Option A network posture (D-014) for implementation purposes;
+`DECISIONS.md` records these as owner-directed with formal register
+ratification still invited.
 
 ## Known problems and blockers
 
-1. **Push blocker — RESOLVED (2026-12-17):** all Phase 0.1 commits are
-   pushed and remote-verified; remaining housekeeping is revoking/rotating
-   the chat-shared credential (see the push status above).
-2. Owner decisions (PENDING-1..3 + the pre-existing set) gate Phase 1
-   closure; everything technical is resolved or explicitly deferred with
-   a gate and an owner.
+1. **Device measurements pending** (not blockers for Track 1): 60 fps
+   scroll (P-06) and cold start ≤ 2 s (P-01) need reference hardware;
+   methodology documented in ADR-0001.
+2. Two CI iterations were needed for hosted-runner specifics
+   (sdkmanager path; detekt CLI flags) — resolved; watch the next runs
+   to confirm green.
 
 ## Exact next actions
 
-1. **Owner:** revoke/rotate the chat-shared credential (housekeeping — it
-   served its one-time purpose), then answer
-   `docs/context/PENDING_DECISIONS.md` — in impact order: the network
-   architecture (D-014), the framework (D-007), loans (D-016), then the
-   pre-existing items.
-2. **Next session:** execute `docs/context/CONTEXT_RECOVERY.md`; verify
-   the remote HEAD equals the pushed Phase 0.1 close-out commit; record
-   the owner's answers in `DECISIONS.md`; Phase 1 closes.
-3. **When implementation is authorised:** use
-   `docs/context/IMPLEMENTATION_STARTER_PROMPT.md` verbatim in a fresh
-   chat; the task order is `docs/context/IMPLEMENTATION_BACKLOG.md`
-   (Track 0 = the three-day validation spike).
+1. **Next session:** continue Track 1 in strict order
+   (`docs/context/IMPLEMENTATION_BACKLOG.md`): 1.1 Money type
+   (per-currency exponent, JPY=0/BHD=3, overflow guards) → 1.2/1.3/1.4/1.5
+   (largely satisfied by the ported engine — formalise against the
+   backlog's criteria) → 1.6 SQLDelight schema v0.2 + migrations →
+   1.7 atomic repository (idempotency, posting immutability,
+   kill-mid-write tests) → 1.8 derived queries parity. Gate 1: the full
+   E1–E33 suite green in core:domain CI (already green — keep it so).
+2. **Owner (housekeeping):** revoke/rotate the chat-shared credential;
+   confirm the FOMO identity (PENDING-1); ratify D-007/D-014 formally in
+   `DECISIONS.md` when convenient.
+3. Keep updating this repository's state files at every milestone — the
+   repository, not any chat, is the memory.
