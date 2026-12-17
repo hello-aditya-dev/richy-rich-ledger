@@ -87,3 +87,33 @@ Verification performed: ...
   (hash recorded at the next checkpoint).
 - **Verification performed:** `scripts/check_docs.py` green before commit;
   push verification after commit.
+
+### S-001 / Stage D — technical architecture and accounting engine
+
+- **Work completed:** system architecture (layered, journal-first, with
+  Mermaid data flow); framework comparison across the directive's 14
+  criteria with a documented recommendation (Kotlin + Jetpack Compose;
+  Flutter runner-up; React Native not recommended now) citing official
+  sources (SRC-008/009/010); data architecture; database schema (12
+  tables, indexes, derived queries, no stored balances); application
+  structure (Gradle modules, pure-Kotlin domain); internal API contracts,
+  deep links and backup format; accounting engine specification with
+  invariants, validation rules and all 15 worked examples — each example
+  verified by a mechanical double-entry simulation in the session workspace
+  (script intentionally outside the repository per D-002); transaction
+  lifecycle state machines; offline-first architecture; backup and
+  restoration plan (Argon2id + AES-256-GCM); synchronisation assessment
+  frame; security architecture with threat model.
+- **Documents changed:** all of `docs/architecture/`, plus checkpoint
+  updates to `PROJECT_STATE.md`, `CHANGELOG.md`, `scripts/check_docs.py`.
+- **Decisions made:** D-005..D-008, D-011 exercised in specifications;
+  all remain *proposed* pending owner approval.
+- **Research performed:** framework positioning consolidated from
+  SRC-008/009/010 (opened in Stage A); no new sources.
+- **Problems encountered:** none.
+- **Commits created:** `docs: define technical architecture`;
+  `docs: design accounting engine and transaction lifecycle` (hashes
+  recorded at the next checkpoint).
+- **Verification performed:** worked-example verification script passes
+  (ALL WORKED EXAMPLES VERIFIED); `scripts/check_docs.py` green before
+  commit; push verification after commit.

@@ -79,6 +79,18 @@ REQUIRED_FILES = [
     "docs/design/INTERACTION_SPECIFICATION.md",
     "docs/design/ACCESSIBILITY.md",
     "docs/design/ANIMATION_GUIDELINES.md",
+    "docs/architecture/SYSTEM_ARCHITECTURE.md",
+    "docs/architecture/TECHNOLOGY_DECISIONS.md",
+    "docs/architecture/DATA_ARCHITECTURE.md",
+    "docs/architecture/DATABASE_SCHEMA.md",
+    "docs/architecture/ACCOUNTING_ENGINE.md",
+    "docs/architecture/TRANSACTION_LIFECYCLE.md",
+    "docs/architecture/OFFLINE_FIRST_ARCHITECTURE.md",
+    "docs/architecture/BACKUP_AND_RESTORATION.md",
+    "docs/architecture/SECURITY_ARCHITECTURE.md",
+    "docs/architecture/SYNCHRONISATION_PLAN.md",
+    "docs/architecture/API_ARCHITECTURE.md",
+    "docs/architecture/APPLICATION_STRUCTURE.md",
 ]
 
 SECRET_PATTERNS = [

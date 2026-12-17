@@ -39,3 +39,16 @@ This project's planning documentation tracks versions as
   information architecture with sitemap, navigation specification
   (4 tabs + central add), interaction specification, accessibility
   commitments and animation guidelines.
+- Technical architecture: system architecture (layered, journal-first),
+  framework comparison across 14 criteria with a Kotlin + Jetpack Compose
+  recommendation (proposed, pending approval), data architecture, SQLite
+  database schema, application structure, internal API contracts, and the
+  offline-first, backup/restoration, synchronisation-assessment and
+  security-architecture plans.
+- Accounting engine specification: double-entry core, integer minor units,
+  invariants INV-1..INV-8, validation rules, editing/voiding policies, and
+  all 15 mandatory worked examples (income, expense, transfer, credit-card
+  purchase and repayment, refund, split, opening balance, reversal, edit,
+  void, multi-currency with FX residuals, invalid-entry rejection,
+  duplicate prevention, interrupted-write atomicity) — each mechanically
+  verified by simulation during documentation.
