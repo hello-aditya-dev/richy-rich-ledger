@@ -21,6 +21,7 @@
 | 9 | FTS table declared duplicate `tag`/`tags` columns with no population strategy | Single `tag` column, `txn_id` column for row mapping; contentless table maintained by the repository layer on post, rebuilt on migration | F-012 |
 | 10 | Account closure was undefined (archive existed, close did not) | `closed_at` column + the zero-balance rule (E31: closure requires a zero balance; the final adjustment entry records where the money went) | F-024 |
 | 11 | No audit trail for reference-data changes (rename/merge payees, categories) | `txn_events` covers journal lifecycle; reference-data merges keep a `payload_json` record per event (merge/rename are events, history preserved by design) | F-012 |
+| 12 | Draft/pending shells had nowhere to store their intended entries (postings may not exist, so the shell needs its own payload) — found by the independent review pass (IR-2) | `txn.payload_json` holds the shell's accounts/amounts/links; NULL once posted | IR-2 |
 
 **Schema arithmetic parity.** The schema mirrors the verified engine
 exactly: every constraint above is exercised by

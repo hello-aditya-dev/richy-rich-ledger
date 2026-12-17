@@ -168,8 +168,9 @@ Never commit tokens, API keys, passwords, `.env` files or Android signing
 keys to this repository. No private personal information in a public repo.
 For the future application: local data encryption, Android Keystore, biometric
 app lock, encrypted backups, privacy-by-design, DPDP Act 2023 alignment
-(DPDP Rules 2025 notified 14 Nov 2025; substantive enforcement from
-14 May 2027 — see `docs/business/LEGAL_AND_COMPLIANCE.md`).
+(DPDP Rules 2025 notified Nov 2025; phased commencement — main operating
+duties mid-May 2027, re-verified 2026-12-17 — see
+`docs/business/LEGAL_AND_COMPLIANCE.md`).
 
 ## 11. Rejected approaches (do not revisit without owner authorisation)
 

@@ -365,10 +365,17 @@ any write (P08 proves a rejection leaves the journal identical).
 
 ### E14 — Duplicate posting
 
-The same idempotency key (e.g. device + timestamp + payload hash) posted
-twice: **same payload → the original entry returned (idempotent); a
-different payload with the same key → rejected**. The `UNIQUE` constraint
-backs the domain check (INV-8, P07).
+The same idempotency key (a client-generated **UUID identifying one
+creation attempt**, carried with the entry) posted twice — a crash-retry,
+a double-tap: first attempt accepted, retry returns the original entry
+(idempotent success); the same key with a *different* payload is rejected.
+The `UNIQUE` constraint backs the domain check (INV-8, P07).
+
+**Deliberate duplicates are possible** ("₹300 to Auto again? Keep both"):
+the second entry carries a **new** idempotency key, because it is a new
+creation intent — duplicate *detection* is a UX prompt
+(`../features/TRANSACTIONS.md`), never a key collision. A payload-derived
+key would make intentional duplicates unrepresentable.
 
 ### E15 — Interrupted database write
 

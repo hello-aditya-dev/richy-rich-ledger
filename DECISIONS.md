@@ -9,7 +9,7 @@
 | ID | Title | Status |
 | --- | --- | --- |
 | D-001 | Public GitHub repository `richy-rich-ledger` under `hello-aditya-dev` | Approved |
-| D-002 | Planning-only phase: no application code in this repository | Approved |
+| D-002 | Planning-only phase: no application code in this repository | Approved (amended S-002) |
 | D-003 | Commits authored by the owner's identity, never an agent identity | Approved |
 | D-004 | Licensing: remain all-rights-reserved until explicit owner approval | Proposed |
 | D-005 | Internal double-entry accounting engine behind simple UX | Proposed |
@@ -20,6 +20,10 @@
 | D-010 | Freemium; free core includes full ledger and export | Proposed |
 | D-011 | Offline-first; cloud sync is a future optional paid capability | Proposed |
 | D-012 | Categories modelled as accounts in the chart of accounts | Proposed |
+| D-013 | Verification harness lives in the planning repository | Approved (owner directive, Phase 0.1) |
+| D-014 | Network architecture Option A: no INTERNET permission in the app | Proposed (ratification pending) |
+| D-015 | FX carrying policy: weighted-average cost; net worth at book value | Proposed (audit recommendation) |
+| D-016 | Loans are P1; licences verified offline via Ed25519 keys | Proposed (audit recommendation) |
 
 ---
 
@@ -41,16 +45,24 @@
 
 ## D-002 — Planning-only phase
 
-- **Date:** 2026-12-17 · **Status:** Approved
+- **Date:** 2026-12-17 · **Status:** Approved (amended in S-002, Phase 0.1)
 - **Context:** the directive explicitly prohibits application implementation
   in this phase (no screens, no engine, no APK, no backend).
 - **Selected:** this repository contains documentation, research, diagrams and
-  project-management templates only; the single exception is
-  `scripts/check_docs.py`, a read-only CI documentation checker.
+  project-management templates only.
+- **S-002 amendment (owner-directed via the Phase 0.1 directive):** the
+  owner explicitly authorised **small, isolated verification utilities**
+  that validate the documented accounting model. Accordingly,
+  `scripts/verification/` (the independent double-entry reference model,
+  worked-example suite E1–E33, property tests P01–P12, business-economics
+  arithmetic) is a permitted exception — specification tooling, never
+  application code. The prohibition on application implementation is
+  otherwise unchanged; the future development repository remains the home
+  for the application.
 - **Reasoning:** sequencing discipline — approvals for framework, licence and
   scope precede code.
-- **Consequences:** implementation work happens in a future phase/repository;
-  the transition is a Phase 1 exit criterion in the roadmap.
+- **Consequences:** implementation work happens in the development
+  repository; the transition is a Phase 1 exit criterion in the roadmap.
 
 ## D-003 — Commits authored by the owner's identity
 
@@ -161,3 +173,66 @@
   chart of accounts (optionally hierarchical); tags remain a separate
   many-to-many layer. This removes duplicated concepts and makes category
   reports journal-derived.
+
+## D-013 — Verification harness lives in the planning repository
+
+- **Date:** 2026-12-17 (Phase 0.1) · **Status:** Approved (owner-directed)
+- **Context:** the Phase 0.1 directive explicitly authorises "small,
+  isolated verification utilities that validate the documented accounting
+  model" and demands reproducible evidence.
+- **Selected:** `scripts/verification/` — an independent reference model,
+  the E1–E33 worked-example suite, P01–P12 property tests and the
+  business-economics arithmetic; deterministic, stdlib-only, run by
+  `run_all.py`. It is the acceptance baseline the future `core:domain`
+  test suite must reproduce.
+- **Consequences:** amends D-002's "no executable code" rule for exactly
+  this class of tooling; application code still never enters this
+  repository.
+
+## D-014 — Network architecture Option A: no INTERNET permission
+
+- **Date:** 2026-12-17 (Phase 0.1) · **Status:** Proposed (ratification
+  pending — PENDING-1)
+- **Context:** the v1 foundation claimed "cannot phone home" while
+  planning in-app payments, crash upload, cloud backup, FX lookups and
+  update checks — impossible together (finding F-009).
+- **Selected (proposed):** declare **no INTERNET permission**. Payments
+  via browser checkout + offline-verified Ed25519 licence keys; cloud
+  backup via the user's own cloud app through the share sheet; manual
+  FX rates; browser update hand-off; crash reporting dropped. The only
+  capability requiring the alternative (Option B: declared network) is
+  multi-device sync — already gated behind D-011's assessment, and if
+  approved it ships as a clearly messaged major update.
+- **Trade-offs:** verifiable privacy guarantee and zero attack surface
+  versus in-app convenience flows; renewals become annual passes with
+  local reminders rather than auto-charging mandates.
+
+## D-015 — FX carrying policy: weighted-average cost; net worth at book value
+
+- **Date:** 2026-12-17 (Phase 0.1) · **Status:** Proposed (audit
+  recommendation, harness-proven)
+- **Context:** three inconsistent conversion bases were in circulation
+  and E12 silently buried a basis gain (findings F-007/F-008).
+- **Selected (proposed):** FX accounts carry (native, base book value);
+  out-flows release at the running average rate with explicit realised
+  FX gain/loss postings; refunds reverse at original rates; net worth
+  converts at book value; the market view is a derived disclosure;
+  revaluation entries are specified for post-MVP only.
+- **Evidence:** harness E12, E24–E27, E33, P06, P12 — all green.
+
+## D-016 — Loans are P1; entitlements verified offline via signed keys
+
+- **Date:** 2026-12-17 (Phase 0.1) · **Status:** Proposed (audit
+  recommendation)
+- **Context:** loan priority was contradictory (P0 in one document, P1
+  in two, absent from the MVP list — F-011); Pro entitlements had no
+  design at all (F-010).
+- **Selected (proposed):** loans resolved to **P1** (ACC-07) — the MVP
+  already exercises liability mechanics via credit cards; EMI treatment
+  is its own first-follow-up release. Pro entitlements use
+  Ed25519-signed licence keys verified offline (see
+  `docs/architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`).
+- **Owner override:** the owner may promote loans into the MVP or reject
+  the licence model; both are product decisions the audit deliberately
+  routes rather than takes (PENDING-2, and the payment design's own
+  ratification rides with PENDING-1).

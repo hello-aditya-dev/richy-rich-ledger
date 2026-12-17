@@ -1,0 +1,83 @@
+# IMPLEMENTATION_BACKLOG.md
+
+> The ordered task backlog from blueprint to MVP — the Phase 0.1 bridge
+> from the roadmap (`../product/PRODUCT_ROADMAP.md`) to the first day of
+> the development repository. Every task carries its verification
+> criterion; a task is done only when its verification passes. Track
+> order mirrors `../../engineering/IMPLEMENTATION_SEQUENCE.md` with the
+> Phase 0.1 amendments (spike first; harness as baseline; no-network
+> checks throughout).
+
+## Track 0 — Validation spike (3 days, before anything)
+
+| # | Task | Verification |
+| --- | --- | --- |
+| 0.1 | Development repository created (separate from this planning repo); CI from first commit | Build + unit tests green on push; docs-integrity equivalent if docs are added |
+| 0.2 | Compose ledger prototype scrolling 10k rows | 60 fps, zero jank frames > 32 ms, on the low-end reference device (P-06) |
+| 0.3 | Port E1–E33 + P01–P12 to `core:domain` (pure Kotlin) | The ported suite reproduces `scripts/verification/run_all.py`'s 46/46 output exactly |
+| 0.4 | Measure APK size + cold start on the spike build | ≤ 25 MB (P-12); ≤ 2 s (P-01); results recorded as ADRs |
+
+**Gate 0:** all four pass → Track 1 begins; any failure → stack decision
+revisited with evidence (Flutter runner-up documented).
+
+## Track 1 — Accounting engine and database (strictly sequential)
+
+| # | Task | Verification |
+| --- | --- | --- |
+| 1.1 | `Money` type: minor units + per-currency exponent; formatting | Unit tests incl. JPY=0, BHD=3, overflow guards |
+| 1.2 | Journal model: entries, postings, links (`reverses` UNIQUE, `refund_of`, `supersedes`, `payload_json`) | Property tests INV-1/2/3 on random journals |
+| 1.3 | Validation gate (E13 rules incl. FX:\* transfer rule, self-transfer) | Every invalid shape rejected with typed errors |
+| 1.4 | Void/reversal/refund mechanics incl. cumulative caps | E9–E11, E16–E18, E28–E33 pass |
+| 1.5 | FX average-cost engine (outflow release, explicit gains/losses, rounding residual) | E12, E24–E27, E33 + P06 replay consistency |
+| 1.6 | Schema v0.2 in SQLDelight + migrations + `txn_events` + `recurring_instance` | Migration tests; schema matches `DATABASE_SCHEMA.md` |
+| 1.7 | Repository: atomic writes, idempotency (UUID keys, retry-safe), posting immutability triggers | E14/E15 + P07/P08 as DB integration tests incl. kill-mid-write |
+| 1.8 | Derived queries: balances (`v_posted_posting`), running balances, net worth at book value | Query results == domain-computed values (property) |
+
+**Gate 1 (Track 1 exit):** the full E1–E33 suite green in `core:domain`
+CI; property tests green; nothing downstream starts before this gate.
+
+## Track 2 — Application infrastructure
+
+| # | Task | Verification |
+| --- | --- | --- |
+| 2.1 | App shell: navigation (4 tabs + hero add), theming from tokens, Hilt wiring | Navigation smoke test; light/dark render |
+| 2.2 | App lock (PIN/pattern + BiometricPrompt) + FLAG_SECURE | Lock bypass attempt test (security suite) |
+| 2.3 | Encryption spike decision: SQLCipher-style vs Keystore-wrapped file + Argon2id calibration on low-end reference | ADR with measurements; ≤ 500 ms derivation; cold-open within budget |
+| 2.4 | Backup/restore service (RICHY-BACKUP v1 container) + integrity self-check (8 checks) | Round-trip gate; wrong-passphrase; bit-flip; kill-mid-restore |
+| 2.5 | Settings surfaces + base-currency setup | Persistence across restart; validation before first account |
+| 2.6 | **No-network enforcement:** CI manifest diff against the permission matrix + no-socket egress test | CI red if any permission/network path appears |
+
+## Track 3 — Features (order matters; UI after engine)
+
+| # | Task | Verification |
+| --- | --- | --- |
+| 3.1 | Accounts hub: create (INR), opening balances (E8), archive; close rule (E31) | E2E J1 completes |
+| 3.2 | Entry sheet: income/expense/transfer + keypad; drafts survive death | ≤ 3 taps task test (NFR-02) |
+| 3.3 | Splits, edit (void+repost), void with reason, refunds (incl. caps) | E2E mirrors E7/E10/E11/E16–E18 |
+| 3.4 | Payees, categories/tags + merge/rename history | Merge/rename tests |
+| 3.5 | Recurring rules + pending confirmations (run-book semantics) | Month-edge clamp + retry/crash tests (P10 port) |
+| 3.6 | Ledger views + running balances + filters | 60 fps @ 10k rows; property: balances match engine |
+| 3.7 | Global search (FTS, contentless population strategy) | ≤ 100 ms first results (NFR-03) |
+| 3.8 | Dashboard (net worth at book value, month summary, market-view disclosure) | Snapshot == engine-derived; ≤ 200 ms |
+| 3.9 | CSV export + share | Export→import round-trip gate |
+
+## Track 4 — Hardening and release
+
+| # | Task | Verification |
+| --- | --- | --- |
+| 4.1 | Security pass (bypass, tamper, licence forgery, nonce discipline) | `SECURITY_ARCHITECTURE.md` § 9 suite |
+| 4.2 | Performance pass on the named device matrix | All P-01..P-13 budgets |
+| 4.3 | Full QA matrix (offline airplane-mode, permission/egress audits, accessibility, update-install) | MVP gates 1–8 (`../product/MVP_SCOPE.md`) |
+| 4.4 | Release: CI signing, checksums, GitHub Releases beta channel | `RELEASE_ENGINEERING.md` checklist |
+| 4.5 | Post-MVP tracks (P1/P2 features) | Feature docs' acceptance criteria per phase |
+
+## Standing rules for the development repository
+
+1. Commits authored with the owner's identity (D-003); conventional
+   commits; small reviewable diffs.
+2. The planning repository remains the permanent project memory — update
+   `PROJECT_STATE.md`/`HANDOFF.md` here at every milestone.
+3. `python3 scripts/verification/run_all.py` stays green in this
+   repository whenever accounting documents change; the development
+   suite must reproduce its output.
+4. No secrets, no signing keys, no tokens in either repository, ever.

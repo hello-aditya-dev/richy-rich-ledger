@@ -94,12 +94,19 @@
 1. Hit a Pro surface (advanced analytics) → a plain, non-nagging
    explanation of what Pro adds.
 2. See the guarantee: the ledger and export are free forever.
-3. Subscribe (₹499/yr hypothesis) via Razorpay UPI.
+3. Continue to the website's secure checkout in the browser
+   (₹499/yr hypothesis; UPI-first via Razorpay), pay, and receive a
+   signed licence key — typed or scanned back into the app
+   (`../architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`; the app
+   itself holds no network permission).
+4. Pro unlocks instantly, verified offline.
 
 - **Implications:** paywall surfaces must never block core bookkeeping
-  (`../business/MONETISATION.md`); transparent pricing; offline grace.
-- **Edge cases:** subscription lapsed → data stays, Pro views pause, never
-  data loss.
+  (`../business/MONETISATION.md`); transparent pricing; offline grace by
+  design (the licence verifies on-device).
+- **Edge cases:** licence lapsed → data stays, Pro views pause, never
+  data loss; device change → the licence rides in backups or is re-issued
+  for the order id.
 
 ## Journey-level acceptance
 

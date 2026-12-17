@@ -72,7 +72,7 @@ Every function here is pure and unit-tested; the worked examples
 
 | Rule lives in | Example |
 | --- | --- |
-| `core:domain` | "sum of debits must equal sum of credits" (E1–E15) |
+| `core:domain` | "sum of debits must equal sum of credits" (E1–E33) |
 | `core:database` | transaction atomicity, migrations |
 | `core:designsystem` | tokens, 48 dp targets, contrast |
 | features | navigation-internal flows, UI state |

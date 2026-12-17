@@ -73,6 +73,8 @@ CREATE TABLE txn (
                      ('income','expense','transfer','adjustment','refund','reversal')),
   payee_id         INTEGER REFERENCES payee(id),
   note             TEXT,
+  payload_json     TEXT,            -- draft/pending shell data (accounts,
+                                    -- amounts, links); NULL once posted
   void_reason      TEXT,                           -- on reversal rows: why
   reverses_txn_id  INTEGER UNIQUE REFERENCES txn(id),  -- one reversal per entry, EVER (INV-9)
   refund_of_txn_id INTEGER REFERENCES txn(id),      -- refund link (cumulative caps, E17)
@@ -268,6 +270,12 @@ Rules: financial reporting uses `date_local` exclusively; scheduling uses
 UTC instants internally but materialises to local dates via the device's
 current time zone; India has no DST, but a traveller's zone change never
 re-dates existing entries (their `date_local` is fixed at entry time).
+
+**Scope: one book per install.** The schema describes a single book with
+one base currency (Phase 0.1 decision — a personal ledger's default).
+Multiple books (personal + business) would require namespaced accounts
+and a book selector; that is a future consideration with its own design,
+not an MVP behaviour.
 
 ## Design decisions embedded here
 
