@@ -23,3 +23,13 @@ This project's planning documentation tracks versions as
 - GitHub infrastructure: issue templates (bug, feature), issue-template
   config, pull-request template, declarative label registry, and a
   `docs-integrity` CI workflow with `scripts/check_docs.py`.
+- Product specification: vision, functional and non-functional
+  requirements, target audience, personas, user journeys, competitor
+  analysis (India, sourced), feature catalogue, MVP scope with release
+  gates, 13-phase roadmap with a Mermaid dependency graph, and success
+  metrics with clearly labelled hypotheses.
+- Feature specifications: 16 documents under `docs/features/` covering
+  dashboard, accounts, transactions, ledger, categories and tags,
+  transfers, recurring entries, analytics, budgeting, reports and exports,
+  multi-currency, net worth, savings goals, search and filters, security
+  and privacy, and settings.
