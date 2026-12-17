@@ -174,3 +174,62 @@ Foundation Directive. The repository is complete as a planning foundation
 and permanent project memory: 89 files, 9 commits, 18 registered sources,
 all pushes verified. **Next milestone: the owner's answers to
 `docs/context/PENDING_DECISIONS.md`, which close Phase 1.**
+
+## Session S-002 — 2026-12-17 — Phase 0.1 Critical Audit & Implementation Readiness
+
+### S-002 / full session record
+
+- **Work completed:** repository recovered and verified against remote
+  (baseline `62be6aa`); the entire documentation set read and audited; an
+  **independent verification harness** built in `scripts/verification/`
+  (deterministic, 46/46: E1–E33 worked examples + P01–P12 property tests
+  + business-economics arithmetic); the two Critical accounting defects
+  proven and fixed (credit-card net worth, append-only void semantics) and
+  the FX carrying policy unified to weighted-average cost; schema
+  finalised to v0.2 (`txn_events`, `recurring_instance`, `settings`,
+  local-date semantics, `payload_json`, unique reversals) with a full
+  feature-to-schema traceability matrix; the network contradiction
+  resolved by selecting Option A (no INTERNET permission) with permission
+  and egress matrices; the complete Pro entitlement design created
+  (browser checkout + offline-verified Ed25519 licence keys); security and
+  backup specifications taken to implementation depth; product
+  inconsistencies fixed (loans P1, currency scope, P0 traceability matrix);
+  the technology stack finalised; screen-level UI specifications and the
+  component-to-screen matrix written; the FOMO reference re-verified live;
+  the DPDP legal timeline re-verified (phased commencement; Rule 4 already
+  in force since 13 Nov 2026) with the confirmed/good-practice/assumption/
+  professional separation; the audit set written (findings register: 30
+  findings, 27 resolved, 3 owner-routed; independent review: 6 further
+  findings, all resolved; readiness report scored 9.0/10; implementation
+  backlog; implementation starter prompt).
+- **Documents changed:** see `HANDOFF.md` § 3–4 (files created/modified).
+- **Decisions made:** D-013 approved (owner-directed: verification
+  utilities authorised); D-014/D-015/D-016 recorded as audit
+  recommendations pending ratification; D-002 amended for the harness.
+- **Research performed:** DPDP phased-commencement re-verification
+  (SRC-020..022), Data Protection Board status (SRC-020), GST digital-
+  services rate (SRC-023/024), fomo.family live re-fetch (SRC-019).
+- **Problems encountered:** no authenticated GitHub access in the sandbox
+  — **all six Phase 0.1 commits are local on `main`; the owner must
+  push**; the first harness run failed 18 checks, exposing one real
+  specification defect (transfers vs liability accounts) and several
+  test-arithmetic errors, all fixed; conflicting DPDP dates across
+  credible sources recorded honestly for counsel confirmation.
+- **Commits created:** `b286b73` (harness), `9e1188c` (accounting),
+  `e1be6d4` (schema/network/payments), `8520a87` (product/UI),
+  `362c294` (legal/business), `f534258` (audit set), + this close-out
+  commit. **None pushed from the sandbox — push pending (owner).**
+- **Verification performed:** `scripts/verification/run_all.py` 46/46
+  PASSED (run twice — identical output, deterministic);
+  `business_economics.py` outputs match the documents;
+  `scripts/check_docs.py` green (94 required files); authorship check on
+  every commit; working tree clean at every checkpoint.
+
+## Session S-002 close-out
+
+The foundation is now audited, corrected and implementation-ready
+(readiness 9.0/10 with all deductions scheduled and explained). Next
+milestone: the owner pushes the local commits and answers
+`docs/context/PENDING_DECISIONS.md` (items 1–9; the network architecture
+D-014 is the highest-impact new one), then implementation begins via
+`docs/context/IMPLEMENTATION_STARTER_PROMPT.md` in a fresh chat.

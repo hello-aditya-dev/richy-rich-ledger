@@ -1,121 +1,156 @@
 # HANDOFF.md
 
 > The handoff from the most recent work session. A completely fresh agent
-> must be able to continue immediately from this file. It is updated at the
-> end of every session and whenever the next-session state changes. Never
-> write vague instructions like "continue developing the project" — this file
-> names exact files and tasks.
+> must be able to continue immediately from this file. It is updated at
+> the end of every session and whenever the next-session state changes.
+> Never write vague instructions like "continue developing the project" —
+> this file names exact files and tasks.
 
-## Session S-001 — 2026-12-17 — Master Project Foundation Directive
+## Session S-002 — 2026-12-17 — Phase 0.1 Critical Audit & Implementation Readiness
 
 ### 1. Session objective
 
-Execute the Master Project Foundation Directive: create the public
-`richy-rich-ledger` repository, establish permanent project memory, and
-produce the complete implementation-ready planning blueprint (Stages A–F) —
-with **no application implementation**.
+Execute the Phase 0.1 directive: independently audit, correct and verify
+the existing foundation until it is implementation-ready — critical
+accounting corrections, database completeness, the offline/network
+reconciliation, the Pro entitlement design, product consistency, UI/UX
+screen depth, legal re-verification, a findings register, an adversarial
+second pass, and the readiness report. **No application implementation.**
 
-### 2. Actual accomplishments (all stages complete)
+### 2. Actual accomplishments (all milestones complete)
 
-- **Stage A:** public repository created and verified; owner authorship
-  configured; security features (secret scanning, push protection, private
-  vulnerability reporting), topics and labels set; foundation and
-  context-preservation documents written; research register seeded.
-- **Stage B:** complete product specification (vision, requirements,
-  audience, personas, journeys, competitor analysis, feature catalogue,
-  MVP scope, roadmap, success metrics) plus 16 per-feature specifications.
-- **Stage C:** design research (Pump.fun and FOMO audits with honesty log)
-  and the full design direction (philosophy, identity tokens, design
-  system, information architecture, navigation, interaction,
-  accessibility, animation).
-- **Stage D:** technical architecture (system, framework comparison with
-  recommendation, data, database schema, application structure, API
-  contracts) and the accounting engine specification with all 15 worked
-  examples mechanically verified; transaction lifecycle; offline-first;
-  backup; sync assessment; security architecture.
-- **Stage E:** engineering delivery plan (prerequisites, implementation
-  sequence, coding standards, testing strategy, performance budgets,
-  release engineering, APK distribution, troubleshooting) and business
-  plan (model, monetisation, pricing, go-to-market, launch, acquisition,
-  support, legal).
-- **Stage F:** full audit (`docs/context/FINAL_AUDIT.md`), secret scan of
-  the entire history, remote verification of every commit and authorship,
-  and this final state/handoff update.
+- **Verification harness** (`scripts/verification/`): an independent
+  double-entry reference model + E1–E33 worked examples + P01–P12
+  property tests — deterministic, 46/46 green; plus the business-economics
+  arithmetic script. This is the first time the accounting claims are
+  reproducible from the repository itself.
+- **Accounting corrections (all harness-proven):** E4 credit-card/net
+  worth fixed (F-001); append-only void semantics replacing the
+  double-counting "excluded from balances" wording (F-002);
+  weighted-average-cost FX policy with one net-worth basis (F-007/F-008);
+  18 new examples E16–E33 covering every scenario the directive listed
+  (F-024).
+- **Schema v0.2:** `txn_events`, `recurring_instance` run-book
+  (crash-safe, exactly-once), `settings` base-currency, local-date
+  semantics, `payload_json` for draft/pending shells, unique-reversal
+  constraint, rate PKs, closable accounts — with the full
+  feature-to-schema traceability matrix
+  (`docs/audits/DATA_MODEL_VERIFICATION.md`).
+- **Architecture:** Option A network decision (no INTERNET permission;
+  full permission/egress matrices) and the complete payment/entitlement
+  design (Ed25519 licence keys, offline verification, browser checkout,
+  refund/revocation, rotation, clock tolerance) in the new
+  `docs/architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`; security
+  and backup specifications taken to implementation depth.
+- **Product/UI:** loans resolved to P1 with an owner-override path
+  (F-011); MVP currency scope fixed (F-016); P0 traceability matrix; the
+  stack finalised (SQLDelight, minSdk 26, testing, CI, reproducibility);
+  screen-level specifications for every MVP screen + component matrix;
+  FOMO identity re-verified live (SRC-019).
+- **Legal/business:** phased DPDP commencement documented (Rule 4 in
+  force since 13 Nov 2026; main duties mid-May 2027; Board not yet
+  operational as of Aug 2026) with the confirmed/good-practice/assumption/
+  professional separation (F-020); exact payment-fee arithmetic (₹487.22
+  / ₹975.42 net).
+- **Audit set** (`docs/audits/`): findings register — **30 findings (4
+  Critical, 9 High, 14 Medium, 3 Low); 27 resolved with evidence, 3 routed
+  to the owner**; independent adversarial review — 6 additional findings
+  (IR-1..IR-6), all resolved; implementation-readiness report — scored
+  **9.0/10** with every deduction explained and scheduled;
+  implementation backlog (Track 0–4) and the fresh-chat implementation
+  starter prompt.
 
 ### 3. Files created
 
-89 tracked files: 10 root documents (README, MASTER_CONTEXT,
-PROJECT_STATE, HANDOFF, CHANGELOG, DECISIONS, CONTRIBUTING, SECURITY,
-LICENSE_DECISION, .gitignore); `docs/product/` (10); `docs/design/` (9);
-`docs/architecture/` (12); `docs/features/` (16); `docs/engineering/` (8);
-`docs/business/` (8); `docs/research/` (3); `docs/context/` (7, including
-FINAL_AUDIT); `.github/` (issue templates, PR template, labels.yml,
-docs-integrity workflow); `scripts/check_docs.py`.
+`scripts/verification/` (reference_model, worked_examples, property_tests,
+run_all, business_economics, README); `docs/audits/` (PHASE_0_1_CRITICAL_AUDIT,
+ACCOUNTING_VERIFICATION, DATA_MODEL_VERIFICATION, SECURITY_AND_NETWORK_REVIEW,
+INDEPENDENT_REVIEW, IMPLEMENTATION_READINESS);
+`docs/architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`;
+`docs/design/SCREEN_SPECIFICATIONS.md`;
+`docs/context/IMPLEMENTATION_BACKLOG.md` and
+`docs/context/IMPLEMENTATION_STARTER_PROMPT.md`.
 
-### 4. Files modified
+### 4. Files modified (summary)
 
-Context files (`PROJECT_STATE.md`, `HANDOFF.md`, `CHANGELOG.md`,
-`docs/context/SESSION_LOG.md`, `scripts/check_docs.py`) were updated at
-every stage checkpoint per the checkpoint protocol; README's documentation
-index gained live links at Stage F.
+Accounting/engineering: `ACCOUNTING_ENGINE.md` (rewritten — E1–E33),
+`TRANSACTION_LIFECYCLE.md` (rewritten state model), `DATABASE_SCHEMA.md`
+(v0.2), `DATA_ARCHITECTURE.md`, `APPLICATION_STRUCTURE.md`,
+`TECHNOLOGY_DECISIONS.md`, `OFFLINE_FIRST_ARCHITECTURE.md` (rewritten —
+Option A), `SECURITY_ARCHITECTURE.md` (rewritten), `BACKUP_AND_RESTORATION.md`
+(rewritten), `SYSTEM_ARCHITECTURE.md`, `TESTING_STRATEGY.md`,
+`IMPLEMENTATION_SEQUENCE.md` (via backlog), `DEVELOPMENT_PREREQUISITES.md`,
+`PERFORMANCE_REQUIREMENTS.md` (via prerequisites), `APK_DISTRIBUTION.md`,
+`RELEASE_ENGINEERING.md`; features: NET_WORTH, MULTI_CURRENCY, DASHBOARD,
+TRANSFERS, TRANSACTIONS, ANALYTICS, SECURITY_AND_PRIVACY; product:
+PRODUCT_REQUIREMENTS, MVP_SCOPE (rewritten gates + traceability),
+USER_JOURNEYS (J7); business: MONETISATION, PRICING_STRATEGY,
+BUSINESS_MODEL, LEGAL_AND_COMPLIANCE (rewritten); research: SOURCE_REGISTER
+(+SRC-019..024), OPEN_QUESTIONS; design: DESIGN_REFERENCE_AUDIT; root:
+MASTER_CONTEXT, DECISIONS (D-013..D-016 + D-002 amendment), CHANGELOG,
+this file, `PROJECT_STATE.md`; context: PENDING_DECISIONS (9 items);
+`scripts/check_docs.py` (94 required files).
 
 ### 5. Research completed
 
-Eighteen registered sources (`docs/research/SOURCE_REGISTER.md`): Pump.fun
-(app + official docs), the FOMO app (identified as `fomo.family` — owner
-confirmation pending), the India competitor landscape and pricing, DPDP
-Rules 2025 status, Android sideloading/restricted settings, GitHub
-Releases limits, Razorpay pricing, YNAB pricing, and the three framework
-positioning pages.
+Re-verification of the DPDP phased commencement timeline (SRC-020..022),
+Data Protection Board status (SRC-020), GST rate for digital services
+(SRC-023/024), and a live re-fetch of fomo.family (SRC-019). All access
+dates 2026-12-17; search-snippet vs page-opened honesty preserved in the
+register.
 
 ### 6. Decisions taken
 
-Approved (owner-directed): **D-001** public repository, **D-002**
-planning-only phase, **D-003** owner commit authorship — see `DECISIONS.md`.
+D-013 approved (owner-directed via the directive: verification utilities
+in the planning repository). D-014 (network Option A), D-015 (FX carrying
+policy), D-016 (loans P1 + licence keys) documented as audit
+recommendations awaiting ratification — see PENDING_DECISIONS 1–4.
 
-### 7. Decisions deliberately not taken
+### 7. Problems encountered
 
-All technical/commercial proposals await the owner: D-004 licence,
-D-005 double-entry core, D-006 integer minor units, D-007 framework
-(Kotlin + Compose recommended), D-008 SQLDelight, D-009 APK distribution,
-D-010 freemium pricing, D-011 sync posture, D-012 categories-as-accounts —
-see `docs/context/PENDING_DECISIONS.md`.
+- **No authenticated GitHub access in this sandbox** (no `gh` CLI, no
+  credential helper; the directive forbids requesting a token in chat):
+  all Phase 0.1 commits are **local on `main`** — the owner must
+  `git push origin main` (or provide an authenticated integration next
+  session). Nothing was claimed pushed that was not.
+- The first harness run failed 18 checks — treated as the tool working:
+  the failures exposed one specification-level defect (transfers could not
+  touch liability accounts, breaking repayments/loan draws) and several
+  test-arithmetic errors, all fixed before the suite went green.
+- Web search surfaced conflicting DPDP dates (13 vs 14 Nov 2025 / 13 vs
+  14 May 2027) across credible sources — recorded honestly with the
+  exact-day discrepancy flagged for counsel rather than papered over.
 
-### 8. Problems encountered
+### 8. Verification performed
 
-- One Google support URL returned 404; the correct "restricted settings"
-  article was found and used (SRC-004).
-- Signed-in trading screens of the reference apps were inaccessible; the
-  design audit documents this limit honestly.
-- The GitHub token used for repository operations was shared by the owner
-  in chat — it was stored outside the repository and never committed, but
-  the owner should rotate it after this session (security hygiene).
+`python3 scripts/verification/run_all.py` — 46/46 PASSED (deterministic;
+run twice, diff-identical). `python3 scripts/verification/business_economics.py`
+— outputs match the documents. `python scripts/check_docs.py` — 94
+required files, all links/content rules green. `git status` clean after
+every commit; every commit message conventional; authorship
+`hello-aditya-dev` throughout (`git log --format='%an %ae' | sort -u`).
 
 ### 9. Unfinished tasks
 
-None from the directive's Stages A–F. What remains is owner input and
-Phase 1 closure: the pending decisions
-(`docs/context/PENDING_DECISIONS.md`), notably the FOMO identity
-confirmation, framework approval, licence and pricing validation approach.
+None from the Phase 0.1 directive. What remains is owner input (the push
++ PENDING_DECISIONS 1–9) and the implementation phase itself (explicitly
+not started).
 
-### 10. Last verified commit
-
-All eight S-001 commits were pushed and verified (local HEAD ==
-`git ls-remote` after each push):
+### 10. Last verified commits
 
 | Commit | Message |
 | --- | --- |
-| `6eeaae1` | docs: initialize project foundation |
-| `b90d2b1` | docs: define product vision and requirements |
-| `7deabb2` | docs: define feature catalogue and MVP scope |
-| `39232cb` | docs: document UI UX research and design system |
-| `9a6d671` | docs: define technical architecture |
-| `8854bf4` | docs: design accounting engine and transaction lifecycle |
-| `0bd74fc` | docs: define engineering standards and delivery plan |
-| `c9e6fd7` | docs: define business model and monetisation |
+| `62be6aa` | docs: final audit, update project handoff (S-001 baseline, last pushed) |
+| `b286b73` | test: independent accounting verification harness (E1-E33 + 12 property tests, all green) |
+| `9e1188c` | docs: correct accounting engine — CC net-worth (F-001), append-only void model (F-002), average-cost FX policy (F-007/F-008), examples E1-E33 |
+| `e1be6d4` | docs: schema v0.2 + network Option A decision + payment/entitlement architecture + security/backup depth |
+| `8520a87` | docs: product consistency (loan P0→P1 F-011, currency scope, P0 traceability matrix), stack finalisation, screen-level specs, FOMO re-verification (SRC-019) |
+| `362c294` | docs: legal re-verification (phased DPDP commencement, SRC-020..024), application identity, exact fee arithmetic |
+| `f534258` | docs: Phase 0.1 audit set — findings register, independent review, readiness report, backlog, starter prompt, decision register updates |
+| (this commit) | docs: Phase 0.1 close-out — project state, handoff, session log, changelog |
 
-This file's own commit (`docs: final audit, update project handoff`) is
-the session's final commit; verify the remote HEAD directly:
+**All Phase 0.1 commits are LOCAL — push pending (see § 7).** After the
+owner pushes, verify:
 
 ```sh
 git ls-remote https://github.com/hello-aditya-dev/richy-rich-ledger.git main
@@ -123,37 +158,37 @@ git ls-remote https://github.com/hello-aditya-dev/richy-rich-ledger.git main
 
 ### 11. Repository verification status
 
-Verified on 2026-12-17 via the GitHub API: repository exists and is
-**public** (`visibility: public`, `private: false`), branch `main`; 8
-commits at audit time, **all authored by `hello-aditya-dev`** (API
-`author.login` attribution confirmed for every commit); no secrets in the
-full history (pattern scan + GitHub secret scanning active).
+Verified on 2026-12-17: repository public, branch `main`; before the
+session, remote HEAD == local HEAD at `62be6aa` with clean tree; all
+commits authored by `hello-aditya-dev`; no secrets anywhere (checker's
+secret-pattern scan green on every run).
 
 ### 12. Next exact actions
 
-**For the owner (unlocks Phase 1):**
-1. Confirm the FOMO reference identity — is it the app at `fomo.family`?
-   (pending decision 1)
-2. Approve or reject the framework recommendation — Kotlin + Jetpack
-   Compose (D-007) after reading `docs/architecture/TECHNOLOGY_DECISIONS.md`.
-3. Decide the licence position (D-004) after reading `LICENSE_DECISION.md`.
-4. Confirm the pricing validation approach (D-010) after reading
-   `docs/business/PRICING_STRATEGY.md`.
-5. Rotate the GitHub token used for this session (it was shared in chat).
+**For the owner:**
+1. `git push origin main` from this machine (or re-run with an
+   authenticated integration) — until then the Phase 0.1 work exists only
+   locally.
+2. Answer `docs/context/PENDING_DECISIONS.md`, in impact order:
+   the network architecture (D-014/Option A — item 3), the framework
+   (D-007 — item 2), loans (D-016 — item 4), then the pre-existing items
+   (FOMO identity, licence, pricing, implementation start, sync, legal
+   review).
 
-**For the next AI session (after owner answers):**
-1. Execute the recovery protocol (`docs/context/CONTEXT_RECOVERY.md`).
-2. Record the owner's answers in `DECISIONS.md` (approve/reject), update
-   `PROJECT_STATE.md`, commit, push, verify.
-3. Phase 1 closes with the framework decision; the next work stream is
-   Phase 2 (design mockups) and Phase 3 preparation
-   (`docs/engineering/IMPLEMENTATION_SEQUENCE.md`) in a new development
-   repository.
-4. Do not start application implementation without explicit owner
-   authorisation (D-002 / pending decision 5).
+**For the next AI session (after the push):**
+1. Execute the recovery protocol (`docs/context/CONTEXT_RECOVERY.md`);
+   confirm the remote HEAD is the Phase 0.1 close-out commit.
+2. Read `docs/audits/IMPLEMENTATION_READINESS.md` first — it is the
+   single best entry point to everything this session did.
+3. Record the owner's answers in `DECISIONS.md`; update this file,
+   `PROJECT_STATE.md`, `CURRENT_PRIORITIES.md`; commit, push, verify —
+   Phase 1 closes.
+4. When implementation is authorised: start from
+   `docs/context/IMPLEMENTATION_STARTER_PROMPT.md` in a fresh chat.
 
 ### 13. Recommended next-session starting point
 
-Read this file, then `PROJECT_STATE.md` (all stages complete), then go
-straight to `docs/context/PENDING_DECISIONS.md` — the owner's answers are
-the only thing between the project and Phase 1 closure.
+`docs/audits/IMPLEMENTATION_READINESS.md` → `docs/context/PENDING_DECISIONS.md`
+→ `docs/context/IMPLEMENTATION_BACKLOG.md`. The project is
+implementation-ready; the only gates are the owner's decisions and the
+pending push.

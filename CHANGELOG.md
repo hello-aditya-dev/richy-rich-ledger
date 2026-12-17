@@ -5,6 +5,93 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.2.0] — 2026-12-17 (Phase 0.1: critical audit & implementation readiness)
+
+### Added
+
+- **Independent verification harness** (`scripts/verification/`): a
+  self-contained double-entry reference model, the E1–E33 worked-example
+  suite, P01–P12 property/invariant tests over seeded random journals,
+  and the business-economics arithmetic — deterministic, 46/46 green,
+  reproducible with `python3 scripts/verification/run_all.py`.
+- **Audit set** (`docs/audits/`): the Phase 0.1 findings register (30
+  findings — 4 Critical, 9 High, 14 Medium, 3 Low; 27 resolved, 3 routed
+  to the owner), accounting/data-model verification evidence, the
+  security and network review, the independent adversarial review (6
+  further findings, all resolved), the implementation-readiness report
+  (scored 9.0/10), the implementation backlog (Tracks 0–4) and the
+  fresh-chat implementation starter prompt.
+- **Payment and entitlement architecture**
+  (`docs/architecture/PAYMENT_AND_ENTITLEMENT_ARCHITECTURE.md`):
+  browser checkout + offline-verified Ed25519 licence keys, the
+  entitlement state machine, key rotation, clock tolerance,
+  refund/revocation policy and the no-secrets guarantee.
+- **Screen-level UI specifications** (`docs/design/SCREEN_SPECIFICATIONS.md`):
+  the full template for every MVP screen plus the component-to-screen
+  matrix and an honest assessment of the 17-screen architecture.
+- Research: live re-verification of fomo.family (SRC-019); DPDP phased
+  commencement (SRC-020..022); Data Protection Board status (SRC-020);
+  GST digital-services rate (SRC-023/024).
+- Decisions D-013..D-016 recorded; D-002 amended (verification utilities
+  authorised by the Phase 0.1 directive).
+
+### Changed (corrected defects — all harness-proven)
+
+- **E4 credit-card/net-worth error fixed (F-001):** a card purchase
+  reduces net worth by its amount; repayment is net-worth neutral.
+- **Void/reversal model corrected (F-002):** append-only journal —
+  voided entries stay in the journal with their mirror entries ("voided"
+  is a derived display state, never a balance filter); postings exist
+  only for committed entries; an entry is reversible exactly once.
+- **FX policy unified (F-007/F-008):** weighted-average-cost carrying
+  with explicit realised gains/losses; net worth at book value; the
+  market view disclosed, never journalled; E12's numbers corrected.
+- **Worked examples extended from 15 to 33** (E16–E33: partial/multiple
+  refunds, refund after repayment, cashback, fees/interest, loans/EMI,
+  cross-currency conversions both ways, JPY exponent, FX refunds,
+  reconciliation both ways, negative balances, account closing, date
+  corrections across periods, rounding residuals).
+- **Database schema v0.2:** `txn_events`, `recurring_instance` run-book,
+  `settings` base-currency, local-date semantics with separate UTC
+  timestamps, `payload_json` shells, unique-reversal constraint, rate
+  PKs, closable accounts, FTS fix — plus the feature-to-schema
+  traceability matrix.
+- **Network architecture decided (F-009/F-010, D-014):** Option A — the
+  app declares no INTERNET permission; payments in the browser;
+  share-sheet cloud backup; browser update hand-off; crash reporting
+  dropped; permission and egress matrices documented.
+- **Security/backup depth (F-013/F-025):** key classes, nonce
+  discipline, Argon2id calibration on named low-end hardware, the full
+  RICHY-BACKUP v1 container format and its test gates.
+- **Product consistency (F-011/F-016):** loans P1 with owner-override
+  path; MVP accounts INR (engine multi-currency-ready); P0 traceability
+  matrix; MVP gates reference the 33-example suite.
+- **Stack finalised (F-019):** SQLDelight justified, minSdk 26, testing
+  frameworks, CI, reproducibility.
+- **Legal re-verified (F-020):** phased DPDP commencement — Rule 4
+  (Consent Managers) in force since 13 Nov 2026, main operating duties
+  mid-May 2027; confirmed/good-practice/assumption/professional
+  separation.
+- Exact payment-fee arithmetic in the business documents (₹487.22 net on
+  ₹499; ₹975.42 net on ₹999; 2.36% effective).
+
+### Fixed
+
+- Idempotency-key semantics (E14): keys identify creation attempts, not
+  payloads — deliberate duplicates remain possible (IR-1).
+- Pending/draft shells now carry `payload_json` (IR-2).
+- Single-book scope stated explicitly (IR-3).
+- Journey J7 rewritten to the browser-licence flow (IR-4).
+- Success-metrics crash-reporting target re-scoped; update mechanism and
+  release-engineering wording aligned with Option A (F-021/F-030).
+
+### Notes
+
+- **The 0.2.0 commits are local on `main` — push pending** (the session
+  sandbox had no authenticated GitHub access; the directive forbids
+  pasting tokens into chat). See `HANDOFF.md` § 7 and
+  `PROJECT_STATE.md`'s delivery caveat.
+
 ## [0.1.0] — 2026-12-17
 
 ### Added

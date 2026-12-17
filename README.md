@@ -32,19 +32,28 @@ Rich. It contains:
 
 > **⚠️ Planning only — no application code.** Per the Master Project
 > Foundation Directive, this repository deliberately contains **no application
-> implementation, no screens, and no runnable app code**. The only executable
-> script is `scripts/check_docs.py`, a CI documentation-integrity checker.
-> Implementation begins in a future phase after the pending decisions in
-> `docs/context/PENDING_DECISIONS.md` are approved.
+> implementation, no screens, and no runnable app code**. The executable code
+> is tooling only: `scripts/check_docs.py` (CI documentation-integrity
+> checker) and `scripts/verification/` (the accounting specification's
+> independent verification harness, authorised by the Phase 0.1 directive).
+> Implementation begins in a future development repository after the pending
+> decisions in `docs/context/PENDING_DECISIONS.md` are approved.
 
 ## Current status
 
-**Phase 0 — repository and planning infrastructure** is complete. Planning
-documents across product, design, architecture, engineering and business were
-produced in session S-001 (2026-12-17). The project is now awaiting the
-pending user decisions listed in `docs/context/PENDING_DECISIONS.md` before
-Phase 1 (technology approval) can close and implementation planning converts
-to execution. See `PROJECT_STATE.md` for the authoritative snapshot.
+**Phase 0.1 — critical audit and implementation readiness — is complete**
+(session S-002, 2026-12-17), on top of the Phase 0 foundation (session
+S-001). The accounting model is now mechanically verified by an
+in-repository harness (`python3 scripts/verification/run_all.py` — 46/46
+deterministic checks), the database schema is v0.2 with a full
+feature-to-schema traceability matrix, the offline/network architecture
+is decided (no INTERNET permission; browser checkout + offline-verified
+licence keys for Pro), and the audit set in [`docs/audits/`](docs/audits/PHASE_0_1_CRITICAL_AUDIT.md)
+records every finding and the readiness verdict (9.0/10). The project is
+awaiting the owner's pending decisions (including ratifying the network
+architecture) before Phase 1 closes and implementation begins via
+[`docs/context/IMPLEMENTATION_STARTER_PROMPT.md`](docs/context/IMPLEMENTATION_STARTER_PROMPT.md).
+See [`PROJECT_STATE.md`](PROJECT_STATE.md) for the authoritative snapshot.
 
 ## Start here (AI agents and new contributors)
 
@@ -61,13 +70,15 @@ The repository is the single source of truth; never rely on chat history.
 | Area | Documents |
 | --- | --- |
 | Product | [`docs/product/`](docs/product/PRODUCT_VISION.md) — vision, requirements, audience, personas, journeys, feature catalogue, MVP scope, roadmap, success metrics, competitor analysis |
-| Design | [`docs/design/`](docs/design/DESIGN_PHILOSOPHY.md) — philosophy, reference audit, visual identity, design system plan, information architecture, navigation, interaction, accessibility, animation |
-| Architecture | [`docs/architecture/`](docs/architecture/SYSTEM_ARCHITECTURE.md) — system architecture, technology decisions, data architecture, database schema, accounting engine, transaction lifecycle, offline-first, backup, security, sync, API, application structure |
+| Design | [`docs/design/`](docs/design/DESIGN_PHILOSOPHY.md) — philosophy, reference audit, visual identity, design system plan, information architecture, navigation, interaction, screen-level specifications, accessibility, animation |
+| Architecture | [`docs/architecture/`](docs/architecture/SYSTEM_ARCHITECTURE.md) — system architecture, technology decisions, data architecture, database schema, accounting engine, transaction lifecycle, offline-first, payment and entitlement architecture, backup, security, sync, API, application structure |
 | Features | [`docs/features/`](docs/features/DASHBOARD.md) — per-feature specifications (dashboard, accounts, transactions, ledger, budgets, analytics, …) |
 | Engineering | [`docs/engineering/`](docs/engineering/DEVELOPMENT_PREREQUISITES.md) — prerequisites, implementation sequence, coding standards, testing, performance, release engineering, APK distribution, troubleshooting |
 | Business | [`docs/business/`](docs/business/BUSINESS_MODEL.md) — business model, monetisation, pricing, go-to-market, launch, acquisition, support, legal |
 | Research | [`docs/research/RESEARCH_INDEX.md`](docs/research/RESEARCH_INDEX.md) — research index, source register, open questions |
-| Context | [`docs/context/SESSION_LOG.md`](docs/context/SESSION_LOG.md) — session log, context recovery, current priorities, pending decisions, next-chat instructions, chat starter prompt, final audit |
+| Audits | [`docs/audits/PHASE_0_1_CRITICAL_AUDIT.md`](docs/audits/PHASE_0_1_CRITICAL_AUDIT.md) — Phase 0.1 findings register, accounting verification, data-model verification, security & network review, independent review, implementation readiness |
+| Context | [`docs/context/SESSION_LOG.md`](docs/context/SESSION_LOG.md) — session log, context recovery, current priorities, pending decisions, next-chat instructions, chat starter prompt, implementation backlog, implementation starter prompt, final audit (S-001 archive) |
+| Verification | [`scripts/verification/README.md`](scripts/verification/README.md) — the independent accounting harness (run `python3 scripts/verification/run_all.py`) |
 
 ## Product principles
 
