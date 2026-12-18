@@ -6,8 +6,8 @@
 > and fix this file.
 
 - **Snapshot date:** 2026-12-18 (session S-007 — Track 2.5 settings +
-  base currency complete; Track 2.6 no-network hardening is the exact
-  next task)
+  base currency AND Track 2.6 no-network hardening complete; Track 2.7
+  live-DB at-rest encryption is the exact next task)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
@@ -17,14 +17,16 @@
   **Track 2.1 complete** (app shell); **Track 2.2 complete** (app lock);
   **Track 2.3 spike landed** (ADR-0003, measurements recorded);
   **Track 2.4 complete** (RICHY-BACKUP v1 + integrity self-check);
-  **Track 2.5 complete** (settings + base currency).
+  **Track 2.5 complete** (settings + base currency); **Track 2.6
+  complete** (no-network hardening: CI audits built artifacts).
 
 ## Session S-007 progress
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | Recovery | Remote HEADs == S-006 SHAs (app `75a06bd`, ledger `9b673d0`) verified by clone + `ls-remote`; latest CI runs re-checked via authenticated API (app 50240447566 success, planning 50241518502 success); full local Gradle build reproduced green (132 unit tests, 0 failures) before any change | Complete |
-| Track 2.5 settings + base currency | SettingsRepository (DB-backed book prefs), BackupService (SAF + container), SettingsViewModel, SettingsScreen (six groups, live previews), FirstRunBaseCurrencyScreen, atomic `rebuildFromJournal`, 11 new tests on real SQLite | Complete (dev `f71a824`, pushed, remote-verified; CI run 50253046264 on the commit) |
+| Track 2.5 settings + base currency | SettingsRepository (DB-backed book prefs), BackupService (SAF + container), SettingsViewModel, SettingsScreen (six groups, live previews), FirstRunBaseCurrencyScreen, atomic `rebuildFromJournal`, 11 new tests on real SQLite | Complete (dev `f71a824`, pushed, remote-verified; CI run 50253046264 success) |
+| Track 2.6 no-network hardening | NoEgressTest (3 tests), CI audits the BUILT artifacts: merged manifests + aapt2 APK permission dump vs approved matrix + dependency-graph scan + main-source scan | Complete (dev `b1ab1a5`, pushed, remote-verified; CI run 50254994590 success — all three jobs) |
 
 ## Verified facts (S-007)
 
@@ -82,13 +84,13 @@ ratification invited (unchanged).
 
 ## Exact next actions
 
-1. **Track 2.6 — THE EXACT NEXT TASK:** no-network hardening — merged
-   debug/release manifest audit, dependency/egress checks, CI red on any
-   permission/network path, airplane-mode regression tests
-   (backlog task 2.6).
-2. **Track 2.7 (explicit):** live DB at-rest encryption — close the
-   ADR-0003 implementation gap before any customer beta with real
-   financial data.
+1. **Track 2.7 — THE EXACT NEXT TASK:** live DB at-rest encryption —
+   close the ADR-0003 implementation gap (Keystore-wrapped AES-256-GCM
+   whole-file candidate) before any customer beta with real financial
+   data. On-device measurement stays honestly OPEN.
+2. **Track 3 P0 journeys** (accounts hub → entry flow → splits/voids →
+   categories/payees → recurring → ledger → search → dashboard → CSV
+   export), then Track 4 hardening/release.
 3. **Track 3 P0 journeys** (accounts hub → entry flow → splits/voids →
    categories/payees → recurring → ledger → search → dashboard → CSV
    export), then Track 4 hardening/release.

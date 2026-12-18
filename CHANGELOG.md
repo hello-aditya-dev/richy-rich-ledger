@@ -5,6 +5,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.5] — 2026-12-18 (Phase 1: Track 2.6 no-network hardening complete — S-007)
+
+### Added
+
+- **Track 2.6 evidence** (dev repo `b1ab1a5`, CI run 50254994590 green —
+  all three jobs): the CI no-network audit now gates the BUILT
+  artifacts — merged debug+release manifests, the real APK permission
+  set (aapt2) against the approved matrix, full dependency-graph scans
+  for network/telemetry artifacts, plus the main-source backstop;
+  NoEgressTest (3 unit tests) enforces the posture structurally.
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`, backlog: Track 2.6 complete; exact
+  next task is Track 2.7 (live-DB at-rest encryption, the explicit gap).
+
 ## [0.5.4] — 2026-12-18 (Phase 1: Track 2.5 settings + base-currency setup complete — S-007)
 
 ### Added

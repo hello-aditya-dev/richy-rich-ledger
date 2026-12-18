@@ -694,3 +694,29 @@ next; S-004 continues into that work.
 - **Next task:** Track 2.6 — no-network hardening (merged manifest,
   dependency + egress audits, CI enforcement, airplane-mode regression),
   then Track 2.7 (explicit live-DB at-rest encryption gap).
+
+
+### S-007 / Track 2.6 — no-network hardening (checkpoint)
+
+- **CI run 50254994590 on `b1ab1a5` = success (all three jobs).** The
+  no-network-audit job was hardened from source-grep to BUILT-artifact
+  gates: (1) merged debug AND release manifests scanned for any
+  network/privacy permission; (2) the real debug APK's permission set
+  dumped via aapt2 and matched against the approved matrix (only
+  USE_BIOMETIC, USE_FINGERPRINT and the app's own signature-protected
+  dynamic-receiver permission — verified locally and in CI); (3) full
+  debug+release runtime dependency graphs scanned for network/telemetry
+  artifacts (okhttp/retrofit/volley/firebase/crashlytics/analytics/
+  play-services/ads/sentry/... — zero hits); (4) main-source scan kept
+  as backstop.
+- **NoEgressTest** (3 unit tests) added: structural scan (no
+  network-capable imports in any main source), manifest posture
+  assertions, and documentation of the OS-level guarantee (no INTERNET
+  permission → the platform refuses sockets outright).
+- One CI iteration was needed: the first version of the source scan
+  tripped on the test suite's own assertion string literals; fixed by
+  scoping the scan to main sources (commit `b1ab1a5`; intermediate
+  `d98aa2f` failed that job, build+tests and lint stayed green).
+- Repo totals now **146 unit tests, 0 failures**.
+- **Next task:** Track 2.7 — live-DB at-rest encryption (the explicit
+  ADR-0003 implementation gap).

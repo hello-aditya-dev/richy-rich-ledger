@@ -121,13 +121,15 @@ self-check (`75a06bd`, CI 50240447566). Full details preserved in
   PIN setup UI are device/Track-3 work; live DB at-rest encryption is
   NOT implemented (Track 2.7, gates customer beta).
 
+### Track 2.6 — also complete in S-007 (`b1ab1a5`, CI 50254994590 green)
+
+The CI no-network audit now gates the BUILT artifacts: merged manifests,
+the real APK's aapt2 permission dump vs the approved matrix,
+dependency-graph scans, main-source backstop; + NoEgressTest (3 tests).
+
 ### Exact next actions
 
-1. **Track 2.6 — THE EXACT NEXT TASK (S-008):** no-network hardening —
-   merged debug/release manifest + dependency + egress audits; CI fails
-   on any permission/network path; airplane-mode regression tests;
-   verify the actual APK permissions, not just source manifests.
-2. **Track 2.7:** implement the live-database at-rest encryption
+1. **Track 2.7 — THE EXACT NEXT TASK (S-008):** implement the live-database at-rest encryption
    (ADR-0003 Candidate B: Keystore-wrapped AES-256-GCM whole-file);
    keep on-device measurement honestly OPEN; gate customer beta on it.
 3. **Track 3 P0 journeys** in backlog order: accounts hub → entry
