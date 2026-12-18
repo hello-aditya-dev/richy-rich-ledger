@@ -637,3 +637,60 @@ next; S-004 continues into that work.
 - **Next task:** Track 2.5 — settings surfaces + base-currency setup
   (E8; INR/en-IN defaults; persistence across restart), then 2.6
   no-network hardening, then Track 3 P0 journeys.
+
+
+### S-007 — session start + Track 2.5 (2026-12-18)
+
+- **Recovery re-verified at session start:** remote HEADs == S-006 SHAs
+  (app `75a06bd`, ledger `9b673d0`) via fresh clone + `git ls-remote`;
+  latest CI runs confirmed via the authenticated API (app run
+  50240447566 success, planning docs-integrity run 50241518502
+  success). Sandbox toolchain rebuilt (user-space Temurin JDK 21 +
+  Android SDK platform 37.2/build-tools 37.0.0); the full local
+  `./gradlew build` reproduced green (132 unit tests, 0 failures) BEFORE
+  any code change — the baseline was real, not taken on trust.
+- **Track 2.5 COMPLETE** (dev `f71a824`, pushed, remote-verified):
+  settings + base currency. New app module surface `app/settings`:
+  - **SettingsRepository** — book-level preferences persisted in the
+    DATABASE `settings` table (not SharedPreferences), so every setting
+    travels with the book through backup/restore (SETTINGS.md
+    acceptance 1). First-run base-currency choice gated to zero accounts
+    (finding F-006) and immutable once the first account exists —
+    re-basing historical base amounts is forbidden by the product rules;
+    format prefs (locale tag, date style, first day of week) are
+    display-only and never touch the journal (acceptance 3, tested).
+  - **BackupService + atomic `rebuildFromJournal`** — full-book export
+    (accounts/txns/postings with names and link guids) through the pure
+    domain Journal; restore = one SQLite transaction (wipe + repopulate
+    + base-currency setting restore); ANY failure rolls back completely
+    and leaves the live book byte-identical (tested with a genuinely
+    invalid snapshot). The posting-table wipe is the one authorized
+    INV-7 bypass: guards dropped/recreated INSIDE the restore
+    transaction; routine immutability re-verified afterwards.
+  - **SettingsScreen** — six groups per SETTINGS.md: ledger profile with
+    LIVE previews (currency, locale number sample, date sample), theme
+    (light/dark/system — drives `RichyRichTheme` immediately, persisted),
+    haptics, security (lock status card wired to the live Track 2.2 lock
+    state + auto-lock rows), data (backup now via SAF CreateDocument,
+    restore via OpenDocument → header counts preview → passphrase
+    verify → EXPLICIT destructive confirmation naming the consequence →
+    atomic apply; integrity self-check renders the 8 results), behaviour
+    (honest "arrives with Track 3" note), about (version, licences,
+    privacy posture).
+  - **FirstRunBaseCurrencyScreen** — the unskippable onboarding step 1
+    with live per-currency samples from the domain Money type.
+  - **Tests:** 11 new on real SQLite (SettingsRepositoryTest 7:
+  persistence-through-reload, base-currency gate both directions,
+  unknown-code refusal, journal orthogonality; BackupRestoreRoundTripTest
+  4: export completeness, full-rebuild identity, container round-trip
+  through the real journal, failed-restore rollback). Repo total
+  **143 unit tests, 0 failures**; full build, ktlint, detekt (0 code
+  smells) clean; release APK 2.9 MB unsigned.
+- **Honest caveats recorded:** on-device SAF round-trip and the
+  biometric enrolment surface remain device/Track-3 work (the
+  androidTest suite runs on hardware only); PIN setup UI surfaces with
+  the onboarding work (Track 3 scope) — the lock engine itself is
+  complete from 2.2.
+- **Next task:** Track 2.6 — no-network hardening (merged manifest,
+  dependency + egress audits, CI enforcement, airplane-mode regression),
+  then Track 2.7 (explicit live-DB at-rest encryption gap).

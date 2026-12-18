@@ -5,6 +5,30 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.4] — 2026-12-18 (Phase 1: Track 2.5 settings + base-currency setup complete — S-007)
+
+### Added
+
+- **Track 2.5 evidence** (dev repo `f71a824`): the settings product
+  surface — SettingsRepository (book prefs in the DB settings table,
+  carried by backup/restore), first-run base-currency choice gated to
+  zero accounts and immutable afterwards, BackupService with the atomic
+  one-transaction restore (failure rolls the live book back untouched),
+  the six-group SettingsScreen (live format previews, theme applying
+  immediately, security status card on the Track 2.2 engine, SAF
+  backup/restore with explicit destructive confirmation, integrity
+  self-check results) and the FirstRunBaseCurrencyScreen onboarding
+  step. 11 new tests on real SQLite; repo total 143, 0 failures.
+- Session-log S-007 record with full recovery + CI evidence.
+- Backlog: task 2.5 marked DONE with evidence; explicit task 2.7 added
+  for the live-database at-rest encryption gap (ADR-0003 remains
+  spike-only; customer beta gated on it).
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: Track 2.5 complete; exact next task
+  is Track 2.6 (no-network hardening), then 2.7, then Track 3 P0.
+
 ## [0.5.3] — 2026-12-18 (Phase 1: Track 2.4 backup container + integrity self-check complete — S-006)
 
 ### Added

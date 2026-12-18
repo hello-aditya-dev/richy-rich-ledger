@@ -92,40 +92,53 @@ green — build+unit tests, ktlint+detekt, no-INTERNET audit all passed).
 **Planning repository:** `e833a04` (S-005 session-start; docs-integrity
 run 50221163395 green) → this S-005 close-out + S-006 start checkpoint.
 
-## Session S-006 — 2026-12-18 — in progress (Track 2.2 complete)
+## Session S-006 — 2026-12-18 — Track 2.2/2.3/2.4 (closed)
 
-- Recovery re-verified at session start: remote HEADs == the SHAs above;
-  CI conclusions re-confirmed via the authenticated API.
-- S-005 close-out pushed (`3850063`; docs-integrity run 50230060118 green).
-- **Track 2.2 app lock COMPLETE** (dev `3135ccd`; CI run 50233954909
-  green — all three jobs): pure lock state machine with persisted
-  lockout deadlines (5→30 s … 14+→5 min cap), PIN verification with NO
-  stored PIN material (dev ADR-0002: Keystore-wrapped random seed +
-  HMAC record — a stolen prefs file carries zero PIN entropy), lock
-  screen in the design system, platform BiometricPrompt, FLAG_SECURE
-  following the lock state, `onStop` relock. 13 unit tests + 7
-  instrumented Keystore tests (bypass/tamper/no-plaintext scans). App
-  unit total 19/19 green; full build, ktlint, detekt clean.
-- **Track 2.3 spike landed** (dev `f2d66d6`, CI run 50235564224 green
-  after a transient-429 rerun): dev ADR-0003 with MEASUREED baselines —
-  committed `EncryptionSpikeTest` harness (10k entries/4.79 MB: AES-GCM
-  seal 133 ms, open 66 ms; Argon2id 411 ms @ m=64/t=3, 97 ms @
-  m=32/t=2); provisional selection Keystore-wrapped file; provisional
-  backup KDF m=32 MiB t=2 p=1 (recorded per-backup in header);
-  on-device numbers honestly OPEN (owner; methodology in the ADR).
-- **Track 2.4 COMPLETE** (dev `75a06bd`, CI run 50240447566 green):
-  new pure-Kotlin `core:backup` — RICHY-BACKUP v1 container (Argon2id
-  KDF params in header, AES-256-GCM payload, key_check fast wrong-
-  passphrase rejection, counts/base-currency preview, verify-then-apply
-  restore, version refusal, trailer hash) + 8 container tests; integrity
-  self-check = the 8 SET-03 checks over the real DB via `integrity.sq`
-  (+4 tests on real seeded DB; rogue-INSERT caught by check 1, missing
-  event caught by check 6); lossless payload codec (kotlinx-serialization
-  1.9.0 — newest Kotlin-2.2-compatible line). Repo unit total: **117
-  tests, 0 failures**.
-- **Exact next task:** Track 2.5 — settings surfaces + base-currency
-  setup (SETTINGS.md; INR/en-IN defaults; security card wiring the
-  Track 2.2 lock engine; data rows wiring the Track 2.4 container UI)
-  with persistence-across-restart tests. Then 2.6 no-network hardening,
-  then Track 3 P0 journeys (accounts → entry flow → ledger → search →
-  dashboard → recurring → CSV export).
+Track 2.2 app lock (`3135ccd`, CI 50233954909), Track 2.3 encryption
+spike (`f2d66d6`, CI 50235564224, ADR-0003 with measured baselines,
+on-device numbers OPEN), Track 2.4 RICHY-BACKUP v1 + integrity
+self-check (`75a06bd`, CI 50240447566). Full details preserved in
+`docs/context/SESSION_LOG.md` (S-006 entries).
+
+## Session S-007 — 2026-12-18 — Track 2.5 settings + base currency (closed)
+
+- Recovery: remote HEADs == S-006 baselines (verified by clone +
+  `ls-remote`); CI re-confirmed; local build reproduced green (132
+  tests, 0 failures) before changes.
+- **Track 2.5 COMPLETE** (dev `f71a824`, pushed, remote-verified; CI run
+  50253046264): SettingsRepository (DB-settings-table persistence,
+  backup/restore carry-over, first-run base-currency gate — immutable
+  after first account), BackupService + atomic `rebuildFromJournal`
+  (one-transaction restore, failure rolls back), SettingsScreen (six
+  groups per SETTINGS.md: ledger profile with live previews,
+  appearance, security status card wiring the 2.2 engine, data
+  [SAF backup/restore with explicit destructive confirmation +
+  integrity self-check], behaviour, about), FirstRunBaseCurrencyScreen,
+  theme preference driving the Compose theme immediately. 11 new tests
+  on real SQLite; repo total 143, 0 failures; ktlint + detekt clean;
+  release APK 2.9 MB unsigned.
+- Honest caveats: on-device SAF round-trip + biometric enrolment UI +
+  PIN setup UI are device/Track-3 work; live DB at-rest encryption is
+  NOT implemented (Track 2.7, gates customer beta).
+
+### Exact next actions
+
+1. **Track 2.6 — THE EXACT NEXT TASK (S-008):** no-network hardening —
+   merged debug/release manifest + dependency + egress audits; CI fails
+   on any permission/network path; airplane-mode regression tests;
+   verify the actual APK permissions, not just source manifests.
+2. **Track 2.7:** implement the live-database at-rest encryption
+   (ADR-0003 Candidate B: Keystore-wrapped AES-256-GCM whole-file);
+   keep on-device measurement honestly OPEN; gate customer beta on it.
+3. **Track 3 P0 journeys** in backlog order: accounts hub → entry
+   sheet → splits/voids/refunds → categories/payees → recurring →
+   ledger + filters → search → dashboard → CSV export. Wire the PIN
+   setup UI and biometric enrolment surface with onboarding.
+4. Owner actions outstanding: rotate the chat-exposed credential;
+   confirm FOMO identity (PENDING-1); ratify D-007/D-014; provide
+   reference-device measurements (P-06/P-01, ADR-0003 on-device).
+
+### Last verified commits
+
+Development: `75a06bd` (2.4) → `f71a824` (2.5, remote-verified).
+Planning: `9b673d0` (S-006 close) → this S-007 checkpoint.
