@@ -1047,3 +1047,30 @@ branches via BiometricManager, auto-lock timeout, dashboard arrival.
 CI on `7d4a8d6` pending at write time — verify before describing it
 green. Compose UI tests / device execution / VLM capture remain OPEN
 (no emulator in this sandbox).
+
+### S-012 — Sprint 1 close + session close (verified checkpoints)
+
+- **App `7d4a8d6` CI run 50344991670: Build+unit tests FAILED** — two
+  Android lint errors in my onboarding code (LocalContext resource
+  lookup not configuration-aware; StateFlow.value inside composition).
+  Both fixed (`1c1cac8`): `stringResource` hoisted into composition;
+  `collectAsState` for the onboarding flow. Local `:app:lintDebug` now
+  clean; full suite re-run 237 / 0.
+- **App `1c1cac8` CI run 50348111463: ALL THREE JOBS SUCCESS**
+  (Build+unit tests, No-network posture, ktlint+detekt). The guided
+  onboarding vertical slice is landed and CI-verified.
+- **Ledger drift reconciliation pushed** (`cdc2c10`, docs-integrity
+  run 50345128466 success): PROJECT_STATE no longer describes S-010;
+  IMPLEMENTATION_BACKLOG 3.7 marked DONE at JVM level with device gates
+  honestly open; HANDOFF carries the current-session section.
+- **VLM QA re-probe (this session):** capture path still absent — no
+  emulator binary, no adb, no system images, and **no /dev/kvm**; the
+  VLM CLI itself remains verified available. Recorded in
+  `docs/qa/VLM_VISUAL_QA_S012.md` with the exact owner action required.
+- **Session totals:** app +3 commits (7d4a8d6, 1c1cac8) landing the
+  S-012 Sprint 1 minimum objective (onboarding + security setup
+  vertical slice) with 237 tests / 0 failures and all static gates
+  clean; planning +2 commits (cdc2c10, this close-out).
+- **Next entry point:** S-012 Sprint 2 — category/tag/payee journeys
+  (D-012; minimum payee capture only, directory P1), then Sprint 3
+  polish, then Sprint 4 VLM QA when capture hardware exists.
