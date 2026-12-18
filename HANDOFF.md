@@ -301,3 +301,59 @@ confirm FOMO identity; ratify D-007/D-014; resolve D-REFUND-1 /
 D-CSVIMPORT-1; reference-hardware measurements incl. the SQLCipher
 FTS5 gate, SAF round-trip, P-06/P-01; release signing key via a secure
 channel when ready).
+
+
+## Session S-013 — 2026-12-18 — current handoff (supersedes entries above)
+
+### 1. Verified baseline at session start
+
+- App remote HEAD `1c1cac8` (CI run 50348111463 all three jobs success);
+  planning HEAD `3c39dc8` (docs-integrity 50349861664 success); no newer
+  commits on either remote; trees clean.
+
+### 2. Landed this session (categories/tags/payee — app commit `6a3986e`, LOCAL ONLY)
+
+- **Categories (D-012):** repository CRUD with central validation
+  (type/blank/duplicate/parent rules; depth ≤ 2), rename
+  (display-only), archive/restore, accessible reorder, fold-aware
+  totals; merge = view-level folding (ADR-0004: subtype
+  `merged_into:<id>` + archive; aggregates identical, conserved sums,
+  pickers exclude folded sources, search hits under either name after
+  atomic reindex); per-name idempotent seeding.
+- **Tags:** assignment/removal/rename through the repository;
+  balance-neutral by construction; duplicate normalization in Kotlin
+  (BINARY UNIQUE / ASCII NOCASE limits); per-row FTS updates on
+  assignment edits; unused tags may be deleted, used ones cannot.
+- **Payee (minimum P0):** get-or-create + link INSIDE the atomic post
+  transaction (`PostMetadata` on `JournalRepository.post`) — posting
+  failures roll back payee/tag rows (no orphans); normalization tests;
+  no directory/CRUD surface (P1 deferred as scoped).
+- **UI:** EntrySheet gains a type-aware searchable picker (recent-first,
+  ≤ 2 levels), payee field with local autocomplete, tag field with
+  vocabulary suggestions; new CategoryManageScreen under Settings →
+  Manage categories; LedgerScreen gains a fold-aware category filter.
+- **Tests:** +17 repository cases, +8 service cases, +3 compiled-only
+  Compose UI journeys (production SQLCipher driver; execution needs a
+  device). **Suite: 261 tests / 0 failures** (117 app + 66 domain +
+  54 database + 20 backup + 4 designsystem); ktlint, detekt,
+  lintDebug all clean; no-network posture unchanged (no new
+  permissions or dependencies).
+
+### 3. Push blocker (S-013 § 5 — HARD)
+
+The chat-exposed token is treated as compromised and was REMOVED (not
+used, not re-stored). No alternative authenticated mechanism exists in
+the sandbox (no gh CLI auth, no SSH key; anonymous GitHub API
+rate-limited). `git push` fails with "could not read Username".
+**App commit `6a3986e` and the planning commits of this session are
+LOCAL ONLY until the owner provides a fresh credential through a secure
+channel.** CI verification of these commits is therefore OPEN, not
+skipped. Nothing has been faked.
+
+### 4. Exact next task
+
+When a credential is available: push both repos, verify CI on `6a3986e`
+(all three jobs) and the docs-integrity run, then S-013 § 9 remaining
+matrix items (backup/restore parity tests for the new metadata are
+partially covered; CSV export columns untouched) and the owner-device
+gates (Compose connected tests, VLM QA).

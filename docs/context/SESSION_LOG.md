@@ -1098,3 +1098,31 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
   payee_id column unused, tag tables unwritten, FTS payee/tag columns
   empty, subtype column free for merge mapping, seeding per-name via
   runCatching).
+
+### S-013 — implementation close (2026-12-18)
+
+- **Phase B (data/domain):** account.sq/tag.sq/payee.sq/posting.sq
+  query additions; JournalRepository category ops (create/rename/
+  archive/restore/reorder/children/recents/totals with ADR-0004
+  view-folding merge), PostMetadata atomic post path (payee get-or-
+  create + tags + FTS text inside the post transaction), tag ops with
+  per-row index updates and atomic rebuilds, wipeAllTables parity.
+  17 repository cases green.
+- **Phase C (service/UI):** EntryDraft payee/tags; central
+  validateCategoryUse (Result-contract failures for archived/merged/
+  wrong-type categories); per-name idempotent seeding; EntrySheet
+  type-aware picker + payee + tags; CategoryManageScreen + Settings
+  entry; LedgerScreen fold-aware filter. 8 service cases green.
+- **Gates:** suite 261 / 0 across all five modules; ktlint clean;
+  detekt clean; lintDebug clean (after fixing one StateFlow-in-
+  composition error in my own code, caught by lint before any push);
+  no-network posture unchanged. Two environment artifacts recorded:
+  Gradle Metaspace ceiling on the default lint heap (worked around
+  with -Dorg.gradle.jvmargs), and a corrupted KSP cache from two
+  gradle runs colliding (cleared, re-ran clean).
+- **Compose UI tests:** compiled against the production SQLCipher
+  driver stack (`:app:compileDebugAndroidTestKotlin` green);
+  NOT executed — no device (documented, not claimed).
+- **Push blocker (§ 5):** verified by attempt — no credential
+  mechanism; exposed token removed and unused. App `6a3986e` and the
+  planning commits of this session are LOCAL ONLY. CI on them: OPEN.
