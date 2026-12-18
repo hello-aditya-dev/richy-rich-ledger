@@ -113,8 +113,19 @@ run 50221163395 green) → this S-005 close-out + S-006 start checkpoint.
   m=32/t=2); provisional selection Keystore-wrapped file; provisional
   backup KDF m=32 MiB t=2 p=1 (recorded per-backup in header);
   on-device numbers honestly OPEN (owner; methodology in the ADR).
-- **Exact next task:** Track 2.4 — RICHY-BACKUP v1 container + integrity
-  self-check (BACKUP_AND_RESTORATION.md; wrong-passphrase/bit-flip/
-  kill-mid-restore gates; atomic restore).
-- Then 2.5 settings + base currency, 2.6 no-network hardening,
-  Track 3 P0 journeys.
+- **Track 2.4 COMPLETE** (dev `75a06bd`, CI run 50240447566 green):
+  new pure-Kotlin `core:backup` — RICHY-BACKUP v1 container (Argon2id
+  KDF params in header, AES-256-GCM payload, key_check fast wrong-
+  passphrase rejection, counts/base-currency preview, verify-then-apply
+  restore, version refusal, trailer hash) + 8 container tests; integrity
+  self-check = the 8 SET-03 checks over the real DB via `integrity.sq`
+  (+4 tests on real seeded DB; rogue-INSERT caught by check 1, missing
+  event caught by check 6); lossless payload codec (kotlinx-serialization
+  1.9.0 — newest Kotlin-2.2-compatible line). Repo unit total: **117
+  tests, 0 failures**.
+- **Exact next task:** Track 2.5 — settings surfaces + base-currency
+  setup (SETTINGS.md; INR/en-IN defaults; security card wiring the
+  Track 2.2 lock engine; data rows wiring the Track 2.4 container UI)
+  with persistence-across-restart tests. Then 2.6 no-network hardening,
+  then Track 3 P0 journeys (accounts → entry flow → ledger → search →
+  dashboard → recurring → CSV export).

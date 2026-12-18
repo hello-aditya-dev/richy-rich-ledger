@@ -599,3 +599,41 @@ next; S-004 continues into that work.
 - **Next task:** Track 2.4 — RICHY-BACKUP v1 container + integrity
   self-check (BACKUP_AND_RESTORATION.md rounds out the same
   AES-GCM + Argon2id engine).
+
+### S-006 / Stage D — Track 2.4 backup container + integrity self-check (checkpoint)
+
+- **RICHY-BACKUP v1 container implemented** (dev `75a06bd`, pushed,
+  remote-verified; CI run 50240447566 **completed/success**): new pure-Kotlin
+  `core:backup` module — plaintext JSON header (format/app/schema versions,
+  Argon2id KDF params recorded per-backup, base64 nonce, key_check GCM tag
+  over a fixed constant, payload_sha256, counts, base currency),
+  AES-256-GCM sealed payload, magic+hash trailer. `key_check` rejects a
+  wrong passphrase in milliseconds BEFORE payload work; verify-then-apply
+  restore; readHeader powers the restore preview without decryption;
+  version-newer-than-app refused. 8 container tests: round-trip identity
+  (via REAL domain journal export/import), wrong passphrase fast+graceful,
+  payload byte-flip detected by GCM, header byte-flip detected, truncated
+  refused, future-format refused, on-demand verify, preview fields.
+- **Integrity self-check (SET-03) implemented**: the 8 documented checks
+  over the real database via a new `integrity.sq` (INV-1 balance,
+  dangling refs, postings-only-on-posted, reversal-pairs-net-zero,
+  refund caps, events-exist, idempotency uniqueness, integer money
+  columns) + `IntegritySelfCheck` in core:backup + 4 tests on a real
+  seeded DB (healthy journal all-pass; rogue INSERT caught by check 1
+  with named detail; missing event caught by check 6; spec wording).
+  Engineering note: the posting table's INV-7 UPDATE/DELETE triggers
+  rightly blocked the test's tamper UPDATE — the realistic attack is a
+  rogue INSERT outside the repository, which check 1 catches.
+- **Payload codec**: lossless DTO mapping JournalSnapshot ⇄ JSON
+  (kotlinx-serialization 1.9.0 — the newest Kotlin-2.2-compatible line;
+  1.10+ requires Kotlin 2.3+). Domain model stays serialization-free.
+- **Module graph**: `core:backup` depends on `core:domain` +
+  `core:database` + Bouncy Castle (Argon2id) — the same engine will serve
+  the DB-at-rest encryption (ADR-0003 Candidate B) without duplication.
+- **Tests:** core:backup 12/12 green (8 container + 4 integrity); repo
+  totals now 56 domain + 30 database + 12 backup + 19 app = **117 unit
+  tests, 0 failures**. Full `./gradlew build` green; ktlint + detekt
+  clean.
+- **Next task:** Track 2.5 — settings surfaces + base-currency setup
+  (E8; INR/en-IN defaults; persistence across restart), then 2.6
+  no-network hardening, then Track 3 P0 journeys.

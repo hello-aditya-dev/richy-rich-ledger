@@ -5,6 +5,28 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.3] — 2026-12-18 (Phase 1: Track 2.4 backup container + integrity self-check complete — S-006)
+
+### Added
+
+- **Track 2.4 evidence** (dev repo `75a06bd`, CI run 50240447566 green):
+  new pure-Kotlin `core:backup` module — the RICHY-BACKUP v1 container
+  (Argon2id per-backup parameters, AES-256-GCM, key_check millisecond
+  wrong-passphrase rejection, verify-then-apply restore, counts/
+  base-currency restore preview, format-version refusal) with 8 container
+  tests including round-trip identity over a real journal; the integrity
+  self-check (8 SET-03 checks over the real database, 4 tests incl.
+  tamper detection). Repo unit total: 117 tests, 0 failures.
+- Session-log S-006 records for Track 2.2 (app lock) and Track 2.3
+  (encryption spike) with full CI evidence.
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: Tracks 2.2/2.3/2.4 complete; exact
+  next task is Track 2.5 (settings + base currency).
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: tasks 2.2, 2.3, 2.4 marked
+  done with SHAs, test evidence and open on-device caveats.
+
 ## [0.5.2] — 2026-12-18 (Phase 1: Track 2.3 encryption spike landed — S-006)
 
 ### Added
