@@ -720,3 +720,28 @@ next; S-004 continues into that work.
 - Repo totals now **146 unit tests, 0 failures**.
 - **Next task:** Track 2.7 — live-DB at-rest encryption (the explicit
   ADR-0003 implementation gap).
+
+
+### S-007 / Track 2.7 — at-rest encryption ENGINE landed (checkpoint)
+
+- **`b3beecc` pushed, remote-verified** (CI run 50256446193 on the
+  commit): `EncryptedDatabase` in `core:backup` — the production
+  Candidate-B engine from ADR-0003. RRDBENC1 container layout; seal is
+  ATOMIC (temp file → self-verify by re-open → rename; a failed seal
+  leaves the previous encrypted container byte-identical); open is
+  ATOMIC (plaintext only after full GCM tag + sha256 validation — no
+  plaintext file is ever left behind on failure); typed error taxonomy
+  (Unreadable/WrongKey/Corrupted/Io); wipePlain overwrites-then-deletes
+  the working file (flash-storage honesty documented, never
+  over-promised). 8 tests over a REAL seeded SQLite journal:
+  round-trip identity (hash + reopened rows), wrong key (no plaintext
+  written), every-flipped-byte detection (sampled positions across the
+  whole container), truncation at 5 cut points, failed-seal rollback,
+  wipe, key freshness, version-newer refusal. Repo total **154 unit
+  tests, 0 failures**.
+- **Track 2.7 is NOT closed**: the app-module lifecycle wiring (open at
+  startup, re-seal at checkpoint/close, Keystore wrapping of the file
+  key, process-death/force-stop handling, migration of existing
+  plaintext books) and the on-device measurements remain. ADR-0003
+  stays Proposed; beta stays gated on this track.
+
