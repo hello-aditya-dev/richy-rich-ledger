@@ -1126,3 +1126,17 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
 - **Push blocker (§ 5):** verified by attempt — no credential
   mechanism; exposed token removed and unused. App `6a3986e` and the
   planning commits of this session are LOCAL ONLY. CI on them: OPEN.
+
+### S-013 — push + CI verification close (2026-12-18)
+
+- Pushed with the owner-authorized fresh credential: app 6a3986e +
+  d2d2c1f, ledger e80ca80 (plus this commit). Remote HEADs == local.
+- CI: ledger docs-integrity GREEN (50362141359). App 6a3986e: 2/3
+  green; detekt job failed on 3 real findings (pinned 1.23.8 stricter
+  than the local jar — a local-gate gap, now closed: all local detekt
+  runs use the pinned SHA-verified jar).
+- Fix d2d2c1f: CategoryLibraryViewModel extracted (library vs journal
+  separation), EntryMetadata + CategoryActions bundles, parcel-safe
+  dialog state. CI run 50365563792: ALL THREE JOBS SUCCESS.
+- The credential was removed from the sandbox post-push; ROTATE it
+  (shared in chat).

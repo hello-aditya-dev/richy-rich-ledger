@@ -339,21 +339,29 @@ channel when ready).
   lintDebug all clean; no-network posture unchanged (no new
   permissions or dependencies).
 
-### 3. Push blocker (S-013 § 5 — HARD)
+### 3. Push + CI verification (COMPLETE)
 
-The chat-exposed token is treated as compromised and was REMOVED (not
-used, not re-stored). No alternative authenticated mechanism exists in
-the sandbox (no gh CLI auth, no SSH key; anonymous GitHub API
-rate-limited). `git push` fails with "could not read Username".
-**App commit `6a3986e` and the planning commits of this session are
-LOCAL ONLY until the owner provides a fresh credential through a secure
-channel.** CI verification of these commits is therefore OPEN, not
-skipped. Nothing has been faked.
+The owner supplied a fresh credential and authorized the push. Pushed:
+app `6a3986e` + `d2d2c1f`, ledger `23ec9ed`..`e80ca80`. CI verified
+job-level:
+
+- Ledger `e80ca80`: docs-integrity run 50362141359 **success**.
+- App `6a3986e`: run 50362133902 — build+tests 261/0 **success**,
+  no-network **success**, detekt **FAILED** (pinned 1.23.8 stricter
+  than the local jar: LongParameterList ×2, TooManyFunctions 35/30).
+- App `d2d2c1f` (the fix — structural, not threshold edits): the
+  category/tag/payee library extracted to CategoryLibraryViewModel
+  (BookViewModel 35→17 fns), `EntryMetadata` (postEntry 8→7 params),
+  `CategoryActions` (CategoryRow 9→4 params); also fixed a latent
+  process-death crash (non-parcelable dialog state) from 6a3986e.
+  Run 50365563792: **all three jobs success** (build+unit 261/0,
+  ktlint+detekt, no-network posture).
+
+The used credential was removed from the sandbox after the push;
+because it too was shared in chat, it must be ROTATED (owner).
 
 ### 4. Exact next task
 
-When a credential is available: push both repos, verify CI on `6a3986e`
-(all three jobs) and the docs-integrity run, then S-013 § 9 remaining
-matrix items (backup/restore parity tests for the new metadata are
-partially covered; CSV export columns untouched) and the owner-device
-gates (Compose connected tests, VLM QA).
+S-013 § 9 remaining matrix items (backup/restore parity tests for the
+new metadata are partially covered; CSV export columns untouched) and
+the owner-device gates (Compose connected tests, VLM QA).
