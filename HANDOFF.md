@@ -154,8 +154,100 @@ Development: `75a06bd` (2.4) → `f71a824` (2.5, remote-verified).
 Planning: `9b673d0` (S-006 close) → this S-007 checkpoint.
 
 
-## S-009 close
-App `affbb4f` (CI 50300018106 green; 219/0; APK SHA-256 c4d89c24…);
-ledger `936a22d`+. Next: D-REFUND-1/D-CSVIMPORT-1 owner decisions;
-Slice 7 onboarding; screenshot/accessibility suites; FTS5 population;
-hardware gates.
+## Session S-009 — 2026-12-18 — SQLCipher audit + P0 slices (closed; close-out recorded late in e691285)
+
+### 1. Session objective
+
+Recover the S-008 state, independently audit the SQLCipher migration
+(`ab1528e`), fix what the audit found, and ship the remaining P0 vertical
+slices (splits, transaction detail + void, recurring, per-account history,
+global search) with CI green on every push.
+
+### 2. Actual accomplishments
+
+- **Recovery:** remote HEADs == S-008 baselines; local full build green at
+  182/182 before changes.
+- **CI root cause found + fixed (`398c034`, CI run 50291137424):** the
+  bounded Gradle daemon memory was applied to the build job only while the
+  no-network-audit job assembles its own APK with default memory — the KSP
+  Metaspace OOM wedged it. The bound now applies to every APK-assembling
+  job. Four stuck S-008 runs cancelled as superseded.
+- **SQLCipher audit — two material findings, both fixed (`68a9b57`):**
+  1. `migrateLegacyPlaintextDatabase` opened the SQLCipher DB AT THE
+     legacy plaintext path (SQLCipher cannot decrypt a plaintext file):
+     upgraders were silently stuck forever. Rewritten to detect plaintext
+     by SQLite magic header, copy into a distinct `.enc` destination in
+     one transaction, verify per-table row parity, and only then swap
+     atomically; failure leaves the plaintext book untouched and
+     retryable.
+  2. The wrong-key instrumented test had an always-true assertion. Now
+     wrong-key refusal must actually fail closed.
+- **P0 slices shipped:** splits (`abe69aa`) with exact-sum enforcement +
+  UI with live remaining amount; transaction detail + void-with-reason
+  (`abe69aa`); recurring (`c6e2abc` + `be11f1f`) with month-end clamp,
+  confirm-before-post, pause/resume, per-occurrence idempotency;
+  per-account history + search UI (`cb41e02`); lint fix (`affbb4f`).
+- **Suite at close: 219 unit tests / 0 failures; full build green;
+  ktlint + detekt clean; Android lintDebug clean.** Final CI on `affbb4f`
+  run 50300018106: all three jobs success.
+- **Release artifact:** unsigned release APK 10,973,747 bytes, SHA-256
+  `c4d89c24a5585ccbeba2dbf62485fc0e8c53ee0b578489f690b7944853558a94`,
+  permissions audited (USE_BIOMETRIC, USE_FINGERPRINT, own signature
+  permission only), versionName 0.1.0. UNSIGNED — no signing key exists.
+- **Scope conflicts recorded for the owner (`936a22d`):** D-REFUND-1 and
+  D-CSVIMPORT-1 (see `docs/context/PENDING_DECISIONS.md`).
+
+### 3. Unfinished tasks (exact next actions — S-010)
+
+1. **FTS5 population — THE EXACT NEXT TASK (S-010 Sprint 1):** the
+   `search_index` FTS5 table (contentless) exists in
+   `core/database/.../search_index.sq` but nothing populates it; search
+   uses a LIKE path (`posting.sq` `searchPostings`). Implement atomic
+   journal-linked population/update/delete/rebuild in
+   `JournalRepository` (+ `post`, `rebuildFromJournal`, void/reversal
+   paths) with repository tests (insert/update/rebuild/restore parity,
+   Unicode/special-character safety, dedupe) and switch the query path
+   onto the index.
+2. **Onboarding + security setup UX (S-010 Sprint 2):** welcome screen,
+   base-currency + first-account gates already exist
+   (`FirstRunBaseCurrencyScreen`, `FirstAccountSetupScreen`) — add PIN
+   setup/confirmation wired to `PinVerifierStore` +
+   `LockGateViewModel.setPin`, biometric enrollment with real
+   availability states, truthful no-cloud/no-reset security copy,
+   process-death-safe state.
+3. **Category/tag/payee management UI (S-010 Sprint 3):** payee table +
+   tag schema exist (`payee.sq`, `tag.sq`); build the P0 CRUD/assignment
+   journeys per `docs/features/CATEGORIES_AND_TAGS.md` +
+   `TRANSACTIONS.md`.
+4. Then screen-by-screen polish, screenshot/a11y suites, release-prep
+   audit.
+
+### 4. Owner actions outstanding
+
+Rotate the chat-exposed credential; confirm FOMO identity (PENDING-1);
+ratify D-007/D-014; resolve D-REFUND-1 / D-CSVIMPORT-1; supply
+reference-hardware measurements (P-06/P-01, SQLCipher instrumented gate,
+SAF round-trip) when available; supply the release signing key through a
+secure channel when ready.
+
+### 5. Last verified commits
+
+Development: `abe69aa` → `c6e2abc` → `be11f1f` → `cb41e02` → `affbb4f`
+(CI 50300018106 all-jobs success). Planning: `936a22d` → `e691285`
+(docs-integrity 50301514318 success).
+
+## Session S-010 — 2026-12-18 — start checkpoint
+
+- **Recovery verified:** both remotes == S-009 close SHAs (app `affbb4f`,
+  ledger `e691285`); CI runs 50300018106 / 50301514318 re-verified via
+  the API (all jobs success); no newer commits on either `main`.
+- **Documentation drift fixed** (this commit): `PROJECT_STATE.md` and
+  this file now state the SQLCipher reality (Track 2.7 landed `ab1528e`/
+  `68a9b57`; hardware gate OPEN), the S-009 test totals and the S-010
+  next actions; `IMPLEMENTATION_BACKLOG.md` task 2.7 evidence updated to
+  the SQLCipher outcome; stale S-007-era progress tables removed.
+- **Local baseline:** full build + tests + ktlint + detekt + lintDebug
+  re-run before any code change (result recorded in the S-010 session
+  log).
+- **Scope unchanged:** D-REFUND-1 / D-CSVIMPORT-1 stay owner-pending;
+  no scope changes this session.

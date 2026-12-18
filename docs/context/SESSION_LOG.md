@@ -886,3 +886,37 @@ ktlint + detekt clean; Android lintDebug clean.**
 P-06/P-01 on-device measurements; TalkBack/screenshot suites; 10k-row
 perf on reference device; refunds + CSV-import scope decisions
 (D-REFUND-1, D-CSVIMPORT-1); signing key; release notes/publication.
+
+### S-010 — session start (2026-12-18)
+
+- **Recovery verified:** clones of both repositories match the S-009
+  remote HEADs exactly (app `affbb4f`, ledger `e691285`); CI re-verified
+  via the authenticated API: app run 50300018106 (Build+unit, No-network,
+  ktlint+detekt — all success) and docs-integrity run 50301514318
+  (success). No newer commits on either `main`.
+- **Documentation drift fixed** (the S-009 close-out commit updated the
+  session log but left these stale):
+  - `PROJECT_STATE.md` still claimed live-DB encryption NOT implemented
+    and pointed at Track 2.7 Candidate B as the next task, carried an
+    S-007-era progress table and a duplicated next-action. Rewritten to
+    the verified reality (SQLCipher 4.22.0 landed S-008/S-009 with the
+    migration audit fixes; on-device gate honestly OPEN) and the S-010
+    priorities (FTS5, onboarding, categories/tags/payees, QA suites).
+  - `HANDOFF.md` ended with obsolete S-007 next steps. Now carries a
+    full S-009 close-out entry (CI evidence, audit findings, APK facts)
+    and the S-010 start checkpoint with exact next tasks.
+  - `IMPLEMENTATION_BACKLOG.md` task 2.7 evidence updated from the
+    Candidate-B "NOT closed" state to the SQLCipher outcome (JVM-level
+    done, hardware OPEN); 3.7 search marked in-progress with the FTS5
+    population remaining; a duplicated 2.6 row removed.
+- **Local baseline reproduced BEFORE any code change:** full
+  `./gradlew build` + `lintDebug` attempted; BUILD SUCCESSFUL with
+  **219 unit tests / 0 failures** (98 app + 66 domain + 31 database +
+  20 backup + 4 designsystem). ktlint 1.8.0 (SHA-256-verified) clean;
+  detekt 1.23.8 (SHA-256-verified) clean. Honest sandbox caveat:
+  `lintDebug`'s lint-analysis step exceeds this 4 GB sandbox's Metaspace
+  (the same KSP/AGP memory class CI already tunes on 7 GB runners); CI
+  runs it green on `affbb4f`. Toolchain rebuilt user-space: Temurin JDK
+  21, Android platform 37.2 + build-tools 37.0.0.
+- **Scope unchanged:** D-REFUND-1 / D-CSVIMPORT-1 remain owner-pending;
+  no scope changes this session.
