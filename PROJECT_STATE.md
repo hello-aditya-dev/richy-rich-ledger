@@ -22,6 +22,7 @@
 | Recovery | SHAs + CI re-verified via authenticated API | Complete |
 | S-005 close-out | State files + backlog + changelog written, pushed (`3850063`), docs-integrity run 50230060118 green | Complete |
 | Track 2.2 app lock | State machine, Keystore-backed PIN verification (ADR-0002), lock screen, BiometricPrompt, FLAG_SECURE, lockout policy, 13 unit + 7 instrumented tests | Complete (`3135ccd`, CI run 50233954909 green) |
+| Track 2.3 encryption spike | ADR-0003 with MEASUREED baselines (AES-GCM 133/66 ms, Argon2id 411/97 ms @ 10k entries) + committed harness; provisional = Keystore-wrapped file; on-device OPEN | Complete (`f2d66d6`, CI run 50235564224 green after 429 rerun) |
 
 ## Verified facts (S-006, so far)
 
@@ -60,14 +61,14 @@ ratification invited (unchanged).
 
 ## Exact next actions
 
-1. **Track 2.3 — THE EXACT NEXT TASK (S-006, continuing):** encryption
-   spike decision per SECURITY_ARCHITECTURE.md § 3: SQLCipher-style
-   full-file encryption vs Keystore-wrapped file encryption of the
-   SQLite database; AES-256-GCM; Argon2id calibration for backup
-   passphrases (≤ 500 ms derivation target on the low-end reference —
-   on-device measurements are the owner's to run; the ADR must record
-   the methodology and leave the numbers honestly open otherwise).
-2. Then Tracks 2.4 (RICHY-BACKUP + integrity self-check), 2.5
+1. **Track 2.4 — THE EXACT NEXT TASK (S-006, continuing):** RICHY-BACKUP
+   v1 container per BACKUP_AND_RESTORATION.md § 1: plaintext JSON header
+   (format/app/schema versions, KDF parameters, key_check GCM tag over
+   fixed plaintext, payload_sha256, counts), AES-256-GCM payload under
+   Argon2id(passphrase, per-backup salt); restore verifies before
+   applying, atomic swap, wrong-passphrase/bit-flip/kill-mid-restore
+   tests; integrity self-check (8 checks).
+2. Then Tracks 2.5
    (settings + base currency), 2.6 (no-network hardening), then Track 3
    P0 journeys (accounts → entry flow → ledger → search → dashboard →
    recurring → CSV export).

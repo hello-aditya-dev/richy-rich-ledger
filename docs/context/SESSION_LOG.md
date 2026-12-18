@@ -566,3 +566,36 @@ next; S-004 continues into that work.
   style vs Keystore-wrapped file) + Argon2id calibration
   (SECURITY_ARCHITECTURE.md § 3; measurements on the low-end reference
   device remain the owner's to run — methodology to be recorded).
+
+### S-006 / Stage C — Track 2.3 encryption spike landed (checkpoint)
+
+- **ADR-0003 written** (dev repo `docs/adr/0003-at-rest-encryption.md`,
+  dev commit `f2d66d6`): at-rest database encryption decision
+  framework — Candidate A (SQLCipher-style page encryption, vendored
+  native library) vs Candidate B (Keystore-wrapped whole file, open/
+  close-only cipher cost). **Provisional selection: B** — keeps the APK
+  native-free (Option-A posture, ≤ 25 MB budget), leaves steady-state
+  query/scroll performance untouched, uses only approved primitives.
+  Fallback rule documented (switch to A only if on-device open/close or
+  the plaintext-window test fails; driver swap stays inside
+  DatabaseModule).
+- **Real measurements, not estimates** (committed harness
+  `core/database/src/test/.../spike/EncryptionSpikeTest.kt`, run on the
+  sandbox JVM): 10k-entry journal = 4.79 MB; whole-file AES-256-GCM seal
+  133 ms / open 66 ms (round-trip verified); Argon2id m=64MiB t=3 p=1 =
+  411 ms (inside the 500 ms budget on THIS JVM, but low-end devices run
+  3–6× slower); provisional backup KDF calibration therefore
+  m=32MiB t=2 p=1 = 97 ms, recorded per-backup in the header so
+  parameters can strengthen without breaking old files. countTxns on the
+  plain DB: 3 ms @ 10k rows.
+- **On-device numbers stay honestly OPEN** (owner action, methodology
+  recorded in the ADR) — no hardware claims made.
+- Bouncy Castle `bcprov-jdk18on` 1.83 pinned as the Argon2id provider
+  (maintained, audited, pure-Java; also the future backup-container KDF).
+- **CI:** first run on `f2d66d6` failed on a transient 429 rate-limit
+  downloading the pinned ktlint jar (not a code failure); rerun
+  completed/success (run 50235564224; build+unit tests, ktlint+detekt,
+  no-INTERNET audit all green).
+- **Next task:** Track 2.4 — RICHY-BACKUP v1 container + integrity
+  self-check (BACKUP_AND_RESTORATION.md rounds out the same
+  AES-GCM + Argon2id engine).

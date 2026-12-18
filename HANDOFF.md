@@ -106,8 +106,15 @@ run 50221163395 green) → this S-005 close-out + S-006 start checkpoint.
   following the lock state, `onStop` relock. 13 unit tests + 7
   instrumented Keystore tests (bypass/tamper/no-plaintext scans). App
   unit total 19/19 green; full build, ktlint, detekt clean.
-- **Exact next task:** Track 2.3 — encryption spike decision ADR
-  (SQLCipher-style vs Keystore-wrapped file; AES-256-GCM; Argon2id
-  calibration methodology; on-device numbers honestly owner-bound).
-- Then 2.4 RICHY-BACKUP, 2.5 settings + base currency, 2.6 no-network
-  hardening, Track 3 P0 journeys.
+- **Track 2.3 spike landed** (dev `f2d66d6`, CI run 50235564224 green
+  after a transient-429 rerun): dev ADR-0003 with MEASUREED baselines —
+  committed `EncryptionSpikeTest` harness (10k entries/4.79 MB: AES-GCM
+  seal 133 ms, open 66 ms; Argon2id 411 ms @ m=64/t=3, 97 ms @
+  m=32/t=2); provisional selection Keystore-wrapped file; provisional
+  backup KDF m=32 MiB t=2 p=1 (recorded per-backup in header);
+  on-device numbers honestly OPEN (owner; methodology in the ADR).
+- **Exact next task:** Track 2.4 — RICHY-BACKUP v1 container + integrity
+  self-check (BACKUP_AND_RESTORATION.md; wrong-passphrase/bit-flip/
+  kill-mid-restore gates; atomic restore).
+- Then 2.5 settings + base currency, 2.6 no-network hardening,
+  Track 3 P0 journeys.

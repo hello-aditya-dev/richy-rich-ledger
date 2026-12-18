@@ -5,6 +5,27 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.2] — 2026-12-18 (Phase 1: Track 2.3 encryption spike landed — S-006)
+
+### Added
+
+- **Track 2.3 evidence** (dev repo `f2d66d6`, CI run 50235564224 green):
+  dev ADR-0003 (at-rest encryption: SQLCipher-style vs Keystore-wrapped
+  file; provisional = wrapped file, native-free; fallback rule) with
+  MEASUREED baselines from the committed `EncryptionSpikeTest` harness —
+  AES-256-GCM whole-file seal/open 133/66 ms @ 10k entries (4.79 MB),
+  Argon2id 411 ms (m=64 MiB t=3) / 97 ms (m=32 MiB t=2, the provisional
+  backup KDF calibration, recorded per-backup in the header). On-device
+  reference numbers stay OPEN (owner; methodology in the ADR).
+- Bouncy Castle pinned as the Argon2id provider (maintained, audited).
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: Track 2.3 spike complete; exact next
+  task is Track 2.4 (RICHY-BACKUP v1 + integrity self-check).
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: task 2.3 marked done at
+  spike-scope with measurements and the OPEN on-device caveat.
+
 ## [0.5.1] — 2026-12-18 (Phase 1: Track 2.2 app lock complete — S-006)
 
 ### Added
