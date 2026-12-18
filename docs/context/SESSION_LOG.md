@@ -996,3 +996,25 @@ in fact a failure — corrected here.**
 - Repo totals now 226 unit tests / 0 failures (37 database incl. the
   lifecycle suite + benchmark). ktlint + detekt clean. CI on `4c72491`
   (run 50336837527) queued at write time; verify before further claims.
+
+### S-011 — session close (verified checkpoints)
+
+- **App `4c72491` CI run 50336837527: ALL THREE JOBS SUCCESS**
+  (Build+unit tests, No-network posture, ktlint+detekt). Every app
+  commit this session (afcb3b6 → 4c72491) is remotely verified green.
+- **Ledger docs-integrity green on every push** (376c9fb, 05a2294,
+  5949e3f).
+- **VLM QA status recorded honestly** (`docs/qa/VLM_VISUAL_QA_S011.md`):
+  the server-side VLM (`z-ai vision`) is AVAILABLE and probe-verified,
+  but the sandbox has NO capture path (no emulator/device) — zero
+  screenshots exist, zero were reviewed, nothing was fabricated. The
+  per-screen protocol is documented and ready to execute on hardware;
+  that gate stays OPEN.
+- **Session totals:** 226 unit tests / 0 failures; FTS5 upgrade
+  safety complete at JVM level (backfill gate + lifecycle suite +
+  instrumented gate compiled + 10k benchmark); CI repaired from the
+  S-010 failure to fully green.
+- **Still OPEN (next session entry points):** Sprint 2 onboarding +
+  PIN/biometric UX (HANDOFF.md); Sprint 3 categories/tags/payees; screen
+  inventory + VLM QA on hardware; release-gate items (signing, hardware
+  instrumented runs, D-REFUND-1/D-CSVIMPORT-1 owner decisions).
