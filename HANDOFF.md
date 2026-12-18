@@ -365,3 +365,117 @@ because it too was shared in chat, it must be ROTATED (owner).
 S-013 § 9 remaining matrix items (backup/restore parity tests for the
 new metadata are partially covered; CSV export columns untouched) and
 the owner-device gates (Compose connected tests, VLM QA).
+
+## Session S-014 — 2026-12-18 — current handoff (supersedes entries above)
+
+### 1. Verified baseline at session start
+
+- App remote HEAD `d2d2c1f` (CI run 50365563792 all three jobs
+  success); planning HEAD `3e4f81a` (docs-integrity run 50366455136
+  success) — exactly the S-013 close; trees clean; no stashes or
+  pending merges.
+- Local baseline re-run BEFORE any change: **261 tests / 0 failures**
+  (app 117 + domain 66 + database 54 + backup 20 + designsystem 4);
+  ktlint clean; pinned detekt 1.23.8 (SHA-verified, CI-identical jar)
+  clean. One infrastructure event recorded honestly: the first
+  full-`build` attempt had the Gradle daemon OOM-killed (4 GB sandbox;
+  kernel log confirms 1.9 GB RSS kill) — not a code failure; the
+  suite ran green module-sequentially afterwards. Sandbox toolchain
+  rebuilt: user-space Temurin JDK 21 (system Java was JRE-only),
+  Android SDK platform 37.2 + build-tools 37.0.0.
+
+### 2. Landed this session (app commit `7b6f462`)
+
+**Workstream A — backup/restore metadata parity (release gate):**
+- Payload v1.1 (container format_version stays 1; all new fields
+  optional with defaults): account merge markers (NAME-form — ids are
+  unstable across restore), parent names, archivedAt, sortOrder,
+  icon/color, payee directory, tag vocabulary + txn_tag joins,
+  per-txn payee links, book-scoped settings (`book.*`,
+  `recurring.v1.*`). Device-scoped settings excluded with documented
+  rationale. Full table inventory: app-repo
+  `docs/backup/BACKUP_TABLE_INVENTORY.md` (the A1 deliverable).
+- `rebuildFromSnapshot`: one-transaction metadata-aware restore;
+  two-pass txn link + payee backfill — **the v1 restore silently
+  dropped reverses/refunds/supersedes links; now restored**.
+- **Two real defects exposed by the new tests, both fixed:**
+  merge markers keyed by unstable DB row ids (now name-form in the
+  payload, translated both ways at the repository boundary); repeated
+  restore failed because the first restore's `_restore`-named INV-7
+  guard triggers blocked the second wipe (guard-off drops both names).
+- `BackupMetadataRoundTripTest` (6 tests, real file-backed SQLite,
+  production codec + production restore path): full metadata round
+  trip; FTS/search parity incl. merged source AND target names;
+  idempotent repeated restore; failed-restore atomicity including the
+  metadata tables; v1.0-payload compatibility (v1 restores with v1
+  behaviour, invents nothing); container-level failure paths (wrong
+  passphrase / tampered byte / truncation) leave the populated book
+  intact.
+
+**Workstream B — explicit CSV export contract:**
+- `docs/features/CSV_EXPORT_CONTRACT.md` (schema v2, normative):
+  16-column posting-grain schema; UTF-8 no BOM; CRLF; RFC-4180;
+  integer minor units; locale-independent by construction;
+  split/transfer/reversal row semantics (reversals NOT pre-netted —
+  documented); filtered export == filtered view; v1→v2 column
+  migration notes; **import explicitly not implemented**
+  (D-CSVIMPORT-1).
+- `CsvExport` v2: + `status, account_type, category, payee, tags,
+  note, reverses` columns; merged categories keep historical names
+  (ADR-0004); `exportRows()` for filtered views.
+- Settings → Data: "Export ledger as CSV" — SAF create-document +
+  completion summary (exact rows + bytes; failed writes never report
+  success).
+- `CsvExportTest` (12 tests): exact header; metadata columns; splits
+  (sums exact); transfers (no category/payee); reversals (link
+  carried); merged history; RFC-4180 escaping (commas/quotes/CR-LF/
+  Unicode/10k-char note/amount extremes); filtered export == view;
+  journal-derived value parity; 10k-entry export **1091 ms JVM**
+  (< 5 s bound; device timing remains a reference gate).
+
+**Workstream C — QA (honest limits):**
+- Re-probed 2026-12-18: adb present (user-space SDK) but zero
+  devices, no USB bus, no system images, no AVDs, **no /dev/kvm**;
+  VLM CLI available but NO capture path — no screenshots or
+  recordings exist; none fabricated; no VLM claims made.
+- `BackupRestoreCsvUiTest` added **COMPILED-ONLY** (3 journeys:
+  backup/restore service seam with metadata, CSV service seam,
+  settings CSV button presence) — labelled "not executed" in-file.
+
+### 3. Gates at `7b6f462` (local, before push)
+
+276 tests / 0 failures (domain 66 + database 54 + backup 26 +
+designsystem 4 + app 126 — **+15 over the 261 baseline**); ktlint
+clean; pinned detekt 1.23.8 clean; `lintDebug` clean; no-network
+posture green (APK permission set == approved matrix; merged debug +
+release manifests clean; no network API in source). Full Gradle
+`build` cannot run in one invocation in this 4 GB sandbox (daemon
+OOM) — gates ran module-sequentially; CI's larger runner is the
+authoritative full-build evidence.
+
+### 4. Push + CI verification
+
+Pushed with the owner-authorized credential (supplied with the S-014
+directive; used once via a chmod-600 gitignored file, never in
+URLs/args/config/commits/logs). **The credential appeared in chat and
+must be ROTATED (owner).** CI results for the final commits are
+recorded in the SESSION_LOG S-014 close entry (job-level).
+
+### 5. Exact next task (S-015)
+
+**Owner device gates** (or JVM-possible work if hardware remains
+unavailable): run `./gradlew :app:connectedDebugAndroidTest` on a
+real device (S-013's CategoryTagPayeeUiTest + S-014's
+BackupRestoreCsvUiTest), the SQLCipher/FTS5 instrumented suites, the
+SAF backup/restore round trip, CSV export timing on device, and
+capture screenshots/recordings for VLM review per
+`docs/qa/VLM_VISUAL_QA_S011.md`. Alternatives: Track 3.5 recurring
+UI hardening, entry-edit (void+repost) journey polish.
+
+### 6. Owner actions outstanding
+
+Rotate the chat-exposed credential (S-014's too); confirm FOMO
+identity (PENDING-1); ratify D-007/D-014; resolve D-REFUND-1 /
+D-CSVIMPORT-1; reference-hardware measurements (P-01/P-06, SQLCipher
+gate, SAF round-trip, CSV device timing); release signing key via a
+secure channel when ready.

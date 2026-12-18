@@ -5,109 +5,140 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-013 start — both repos
-  remote-verified at the S-012 close SHAs: app `1c1cac8` CI run
-  50348111463 all three jobs success (the `7d4a8d6` onboarding commit
-  failed two lint findings, repaired in `1c1cac8` — that is the final
-  green commit); ledger `3c39dc8` docs-integrity run 50349861664
-  success. S-012 delivered the guided onboarding/security-setup
-  vertical slice with 237 tests / 0 failures. This session implements
-  the S-012 Sprint 2 scope: categories/subcategories, tags, minimum
-  payee capture — as complete vertical slices.)
+- **Snapshot date:** 2026-12-18 (session S-014 close — both repos verified
+  at the S-013 baseline at session start: app `d2d2c1f` CI run 50365563792
+  all three jobs success; ledger `3e4f81a` docs-integrity run 50366455136
+  success. S-014 then closed the data-integrity gaps left open at S-013:
+  backup/restore metadata parity and the explicit CSV export contract.)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
   (public, branch `main`) — holds all application code, tests, CI and ADRs
-- **Overall phase:** Phase 1 implementation. **Track 0** complete except
-  two hardware-only measurements; **Track 1 complete** (Gate 1 passed);
-  **Tracks 2.1–2.7 complete** (incl. SQLCipher 4.22.0 at-rest encryption
-  with S-009 audit fixes; on-device execution of the instrumented
-  security suite remains OPEN — hardware gate).
-- **S-009 P0 surfaces shipped** (CI-verified): BookService posting
-  paths, AmountParser, CSV export, dashboard/ledger/accounts/entry-sheet
-  screens, splits, transaction detail + void, recurring rules,
-  per-account history. **S-010 shipped FTS5 search population** (atomic
-  journal-linked insert, sanitized MATCH, contentless-FTS5 semantics;
-  CI initially failed on three `core:backup` test call sites — repaired
-  in S-011 `afcb3b6`, all-jobs success). **S-011 shipped FTS5 upgrade
-  backfill** (`ensureSearchIndexBackfilled` at open, divergence self-heal),
-  lifecycle suite, `Fts5AvailabilityInstrumentedTest` (compiles; device
-  run OPEN), 10k JVM benchmark (~13 ms first-100, ~97–114 ms rebuild —
-  JVM numbers, not device claims). **S-012 shipped the guided onboarding
-  journey** (`7d4a8d6`): persisted step cursor (process-death-safe),
-  welcome→currency→appearance→first-account→PIN→biometric→auto-lock→
-  dashboard, real PinVerifierStore/LockGateViewModel wiring through a
-  `PinStore` interface seam, 10 VM tests. Suite now 237 unit tests /
-  0 failures; ktlint + detekt clean.
+- **Overall phase:** Phase 1 implementation. Track 0 complete except
+  two hardware-only measurements; Track 1 complete (Gate 1 passed);
+  Tracks 2.1–2.7 complete; Track 3.4 (categories/tags/payees) complete at
+  repo/service level; 3.7 (search) complete at JVM level; 3.8 (dashboard)
+  complete at JVM level; 3.9 (CSV export) complete at JVM + UI-wiring
+  level this session.
 
-## Verified facts (S-010 start)
+## S-014 verified state (this session)
 
-- Remote HEADs at session start equalled the S-009 baseline exactly (app
-  `affbb4f`, ledger `e691285`; clone + `git ls-remote` match); trees clean.
-- App CI run 50300018106 on `affbb4f`: Build+unit tests, No-network
-  posture, ktlint+detekt — **all success**. Planning docs-integrity run
-  50301514318 on `e691285`: **success**.
-- The full local baseline (build + tests + ktlint + detekt + lintDebug)
-  is re-run before any change this session; results recorded in the
-  S-010 session log entry.
-- Database security state (verified against source, not summaries):
-  SQLCipher 4.22.0 page-level encryption is wired through SQLDelight via
-  `SupportOpenHelperFactory` (`di/DatabaseModule.kt`); keys are unique
-  256-bit CSPRNG per book, wrapped by an Android Keystore key
-  (StrongBox where available) in `app/security/DatabaseKeyManager.kt`;
-  the backup passphrase key stays separate and portable. Instrumented
-  tests exist for ciphertext/canary/wrapped-key/round-trip/wrong-key;
-  **none have run on a real device yet** — that gate stays OPEN.
+- **Recovery:** remote HEADs == S-013 close exactly (app `d2d2c1f`,
+  ledger `3e4f81a`); trees clean; no stashes, detached heads, or pending
+  merges; local identity `Z User <z@container>` matches remote history.
+- **Baseline re-run before any change:** 261 tests / 0 failures across
+  five modules (app 117, domain 66, database 54, backup 20, designsystem
+  4) — matches the S-013 record exactly. ktlint clean; pinned detekt
+  1.23.8 (SHA-verified CI-identical jar) clean. One infrastructure event
+  honestly recorded: the first full-`build` attempt died with the Gradle
+  daemon OOM-killed at 1.9 GB RSS (4 GB sandbox, kernel log confirms) —
+  NOT a code failure; the suite then ran green module-sequentially with
+  `--max-workers=1`. A user-space JDK 21 (Temurin, JRE-only system Java
+  lacked javac) and Android SDK (platform 37.2, build-tools 37.0.0) were
+  rebuilt in the sandbox.
+
+## What S-014 delivered (app commit `7b6f462`)
+
+**Workstream A — backup/restore metadata parity (release gate):**
+- Payload v1.1 (container format_version stays 1; every new field
+  optional with defaults): account merge markers (name-form), parent
+  names, archived state, sort order, icon/color; payee directory;
+  tag vocabulary + txn_tag assignments; per-txn payee links;
+  book-scoped settings (`book.*`, `recurring.v1.*`). Device-scoped
+  settings (`app.*`, `onboarding.step`) intentionally excluded —
+  documented rationale in `docs/backup/BACKUP_TABLE_INVENTORY.md`
+  (the full source-to-backup/restore table mapping, A1 deliverable).
+- `rebuildFromSnapshot`: one-transaction restore with two-pass txn link
+  + payee backfill (reverses/refunds/supersedes links were SILENTLY
+  DROPPED by the v1 restore — now restored), parents-before-children
+  account insertion, merge-marker name↔id translation.
+- **Two real defects found by the new tests and fixed:**
+  (1) merge markers stored DB row ids, which are freshly allocated on
+  restore — the payload now carries the target NAME;
+  (2) repeated restore failed: the first restore's `_restore`-named
+  INV-7 guard triggers blocked the second wipe (guard-off now drops
+  both names).
+- `BackupMetadataRoundTripTest` (6 tests): full metadata round trip,
+  FTS/search parity (note/payee/tag/category/merged-source-and-target
+  names), idempotent repeated restore, failed-restore atomicity
+  including the metadata tables, v1.0-payload compatibility, and
+  container-level failure paths (wrong passphrase / tampered byte /
+  truncation) leaving the populated book intact.
+
+**Workstream B — explicit CSV export contract:**
+- `docs/features/CSV_EXPORT_CONTRACT.md` (schema v2): 16-column
+  posting-grain schema, UTF-8 no BOM, CRLF, RFC-4180 quoting, integer
+  minor units, locale-independence by construction, split/transfer/
+  reversal row semantics, filtered-export == filtered-view rule,
+  v1→v2 migration notes, explicit no-import stance (D-CSVIMPORT-1).
+- `CsvExport` v2 with `status/account_type/category/payee/tags/note/
+  reverses` columns; merged categories keep historical names
+  (ADR-0004 — journal never rewritten).
+- Settings → Data: "Export ledger as CSV" (SAF create-document +
+  completion summary with exact row count and byte size; a failed
+  write never reports success).
+- `CsvExportTest` (12 tests): exact header, metadata columns, splits,
+  transfers, reversals, merged history, RFC-4180 escaping (commas,
+  quotes, CR/LF, Unicode, 10k-char note, amount extremes), filtered
+  export == view, journal-derived value parity, 10k-entry export
+  1091 ms JVM (< 5 s bound; device number remains a reference gate).
+
+**Workstream C — QA:**
+- Environment re-probed 2026-12-18: adb exists (via the user-space
+  SDK) but ZERO devices, no USB bus, no system images, no AVDs,
+  **no /dev/kvm** — emulator/connected tests still impossible; VLM CLI
+  available but no capture path exists (no real screenshots possible;
+  none fabricated). `BackupRestoreCsvUiTest` added COMPILED-ONLY with
+  honest status labels (3 journeys: backup/restore service seam, CSV
+  service seam, settings CSV button presence).
+
+**Gates at `7b6f462` (local):** 276 tests / 0 failures (66 domain +
+54 database + 26 backup + 4 designsystem + 126 app — +15 over
+baseline); ktlint clean; pinned detekt 1.23.8 clean; `lintDebug`
+clean; no-network posture green (APK permissions == approved matrix;
+merged manifests clean; no network API in source). CI on the push:
+see HANDOFF (recorded at close).
 
 ## Push status
 
-All commits in both repositories pushed and remote-verified. Working
-credential: one-time push use only, chmod-600 gitignored sandbox file,
-never in remote URLs/config/commits/logs — **exposed in chat during
-S-003; the owner must rotate it** (owner action required; not claimable
-by an agent).
+S-014 pushed through the owner-authorized credential supplied with the
+session directive (used once via a chmod-600 gitignored credential file;
+never in URLs/args/config/commits/logs). **The credential appeared in
+chat and must be ROTATED by the owner** — standing rule since S-003.
 
 ## Approved decisions
 
-D-001, D-002 (amended), D-003, D-013, and D-017 (owner-directed, S-003).
-D-007/D-014 are implemented as the starter prompt directs; formal
-ratification invited (unchanged).
+D-001, D-002 (amended), D-003, D-013, D-017 (owner-directed, S-003).
+D-007/D-014 implemented as directed; formal ratification invited
+(unchanged). D-012 exercised; ADR-0004 (merge fold) accepted at app
+level, owner review invited.
 
 ## Known problems and blockers
 
-1. **Owner actions:** rotate the chat-exposed credential; confirm FOMO
-   identity (PENDING-1); formal ratification of D-007/D-014; resolve
-   D-REFUND-1 and D-CSVIMPORT-1; provide the release signing key through
-   a secure channel when ready.
+1. **Owner actions:** rotate the chat-exposed credential (again — the
+   S-014 one); confirm FOMO identity (PENDING-1); formal ratification
+   of D-007/D-014; resolve D-REFUND-1 and D-CSVIMPORT-1; provide the
+   release signing key through a secure channel when ready.
 2. **Hardware-only gates OPEN** (cannot be closed from a JVM sandbox):
-   instrumented SQLCipher/lock/SAF-backup suites on a real device; P-06
-   10k-row scroll and P-01 cold-start measurements (methodology in
-   dev-repo ADR-0001); airplane-mode install journey.
-3. **Category/tag/payee management UI missing (S-012 Sprint 2 next):**
-   schema and payee table exist; category seeding exists from the
-   first-account path; no CRUD/assignment/filter journeys yet.
-4. **Onboarding landed S-012 but unverified on device:** the guided
-   journey + PIN/biometric/auto-lock steps are implemented with VM tests
-   (237/0) — Compose UI tests, TalkBack checks and device execution
-   remain open (sandbox has no emulator).
-5. **Design-system tokens remain PROPOSALS** until the owner reviews the
-   visual direction (per the design plan) — implementation proceeds with
-   the tokens marked as such.
-6. **No Compose screenshot/golden suite; no TalkBack test suite** (S-012
-   Sprint 3/4 scope; capture path absent in this sandbox — see
-   `docs/qa/VLM_VISUAL_QA_S011.md`).
+   instrumented SQLCipher/lock/SAF suites, FTS5 on-device gate,
+   Compose connected tests (incl. S-013's three journeys and S-014's
+   `BackupRestoreCsvUiTest` — compiled, not executed), P-06 10k-row
+   scroll, P-01 cold start, CSV export on-device timing, VLM visual
+   QA (no capture path), airplane-mode install journey.
+3. **Backup format limitations (documented, intentional):**
+   `txn_events` history is regenerated (one `posted` event per txn —
+   original event timestamps/actors do not travel); device-scoped
+   settings excluded. See `docs/backup/BACKUP_TABLE_INVENTORY.md`.
+4. **Design-system tokens remain PROPOSALS** until owner review.
 
 ## Exact next actions
 
-1. **S-012 Sprint 1 (landed `7d4a8d6`):** guided onboarding — DONE;
-   verify CI on the push, then Compose UI tests for each step remain
-   follow-up when a UI-test environment is available.
-2. **S-012 Sprint 2 — THE EXACT NEXT TASK:** category/tag/payee journeys
-   (D-012: categories are accounts; tags many-to-many; payees minimum
-   capture only, directory stays P1) wired end-to-end through
-   repository/SQLCipher with CRUD + assignment + search/filter tests.
-3. **S-012 Sprint 3:** screen-by-screen polish of all touched flows.
-4. **S-012 Sprint 4:** VLM screenshot/motion QA when capture hardware
-   exists; protocol ready in `docs/qa/VLM_VISUAL_QA_S011.md`.
-5. Keep CI green on every push; keep the E1–E33 suite green on every
-   commit; update this repository's state files at every milestone.
+1. **S-015 — THE EXACT NEXT TASK:** owner device gates (or the next
+   data-integrity item if hardware remains unavailable): run
+   `./gradlew :app:connectedDebugAndroidTest` on a real device
+   (S-013 + S-014 journeys), the SQLCipher/FTS5 instrumented suite,
+   SAF backup/restore round trip, and capture screenshots/recordings
+   for VLM review per `docs/qa/VLM_VISUAL_QA_S011.md`.
+2. Alternatively (JVM-possible): Track 3.5 recurring UI surface
+   hardening, or entry-edit (void+repost) journey polish.
+3. Keep CI green on every push; update this file at every milestone.

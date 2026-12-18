@@ -5,6 +5,30 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.6.2] — 2026-12-18 (Phase 1: S-014 backup/restore metadata parity + CSV contract)
+
+### Added
+
+- **S-014 evidence** (app commit `7b6f462`): payload v1.1 backup metadata
+  (merge markers by NAME, hierarchy, archive, sort, payees, tags, joins,
+  book-scoped settings) with one-transaction metadata restore; two real
+  defects fixed (unstable merge-marker ids; repeated-restore trigger
+  collision); 6-test round-trip suite incl. FTS parity, idempotency,
+  failure atomicity and v1.0 compatibility. Table inventory at app
+  `docs/backup/BACKUP_TABLE_INVENTORY.md`.
+- **CSV export contract v2** (app `docs/features/CSV_EXPORT_CONTRACT.md`):
+  16 posting-grain columns with category/payee/tags/reverses; Settings →
+  Data export wiring (SAF + completion summary); 12-test regression
+  suite incl. RFC-4180 hostile fields and the 10k-entry bound
+  (1091 ms JVM). Import intentionally NOT implemented (D-CSVIMPORT-1).
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`, `CURRENT_PRIORITIES.md`, backlog
+  3.9: S-014 state recorded; exact next task = S-015 owner device gates
+  (connected tests, SQLCipher/FTS5 instrumented, SAF round-trip, CSV
+  device timing, VLM capture) or JVM-possible Track 3.5 work.
+
 ## [0.5.5] — 2026-12-18 (Phase 1: Track 2.6 no-network hardening complete — S-007)
 
 ### Added

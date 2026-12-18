@@ -1140,3 +1140,62 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
   dialog state. CI run 50365563792: ALL THREE JOBS SUCCESS.
 - The credential was removed from the sandbox post-push; ROTATE it
   (shared in chat).
+
+### S-014 — session start + implementation close (2026-12-18)
+
+- **Recovery verified:** remotes == S-013 close exactly (app `d2d2c1f`
+  CI 50365563792 all-jobs success; ledger `3e4f81a` docs-integrity
+  50366455136 success); trees clean; no stashes/detached heads/merges.
+- **Toolchain rebuilt:** user-space Temurin JDK 21 (system Java was
+  JRE-only — no javac; the first build attempt failed on the missing
+  compiler), Android SDK platform 37.2 + build-tools 37.0.0, ktlint
+  1.8.0 + detekt 1.23.8 (both SHA-256-verified against the CI values).
+- **Baseline re-run BEFORE changes:** 261 tests / 0 failures across
+  five modules (matches S-013 exactly); ktlint + pinned detekt clean.
+  Infrastructure event (not a code failure): the first full-`build`
+  invocation died with the Gradle daemon OOM-killed (4 GB sandbox;
+  kernel log shows the 1.9 GB RSS java kill). Gates subsequently ran
+  module-sequentially with `--max-workers=1`, all green.
+- **Workstream A (backup/restore metadata parity) landed:** payload
+  v1.1 optional metadata fields (account subtype NAME-form merge
+  markers, parent names, archivedAt, sortOrder, icon/color; payees;
+  tags; txnTags; per-txn payee; book-scoped settings); container
+  format_version stays 1; v1.0 payloads restore with v1 behaviour.
+  `rebuildFromSnapshot` one-transaction restore with parents-first
+  accounts, merge-marker name↔id translation, two-pass link + payee
+  backfill (the v1 restore had SILENTLY DROPPED
+  reverses/refunds/supersedes links — now restored). Table inventory
+  documented at app `docs/backup/BACKUP_TABLE_INVENTORY.md`.
+- **Two real defects found by the new tests, fixed:**
+  (1) merge markers stored DB row ids — freshly allocated on every
+  restore, so a restored marker pointed at the wrong account; the
+  payload now carries the target NAME with repository-side translation.
+  (2) repeated restore failed — the first restore's `_restore`-named
+  INV-7 guard triggers blocked the second wipe; guard-off now drops
+  both the original and `_restore` trigger names.
+- **Workstream B (CSV contract) landed:** schema v2 documented
+  (app `docs/features/CSV_EXPORT_CONTRACT.md` — 16 posting-grain
+  columns, UTF-8 no BOM, CRLF, RFC-4180, integer minor units,
+  locale-independent, split/transfer/reversal semantics, filtered
+  export == view, v1→v2 notes, no import per D-CSVIMPORT-1); exporter
+  extended (status/account_type/category/payee/tags/note/reverses;
+  merged categories keep historical names); Settings → Data CSV
+  export button with SAF create-document + rows/bytes completion
+  summary; 12-test regression suite (incl. RFC-4180 hostile fields,
+  10k-entry export 1091 ms JVM < 5 s bound).
+- **Workstream C (QA honest limits):** environment re-probed — adb
+  exists but zero devices, no USB bus, no system images, no AVDs, no
+  /dev/kvm; VLM CLI available but no capture path (no screenshots
+  exist; none fabricated; no VLM-passed claims).
+  `BackupRestoreCsvUiTest` added COMPILED-ONLY with in-file status
+  labels.
+- **Local gates at `7b6f462`:** 276 tests / 0 failures (+15 over
+  baseline: +6 backup round-trip, +9 net CSV); ktlint clean; pinned
+  detekt 1.23.8 clean (structural fixes for the 4 findings: Entry
+  bundle for the test fixture, CsvExportSection extraction — no
+  threshold edits, no suppressions); lintDebug clean; no-network
+  posture green (APK permissions == approved matrix).
+- **Credential policy:** pushed through the owner-authorized
+  credential supplied with the S-014 directive — used once via a
+  chmod-600 gitignored file, never in URLs/args/config/commits/logs;
+  removed after push. It appeared in chat and MUST be rotated (owner).

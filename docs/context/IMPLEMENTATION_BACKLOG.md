@@ -62,7 +62,7 @@ explicitly open (dev ADR-0001).
 | 3.5 | Recurring rules + pending confirmations (run-book semantics) | Month-edge clamp + retry/crash tests (P10 port) |
 | 3.6 | Ledger views + running balances + filters | 60 fps @ 10k rows; property: balances match engine |
 | 3.7 | Global search (FTS, contentless population strategy) | ≤ 100 ms first results (NFR-03) | **DONE at JVM level (S-010/S-011):** FTS5 population atomic with journal post (`db5e9f9`), sanitized MATCH, upgrade backfill `ensureSearchIndexBackfilled` at open + lifecycle suite + 10k JVM benchmark (`afcb3b6`/`4c72491`); `Fts5AvailabilityInstrumentedTest` compiles — device execution + NFR-03 reference-device measurement stay OPEN || 3.8 | Dashboard (net worth at book value, month summary, market-view disclosure) | Snapshot == engine-derived; ≤ 200 ms | **DONE at JVM level (S-009 `548d1d1`):** net worth/assets/liabilities/month flows/recent entries all journal-derived; hardware ≤200 ms measurement OPEN |
-| 3.9 | CSV export + share | Export→import round-trip gate |
+| 3.9 | CSV export + share | Export→import round-trip gate | **DONE at JVM + UI-wiring level (S-014, app `7b6f462`):** explicit CSV contract v2 (app `docs/features/CSV_EXPORT_CONTRACT.md`) — 16 posting-grain columns incl. category/payee/tags/reverses, RFC-4180/UTF-8/CRLF/integer-minor-units/locale-independent; Settings → Data export button (SAF + rows/bytes completion summary); 12-test regression suite incl. 10k-entry export 1091 ms JVM (< 5 s). **Import intentionally NOT implemented (D-CSVIMPORT-1 owner-pending)** — the old round-trip gate stays blocked on that decision (recorded, not silently dropped). Device export timing + share-sheet integration OPEN |
 
 ## Track 4 — Hardening and release
 
