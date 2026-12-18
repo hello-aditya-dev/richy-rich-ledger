@@ -152,3 +152,10 @@ dependency-graph scans, main-source backstop; + NoEgressTest (3 tests).
 
 Development: `75a06bd` (2.4) → `f71a824` (2.5, remote-verified).
 Planning: `9b673d0` (S-006 close) → this S-007 checkpoint.
+
+
+## S-009 close
+App `affbb4f` (CI 50300018106 green; 219/0; APK SHA-256 c4d89c24…);
+ledger `936a22d`+. Next: D-REFUND-1/D-CSVIMPORT-1 owner decisions;
+Slice 7 onboarding; screenshot/accessibility suites; FTS5 population;
+hardware gates.

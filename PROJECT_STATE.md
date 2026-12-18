@@ -5,11 +5,11 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-008 — Sprint B: Track 2.7
-  live-DB encryption REPLANNED to SQLCipher page-level and implemented
-  (`ab1528e`, ADR-0003 Rev.1); Sprint C: first P0 vertical slices
-  (`548d1d1`); CI re-verification of these commits is the next
-  session's first task)
+- **Snapshot date:** 2026-12-18 (session S-009 — CI fully green on
+  `affbb4f` run 50300018106; SQLCipher legacy-migration bug + test
+  overclaim found by audit and FIXED; P0 slices 1/2/4/5/6 shipped;
+  refunds + CSV-import scope conflicts recorded as D-REFUND-1 /
+  D-CSVIMPORT-1 for the owner; 219 unit tests / 0 failures)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app

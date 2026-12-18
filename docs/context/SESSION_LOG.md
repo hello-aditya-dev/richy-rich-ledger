@@ -814,3 +814,75 @@ on hardware; on-device benchmarks (P-06/P-01, ADR-0003 table) remain
 owner measurements; P0 journeys 5-9 (splits UI, recurring, search,
 per-account history) not yet built; CSV import is P1 and its round-trip
 scope stays unclaimed.
+
+
+### S-009 — session (2026-12-18, continuation sprint)
+
+**Recovery + CI stabilisation (first):**
+- Both repos matched the S-008 close (app `2930d43`, ledger `af251b3`);
+  trees clean; local full build green at 182/182 BEFORE changes.
+- Root cause of the four S-008 runs stuck `in_progress` for hours:
+  `7ae4211` bounded Gradle daemon memory in the BUILD job only, while
+  the no-network-audit job runs its own `:app:assembleDebug` with
+  default daemon memory — the same KSP Metaspace OOM class (SQLCipher
+  native lib in the graph), wedging the audit job. Fix: the bound
+  applies to the audit job too (`398c034`, CI run 50291137424 — all
+  jobs success). The four stuck runs were cancelled as superseded.
+
+**Independent SQLCipher audit (§5) — TWO material findings, both fixed:**
+1. `migrateLegacyPlaintextDatabase` opened the SQLCipher DB AT THE
+   LEGACY PLAINTEXT PATH — SQLCipher cannot decrypt a plaintext file,
+   the copy threw every launch and the catch swallowed it: upgraders
+   from pre-encryption builds were silently stuck forever. Rewritten:
+   detect legacy by SQLite magic header, open encrypted DB at a
+   distinct `.enc` path, ATTACH + copy all tables in ONE transaction,
+   verify per-table ROW PARITY, only then delete legacy + -journal/
+   -wal/-shm sidecars, rename `.enc` over the legacy path, write the
+   marker. Failure at any point leaves the plaintext book untouched
+   and retries from a clean destination (`68a9b57`).
+2. `wrongKeyCannotOpenTheEncryptedDatabase` ended in a constant-true
+   assert — an overclaim. Now either the open fails OR the handle
+   yields zero rows; the wrong key must never expose data (`68a9b57`).
+- On-device execution of the instrumented gate remains OPEN (hardware).
+
+**P0 vertical slices (all pushed, CI-verified where final):**
+- Slice 1 splits (`abe69aa`): domain exact-sum enforcement, balanced
+  multi-posting, idempotent double-tap, split UI with live remaining
+  amount, long-press hero-add; 10 tests.
+- Slice 2 transaction detail + void (`abe69aa`): journal lines, links,
+  void-with-required-reason + confirm dialog; 4 tests.
+- Slice 4 recurring (`c6e2abc` + `be11f1f`): scheduling engine
+  (month-end clamp w/ anchor preservation, leap years, intervals),
+  confirm-before-post UI, per-occurrence idempotency, pause/resume,
+  rules in settings store; 15 tests.
+- Slices 3+8 conflicts recorded for the OWNER (ledger `936a22d`):
+  D-REFUND-1 (engine refunds exist and tested; catalog says P1) and
+  D-CSVIMPORT-1 (round-trip acceptance needs import; catalog says P1).
+  No silent downgrade; Gate A stays PARTIAL.
+- Slice 5 per-account history (`cb41e02`): journal-derived running
+  balance per account, tappable accounts, empty state; 3 tests.
+- Slice 6 search (`cb41e02`): note + account/category search,
+  entry-grain dedupe, no-result/prompt states, Insights third tab;
+  5 tests. (Honest interim: contentless FTS5 not yet populated —
+  documented in-schema; population arrives with the FTS track.)
+- Lint fixes: unused non-remembered MutableInteractionSource removed
+  (`affbb4f`); Android lintDebug now passes.
+
+**CI status at close:** `affbb4f` run 50300018106 — Build+unit ✓,
+No-network audit ✓, ktlint+detekt ✓. `cb41e02`/`be11f1f`/`c6e2abc`
+failed on the same lint error fixed in `affbb4f` (chain documented).
+
+**Release artifact:** unsigned release APK from `affbb4f`,
+10,973,747 bytes, SHA-256
+`c4d89c24a5585ccbeba2dbf62485fc0e8c53ee0b578489f690b7944853558a94`,
+permissions audited via aapt2: USE_BIOMETRIC, USE_FINGERPRINT, own
+signature permission only. versionName 0.1.0. UNSIGNED — no signing
+key exists; owner action required before any distribution.
+
+**Suite at close: 219 unit tests / 0 failures; full build green;
+ktlint + detekt clean; Android lintDebug clean.**
+
+**Honestly OPEN:** instrumented encryption/lock/SAF gates on hardware;
+P-06/P-01 on-device measurements; TalkBack/screenshot suites; 10k-row
+perf on reference device; refunds + CSV-import scope decisions
+(D-REFUND-1, D-CSVIMPORT-1); signing key; release notes/publication.
