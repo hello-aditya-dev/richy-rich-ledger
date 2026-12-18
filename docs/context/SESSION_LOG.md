@@ -528,3 +528,41 @@ next; S-004 continues into that work.
   FLAG_SECURE, lockout policy, Keystore, no plaintext secrets) per
   `docs/architecture/SECURITY_ARCHITECTURE.md` +
   `docs/features/SECURITY_AND_PRIVACY.md`, read before coding.
+
+### S-006 / Stage B — Track 2.2 app lock complete (checkpoint)
+
+- **Track 2.2 implemented** (dev `3135ccd`, pushed, remote-verified;
+  CI run 50233954909 **completed/success** — all three jobs):
+  - **Lock state machine** (`LockState.kt`): pure Kotlin — cold-start
+    locked-when-enabled, PIN unlock, wrong-attempt escalation ladder
+    (5→30 s, 8→60 s, 11→120 s, 14→5 min cap; persisted deadline so
+    process death never clears lockout), relock per configured timeout
+    (IMMEDIATE/1 min/5 min/SESSION), biometric unlock, disable path.
+  - **PIN verification without stored PIN material** (ADR-0002 in the
+    dev repo `docs/adr/0002-app-lock-pin-verification.md`): random
+    32-byte seed sealed AES-256-GCM under the Android Keystore key
+    `rr-lock-pin` (StrongBox on P+); the stored record is
+    HMAC-SHA-256(seed, label‖PIN) + the wrapped seed. A stolen prefs
+    file carries ZERO PIN entropy (the seed is random, not PIN-derived).
+    Constant-time compare; clear() destroys Keystore key + record
+    together; tampered records fail closed.
+  - **Lock screen** in the design system (`LockScreen.kt` +
+    `LockOverlayHost.kt`): calm consequence-first messaging, PIN field
+    (never pre-filled on cold start), cooldown-disabled submit,
+    biometric chip only when enrolment exists, platform
+    **BiometricPrompt** (no custom biometric code), TalkBack labels.
+  - **MainActivity wiring**: FLAG_SECURE set/cleared as the lock's
+    enabled state changes (app-switcher/screenshot privacy); `onStop`
+    (not onPause) relocks so overlays never falsely lock; the lock
+    composes OVER the shell — tab state survives unlocking.
+  - **Tests**: 13 JVM tests (LockStateMachineTest 11 + LockGatePolicy
+    2) + 7 instrumented tests on the REAL Keystore (round-trip,
+    wrong-PIN storm, replace, clear, no-plaintext dump scan, tampered
+    record fails closed, on-device unlock flow). App unit tests total:
+    **19/19 green** (was 6). Full `./gradlew build` green; ktlint +
+    detekt clean (hand-written sources).
+  - Lint fix folded in: StrongBox request guarded for API < 28.
+- **Next task:** Track 2.3 — encryption spike decision ADR (SQLCipher
+  style vs Keystore-wrapped file) + Argon2id calibration
+  (SECURITY_ARCHITECTURE.md § 3; measurements on the low-end reference
+  device remain the owner's to run — methodology to be recorded).

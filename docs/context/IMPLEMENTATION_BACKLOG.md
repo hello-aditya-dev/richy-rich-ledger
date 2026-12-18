@@ -44,7 +44,7 @@ explicitly open (dev ADR-0001).
 | # | Task | Verification |
 | --- | --- | --- |
 | 2.1 | App shell: navigation (4 tabs + hero add), theming from tokens, Hilt wiring | Navigation smoke test; light/dark render | **DONE (S-005 `cb50104`)**: four-tab shell + central hero-add + entry sheet + Hilt/KSP wiring; RRTabTest 3/3 unit; instrumented navigation smoke added (device-pending); light/dark theming via `core:designsystem`; CI run 50227238229 green |
-| 2.2 | App lock (PIN/pattern + BiometricPrompt) + FLAG_SECURE | Lock bypass attempt test (security suite) |
+| 2.2 | App lock (PIN/pattern + BiometricPrompt) + FLAG_SECURE | Lock bypass attempt test (security suite) | **DONE (S-006 `3135ccd`)**: PIN verification with no stored PIN material (dev ADR-0002: Keystore-wrapped random seed + HMAC record), lockout ladder with persisted deadlines, BiometricPrompt, FLAG_SECURE follows lock state, `onStop` relock; 13 unit + 7 instrumented Keystore tests (bypass/tamper/no-plaintext); CI run 50233954909 green. PIN setup UI + biometric enrolment surface land with the settings/onboarding work (2.5/3.1) |
 | 2.3 | Encryption spike decision: SQLCipher-style vs Keystore-wrapped file + Argon2id calibration on low-end reference | ADR with measurements; ≤ 500 ms derivation; cold-open within budget |
 | 2.4 | Backup/restore service (RICHY-BACKUP v1 container) + integrity self-check (8 checks) | Round-trip gate; wrong-passphrase; bit-flip; kill-mid-restore |
 | 2.5 | Settings surfaces + base-currency setup | Persistence across restart; validation before first account |

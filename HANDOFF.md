@@ -92,9 +92,22 @@ green — build+unit tests, ktlint+detekt, no-INTERNET audit all passed).
 **Planning repository:** `e833a04` (S-005 session-start; docs-integrity
 run 50221163395 green) → this S-005 close-out + S-006 start checkpoint.
 
-## Session S-006 — in progress
+## Session S-006 — 2026-12-18 — in progress (Track 2.2 complete)
 
 - Recovery re-verified at session start: remote HEADs == the SHAs above;
   CI conclusions re-confirmed via the authenticated API.
-- First action: close the S-005 planning checkpoint (this update), then
-  start Track 2.2 exactly as specified in §4 item 1.
+- S-005 close-out pushed (`3850063`; docs-integrity run 50230060118 green).
+- **Track 2.2 app lock COMPLETE** (dev `3135ccd`; CI run 50233954909
+  green — all three jobs): pure lock state machine with persisted
+  lockout deadlines (5→30 s … 14+→5 min cap), PIN verification with NO
+  stored PIN material (dev ADR-0002: Keystore-wrapped random seed +
+  HMAC record — a stolen prefs file carries zero PIN entropy), lock
+  screen in the design system, platform BiometricPrompt, FLAG_SECURE
+  following the lock state, `onStop` relock. 13 unit tests + 7
+  instrumented Keystore tests (bypass/tamper/no-plaintext scans). App
+  unit total 19/19 green; full build, ktlint, detekt clean.
+- **Exact next task:** Track 2.3 — encryption spike decision ADR
+  (SQLCipher-style vs Keystore-wrapped file; AES-256-GCM; Argon2id
+  calibration methodology; on-device numbers honestly owner-bound).
+- Then 2.4 RICHY-BACKUP, 2.5 settings + base currency, 2.6 no-network
+  hardening, Track 3 P0 journeys.

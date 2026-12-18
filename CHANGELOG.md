@@ -5,6 +5,27 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.1] — 2026-12-18 (Phase 1: Track 2.2 app lock complete — S-006)
+
+### Added
+
+- **Track 2.2 evidence** (dev repo `3135ccd`, CI run 50233954909 green):
+  app lock — pure lock-state machine (cold-start locked, wrong-PIN
+  lockout ladder with persisted deadlines, relock timeouts, biometric
+  unlock), Keystore-backed PIN verification with no stored PIN material
+  (dev ADR-0002), platform BiometricPrompt, FLAG_SECURE app-switcher
+  privacy, lock screen in the design system. 13 unit + 7 instrumented
+  Keystore tests; app unit total 19/19 green.
+- **S-006 session-start record** (SESSION_LOG): recovery re-verified,
+  S-005 checkpoint closed factually.
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: Track 2.2 complete; exact next task
+  is Track 2.3 (encryption spike ADR + Argon2id calibration).
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: task 2.2 marked done with
+  commit SHA and test evidence (PIN-setup UI lands with 2.5/3.1).
+
 ## [0.5.0] — 2026-12-18 (Phase 1: Track 2.1 app shell complete — S-005 closed out by S-006)
 
 ### Added

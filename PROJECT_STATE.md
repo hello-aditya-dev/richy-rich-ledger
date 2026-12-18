@@ -5,42 +5,33 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-005 close-out — recovered by
-  S-006; Track 2.1 app shell complete; Track 2.2 is the exact next task)
+- **Snapshot date:** 2026-12-18 (session S-006 in progress — Track 2.2
+  app lock complete; Track 2.3 encryption spike is the exact next task)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
   (public, branch `main`) — holds all application code, tests, CI and ADRs
 - **Overall phase:** Phase 1 implementation. **Track 0** complete except
-  two hardware-only measurements; **Track 1 complete** (1.1–1.8, evidence
-  in `docs/audits/TRACK_1_ENGINEERING_AUDIT.md`); **Gate 1 passed**;
-  **Track 2.1 complete** (app shell + navigation + hero-add + Hilt wiring).
+  two hardware-only measurements; **Track 1 complete** (Gate 1 passed);
+  **Track 2.1 complete** (app shell); **Track 2.2 complete** (app lock).
 
-## Session S-005 progress
+## Session S-006 progress
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| Baseline recovery | Remote HEADs == S-004 SHAs; Python harness 46/46 reproduced; local toolchain rebuilt (JDK 21 + Android SDK in sandbox user space) | Complete |
-| Repo hygiene | Removed 4 tracked `.kotlin/` compiler-session artifacts; ignore rule added | Complete (`da5e258`, CI run 50221185510 green) |
-| Track 2.1 app shell | Four-tab nav, central hero-add, entry sheet, Hilt wiring, tests | Complete (`cb50104`, CI run 50227238229 green — all three jobs) |
+| Recovery | SHAs + CI re-verified via authenticated API | Complete |
+| S-005 close-out | State files + backlog + changelog written, pushed (`3850063`), docs-integrity run 50230060118 green | Complete |
+| Track 2.2 app lock | State machine, Keystore-backed PIN verification (ADR-0002), lock screen, BiometricPrompt, FLAG_SECURE, lockout policy, 13 unit + 7 instrumented tests | Complete (`3135ccd`, CI run 50233954909 green) |
 
-## Verified facts (S-005)
+## Verified facts (S-006, so far)
 
-- CI run `50227238229` on `cb50104`: **success** — build + unit tests,
-  ktlint + detekt, no-INTERNET permission audit all green.
-- Track 2.1 toolchain findings (recorded in the dev repo's version
-  catalog + gradle.properties): kapt is **incompatible with AGP 9
-  built-in Kotlin** — Hilt runs via **KSP 2.2.10-2.0.2**; repository
-  Kotlin unified at **2.2.10** (AGP 9.5.3's built-in version; a 2.5.0 mix
-  breaks `hiltJavaCompileDebug` with kotlin-metadata version errors);
-  `android.disallowKotlinSourceSets=false` enables KSP source
-  registration; detekt CI invocation now passes explicit source inputs so
-  SQLDelight generated code is never linted.
-- App tests at `cb50104`: 89 prior tests (56 domain + 30 database + 3
-  prototype) + 3 new shell tests (RRTabTest) = **92 unit tests green**;
-  one instrumented navigation smoke test added (device-pending).
-- The S-005 session ended mid-loop after the Track 2.1 push; the planning
-  checkpoint above was closed by S-006 (this update).
+- Track 2.2 CI run `50233954909` on `3135ccd`: **success** — build +
+  unit tests, ktlint + detekt, no-INTERNET audit all green.
+- App unit tests at `3135ccd`: **19/19 green** (3 prototype + 3 shell
+  tab model + 13 lock tests). Instrumented lock tests compile and run
+  on-device only (connected-test infrastructure green in CI's build
+  job; hardware execution remains device-bound).
+- Full local `./gradlew build` green; ktlint + detekt clean.
 
 ## Push status
 
@@ -69,15 +60,16 @@ ratification invited (unchanged).
 
 ## Exact next actions
 
-1. **Track 2.2 — THE EXACT NEXT TASK (S-006):** app lock per
-   `docs/architecture/SECURITY_ARCHITECTURE.md` +
-   `docs/features/SECURITY_AND_PRIVACY.md`: PIN lock, BiometricPrompt,
-   FLAG_SECURE, failed-attempt lockout, no plaintext secrets, Keystore
-   integration, lock-state machine across backgrounding/process death,
-   lock-bypass tests, accessibility.
-2. Then Tracks 2.3 (encryption ADR + Argon2id calibration), 2.4
-   (RICHY-BACKUP + integrity self-check), 2.5 (settings + base currency),
-   2.6 (no-network hardening), then Track 3 P0 journeys (accounts →
-   entry flow → ledger → search → dashboard → recurring → CSV export).
+1. **Track 2.3 — THE EXACT NEXT TASK (S-006, continuing):** encryption
+   spike decision per SECURITY_ARCHITECTURE.md § 3: SQLCipher-style
+   full-file encryption vs Keystore-wrapped file encryption of the
+   SQLite database; AES-256-GCM; Argon2id calibration for backup
+   passphrases (≤ 500 ms derivation target on the low-end reference —
+   on-device measurements are the owner's to run; the ADR must record
+   the methodology and leave the numbers honestly open otherwise).
+2. Then Tracks 2.4 (RICHY-BACKUP + integrity self-check), 2.5
+   (settings + base currency), 2.6 (no-network hardening), then Track 3
+   P0 journeys (accounts → entry flow → ledger → search → dashboard →
+   recurring → CSV export).
 3. Keep CI green on every push; keep the E1–E33 suite green on every
    commit; update this repository's state files at every milestone.
