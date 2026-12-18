@@ -942,3 +942,35 @@ perf on reference device; refunds + CSV-import scope decisions
 - Honest gates still OPEN: on-device ≤100 ms first-results budget
   (NFR-03) — JVM tests cannot claim it; a large-corpus perf harness
   and explicit FTS rebuild/restore-parity tests land next session.
+
+### S-011 — session start + Sprint 0/1 (2026-12-18)
+
+**CI failure correction (S-010's real status):** app CI run 50321598305
+on `db5e9f9` FAILED — Build+unit tests job: three `core:backup` test
+files (`EncryptedDatabaseTest.kt` ×2, `IntegritySelfCheckTest.kt` ×1)
+constructed `JournalRepository(db)` without the new `SqlDriver`
+parameter; the S-010 session ran only database+app module tests locally
+and missed `core:backup`'s test compilation. The other two jobs
+(no-network, ktlint+detekt) were green. **S-010's "CI pending" note was
+in fact a failure — corrected here.**
+
+**Repair + FTS5 upgrade safety (app `afcb3b6`):**
+- The three call sites fixed (`driver` passed; teardown/close semantics
+  unchanged — the driver was already in scope and closed per test).
+- `ensureSearchIndexBackfilled()` added: open-time divergence check
+  (posted-txn count vs index-row count) heals pre-FTS (S-009) books and
+  any future drift in ONE transaction; idempotent; a crash mid-rebuild
+  retries next launch. Wired at driver creation in DatabaseModule.
+- `SearchIndexLifecycleTest` (6 tests on file-backed SQLite): pre-FTS
+  book backfill + idempotency; atomic post+index (FK abort leaves BOTH
+  journal and index untouched); restore index parity; failed restore
+  preserves original book AND index; hostile/Unicode/edge queries safe
+  (`100%`, quotes, `NEAR()`, `-`, `*`, NUL bytes, 400-char tokens);
+  void/reversal discoverability. searchPostings is posting-grain by
+  design; BookService.search dedupes to entry grain (documented in test).
+- All modules: **225 tests / 0 failures** (98 app + 66 domain + 37
+  database + 20 backup + 4 designsystem); ktlint + detekt clean. CI on
+  `afcb3b6` to be verified before further claims.
+- Sandbox note: full `build` target cannot complete here (KSP
+  Metaspace OOM at 4 GB); module tests + static gates run instead —
+  CI executes the full matrix on 7 GB runners.
