@@ -920,3 +920,25 @@ perf on reference device; refunds + CSV-import scope decisions
   21, Android platform 37.2 + build-tools 37.0.0.
 - **Scope unchanged:** D-REFUND-1 / D-CSVIMPORT-1 remain owner-pending;
   no scope changes this session.
+
+### S-010 — Sprint 1 checkpoint: FTS5 population landed (app `db5e9f9`)
+
+- **FTS5 is now live**: `search_index` rows insert INSIDE the post
+  transaction (index can never lag the journal); restore rebuilds the
+  full index atomically (raw-driver `delete-all` + per-txn reinsert
+  inside the restore transaction); the query path runs sanitized
+  tokens through MATCH and hydrates matches via a bound-parameter IN
+  list on the raw driver. Key discoveries recorded for future
+  sessions: contentless FTS5 columns read back as NULL (match on
+  `rowid AS txn_id`); SQLDelight's grammar rejects the `delete-all`
+  command row and bare `rowid` selects on virtual tables (raw-driver
+  escape hatch used, documented in-code); the JdbcDriver binder index
+  is 0-based. Sanitizer: letter/digit/underscore tokens only, quoted
+  with our own prefix `*`, OR-joined; punctuation/percent/quote/
+  injection-like input degrades to empty results, never a MATCH
+  expression error. 219 tests green (SearchTest expectations hold on
+  the FTS path incl. prefix matching + void/reversal discoverability);
+  ktlint + detekt clean. CI on `db5e9f9` pending verification at close.
+- Honest gates still OPEN: on-device ≤100 ms first-results budget
+  (NFR-03) — JVM tests cannot claim it; a large-corpus perf harness
+  and explicit FTS rebuild/restore-parity tests land next session.
