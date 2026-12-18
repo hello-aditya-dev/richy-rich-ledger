@@ -452,3 +452,26 @@ next; S-004 continues into that work.
 - **Not started (next session):** Track 2 app shell/navigation + Hilt,
   app lock, encrypted-DB ADR, RICHY-BACKUP v1, settings; then Track 3
   P0 journeys. The device-bound P-06/P-01 measurements remain open.
+
+## Session S-005 — 2026-12-18 — New-chat continuation: Track 2 implementation start
+
+### S-005 / Stage A — recovery and baseline (session start record)
+
+- **Objective:** execute the owner's continuation directive — recover the
+  S-004 checkpoint, then implement Track 2.1 (app shell, four-tab
+  navigation, central hero-add, Hilt wiring) and continue through Track 2
+  and Track 3 in order, checkpointing both repositories throughout.
+- **Recovery verification performed this session:**
+  - Dev repo remote HEAD = `1c387c97b9e6` (matches S-004 close-out);
+    latest CI run 50162153079 on that SHA: success (all three jobs).
+  - Ledger repo remote HEAD = `afc49ea0bc0d` (matches S-004 close-out);
+    docs-integrity run 50163446729: success.
+  - No newer commits on either repository — no reconciliation needed.
+  - Python planning harness re-run locally: **46 passed, 0 failed**,
+    "ALL CHECKS PASSED" (matches the recorded golden result).
+  - Local Gradle baseline: full `./gradlew build` green on the recovered
+    checkout (JDK 21 + Android SDK installed into the sandbox user space
+    this session; the box has 4 GB RAM, builds run with a single worker).
+- **Task:** Track 2.1 — app shell, four-tab navigation, central hero-add
+  action, Hilt wiring (in progress; evidence will be recorded at its
+  checkpoint below).
