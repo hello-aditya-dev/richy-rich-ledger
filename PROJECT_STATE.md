@@ -5,14 +5,15 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-012 start — both repos
-  remote-verified at the S-011 close SHAs: app `4c72491` CI run
-  50336837527 all three jobs success; ledger `6591efa` docs-integrity run
-  50337926441 success; no newer commits on either remote. S-011 repaired
-  the S-010 CI failure, landed FTS5 upgrade backfill + lifecycle
-  hardening + the SQLCipher FTS5 instrumented gate + the 10k JVM
-  benchmark; this session completes first-run onboarding/security setup,
-  then category/tag/payee journeys, then visual/motion QA.)
+- **Snapshot date:** 2026-12-18 (session S-013 start — both repos
+  remote-verified at the S-012 close SHAs: app `1c1cac8` CI run
+  50348111463 all three jobs success (the `7d4a8d6` onboarding commit
+  failed two lint findings, repaired in `1c1cac8` — that is the final
+  green commit); ledger `3c39dc8` docs-integrity run 50349861664
+  success. S-012 delivered the guided onboarding/security-setup
+  vertical slice with 237 tests / 0 failures. This session implements
+  the S-012 Sprint 2 scope: categories/subcategories, tags, minimum
+  payee capture — as complete vertical slices.)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app

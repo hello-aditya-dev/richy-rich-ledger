@@ -1074,3 +1074,27 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
 - **Next entry point:** S-012 Sprint 2 — category/tag/payee journeys
   (D-012; minimum payee capture only, directory P1), then Sprint 3
   polish, then Sprint 4 VLM QA when capture hardware exists.
+
+### S-013 — session start (2026-12-18)
+
+- **Recovery verified:** remotes == S-012 close (app `1c1cac8` CI
+  50348111463 all three jobs success — the final green onboarding commit
+  after the two lint repairs; ledger `3c39dc8` docs-integrity
+  50349861664 success); trees clean; no newer commits.
+- **Credential policy change per the S-013 directive § 5:** the
+  chat-exposed token is treated as compromised and is NO LONGER USED —
+  removed from the sandbox credential helper and disk. No alternative
+  authenticated mechanism exists here (no gh CLI, no SSH key; anonymous
+  GitHub API rate-limited). Consequence: this session accumulates local
+  commits; PUSH IS BLOCKED until the owner provides a fresh credential
+  through a secure channel. No fake push will be reported. CI checks for
+  already-pushed commits were verified during S-012 close.
+- **Drift repair (this commit):** PROJECT_STATE snapshot now names the
+  final S-012 SHAs and the honest 7d4a8d6→1c1cac8 lint-repair story;
+  HANDOFF's stale "CI pending" line fixed; CURRENT_PRIORITIES rewritten
+  from the obsolete S-008 list to the S-013 priorities; BACKLOG 3.4
+  marked in progress; implementation map recorded in
+  `docs/engineering/IMPLEMENTATION_MAP_S013.md` (source-audit facts:
+  payee_id column unused, tag tables unwritten, FTS payee/tag columns
+  empty, subtype column free for merge mapping, seeding per-name via
+  runCatching).

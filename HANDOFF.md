@@ -279,7 +279,10 @@ auto-lock timeout → dashboard. MainActivity shows the journey while the
 cursor is short of DONE; the pre-existing currency/account gates remain
 as enforcement. 10 VM tests on the real JournalRepository-backed
 settings + in-memory PinStore double; suite 237 / 0; ktlint + detekt
-clean. CI on `7d4a8d6` to be verified before further claims.
+clean. CI: `7d4a8d6` failed two lint findings
+  (configuration-unsafe resource lookup; StateFlow.value in composition);
+  repaired in `1c1cac8` — CI run 50348111463 all three jobs success.
+  `1c1cac8` is the final green onboarding commit.
 
 ### 3. Exact next task (S-012 Sprint 2)
 

@@ -58,7 +58,7 @@ explicitly open (dev ADR-0001).
 | 3.1 | Accounts hub: create (INR), opening balances (E8), archive; close rule (E31) | E2E J1 completes |
 | 3.2 | Entry sheet: income/expense/transfer + keypad; drafts survive death | ≤ 3 taps task test (NFR-02) |
 | 3.3 | Splits, edit (void+repost), void with reason, refunds (incl. caps) | E2E mirrors E7/E10/E11/E16–E18 |
-| 3.4 | Payees, categories/tags + merge/rename history | Merge/rename tests |
+| 3.4 | Payees, categories/tags + merge/rename history | Merge/rename tests | **IN PROGRESS (S-013):** categories-as-accounts CRUD (rename/archive/hierarchy/reorder, idempotent seed), merge = view-level folding (subtype `merged_into:<id>` + archive; ADR in dev repo), `PostMetadata` payee/tag capture atomic with post, FTS reindex on rename; full P1 payee directory stays P1 |
 | 3.5 | Recurring rules + pending confirmations (run-book semantics) | Month-edge clamp + retry/crash tests (P10 port) |
 | 3.6 | Ledger views + running balances + filters | 60 fps @ 10k rows; property: balances match engine |
 | 3.7 | Global search (FTS, contentless population strategy) | ≤ 100 ms first results (NFR-03) | **DONE at JVM level (S-010/S-011):** FTS5 population atomic with journal post (`db5e9f9`), sanitized MATCH, upgrade backfill `ensureSearchIndexBackfilled` at open + lifecycle suite + 10k JVM benchmark (`afcb3b6`/`4c72491`); `Fts5AvailabilityInstrumentedTest` compiles — device execution + NFR-03 reference-device measurement stay OPEN || 3.8 | Dashboard (net worth at book value, month summary, market-view disclosure) | Snapshot == engine-derived; ≤ 200 ms | **DONE at JVM level (S-009 `548d1d1`):** net worth/assets/liabilities/month flows/recent entries all journal-derived; hardware ≤200 ms measurement OPEN |
