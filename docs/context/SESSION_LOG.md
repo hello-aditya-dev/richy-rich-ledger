@@ -475,3 +475,56 @@ next; S-004 continues into that work.
 - **Task:** Track 2.1 — app shell, four-tab navigation, central hero-add
   action, Hilt wiring (in progress; evidence will be recorded at its
   checkpoint below).
+
+### S-005 close-out — Track 2.1 landed (recorded by S-006 on instruction)
+
+- **Why this entry exists:** the S-005 session ended mid-loop right after
+  the Track 2.1 push (`cb50104`); its planning-repo checkpoint was not
+  yet written. The S-006 continuation directive ordered the gap closed
+  factually. All facts below were re-verified by S-006 against the live
+  repositories before recording.
+- **Track 2.1 complete** (dev `cb50104`): app shell —
+  `RichyRichApplication` + Hilt (`DatabaseModule`: SQLDelight
+  `AndroidSqliteDriver` + `JournalRepository` singleton), four-tab
+  navigation with per-tab saveable state and ≤350 ms cross-fades, raised
+  central hero-add opening a ModalBottomSheet amount-first entry sheet
+  (draft survives process death), no fabricated financial figures on the
+  placeholder surfaces, Ledger tab keeps the 10k-row prototype, RRTabTest
+  (3 unit tests) + instrumented navigation smoke test.
+- **Repo hygiene** (dev `da5e258`): 4 tracked `.kotlin/` compiler-session
+  artifacts removed; `.kotlin/` ignored.
+- **Toolchain findings worth keeping:** kapt is incompatible with AGP 9
+  built-in Kotlin — Hilt runs via KSP 2.2.10-2.0.2; repository Kotlin
+  unified at 2.2.10 (the AGP 9.5.3 built-in version; a 2.5.0 mix breaks
+  `hiltJavaCompileDebug` with kotlin-metadata version errors);
+  `android.disallowKotlinSourceSets=false` enables KSP source
+  registration; detekt CI now passes explicit source inputs so
+  SQLDelight-generated code is never linted (narrow, documented
+  exclusion; hand-written sources detekt-clean).
+- **CI evidence:** run 50227238229 on `cb50104` — completed/success
+  (build+unit tests, ktlint+detekt, no-INTERNET audit). Run 50221185510
+  on `da5e258` — success. Ledger docs-integrity 50221163395 on `e833a04`
+  — success.
+- **Session totals:** dev repo 1c387c9 → cb50104 (2 commits, pushed,
+  remote-verified); 92 unit tests green across modules (56 domain + 30
+  database + 3 prototype + 3 shell tab-model); full local
+  `./gradlew build` green; ktlint + detekt clean.
+
+## Session S-006 — 2026-12-18 — Continuation: close S-005 checkpoint, Track 2.2 app lock
+
+### S-006 / Stage A — recovery verified, S-005 checkpoint closed (start)
+
+- **Recovery verification performed this session (authenticated API):**
+  - Dev repo remote HEAD = `cb501046671b` (== S-005 verified checkpoint);
+    CI run 50227238229 on that SHA re-confirmed completed/success.
+  - Ledger repo remote HEAD = `e833a042a032` (== S-005 session-start);
+    docs-integrity run 50221163395 re-confirmed success.
+  - No newer commits on either repository — no reconciliation needed.
+- **First directive completed:** the S-005 close-out checkpoint (this
+  commit): PROJECT_STATE.md, HANDOFF.md, SESSION_LOG.md (S-005 close-out
+  entry above), IMPLEMENTATION_BACKLOG.md (2.1 → done with evidence),
+  CHANGELOG.md (0.5.0 entry).
+- **Next task:** Track 2.2 — app lock (PIN, BiometricPrompt,
+  FLAG_SECURE, lockout policy, Keystore, no plaintext secrets) per
+  `docs/architecture/SECURITY_ARCHITECTURE.md` +
+  `docs/features/SECURITY_AND_PRIVACY.md`, read before coding.

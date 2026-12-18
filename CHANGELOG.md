@@ -5,6 +5,29 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.5.0] — 2026-12-18 (Phase 1: Track 2.1 app shell complete — S-005 closed out by S-006)
+
+### Added
+
+- **S-005 close-out record** (SESSION_LOG): the S-005 session ended
+  mid-loop after the Track 2.1 push; this checkpoint was written by S-006
+  per the owner's continuation directive, with every fact re-verified
+  against the live repositories.
+- **Track 2.1 evidence** (dev repo `cb50104`): four-tab app shell with
+  per-tab saveable state, central hero-add entry sheet, Hilt wiring via
+  KSP (kapt is incompatible with AGP 9 built-in Kotlin), repo-wide Kotlin
+  unified at 2.2.10; CI run 50227238229 green (all three jobs).
+- **Repo hygiene record** (dev `da5e258`): tracked `.kotlin/` compiler
+  artifacts removed; ignore rule added.
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`: S-005 close-out snapshot — Track 2.1
+  complete; **exact next task = Track 2.2 app lock** (PIN, BiometricPrompt,
+  FLAG_SECURE, lockout, Keystore).
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: task 2.1 marked done with
+  commit SHA and test evidence.
+
 ## [0.4.0] — 2026-12-18 (Phase 1: Track 1 complete — Gate 1 passed, S-004)
 
 ### Added

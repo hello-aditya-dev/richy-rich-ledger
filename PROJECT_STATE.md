@@ -5,51 +5,50 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-004 — CI repair, Track 1
-  complete, Gate 1 passed, UI/UX research + design system landed; closed
-  out before Track 2)
+- **Snapshot date:** 2026-12-18 (session S-005 close-out — recovered by
+  S-006; Track 2.1 app shell complete; Track 2.2 is the exact next task)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
   (public, branch `main`) — holds all application code, tests, CI and ADRs
 - **Overall phase:** Phase 1 implementation. **Track 0** complete except
   two hardware-only measurements; **Track 1 complete** (1.1–1.8, evidence
-  in `docs/audits/TRACK_1_ENGINEERING_AUDIT.md`); **Gate 1 passed**.
+  in `docs/audits/TRACK_1_ENGINEERING_AUDIT.md`); **Gate 1 passed**;
+  **Track 2.1 complete** (app shell + navigation + hero-add + Hilt wiring).
 
-## Session S-004 progress
+## Session S-005 progress
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| Baseline recovery | Live remote HEADs verified, Python 46/46 reproduced, CI failure diagnosed | Complete |
-| CI repair | SQLDelight migration-verification baseline (`generateSchemaSnapshot` task + committed `1.db`) | Complete (`275ceaf`, CI run 50157413378 green) |
-| 1.2–1.5 audit | Requirement→code→test mapping + 8 gap-closer tests | Complete (`2779b12`) |
-| 1.7 atomic repository | Atomic writes, idempotency, typed errors, crash/restart tests | Complete (`40ecdaf`) |
-| 1.8 derived-query parity | Balances/net worth/flows/running vs domain engine | Complete (`40ecdaf`) |
-| Gate 1 | All criteria green; device measures stay open | **Passed** |
-| UI/UX reference audit | 37 scanned, 6 deep at pinned SHAs | Complete (dev docs/research + `7d8f0f5`) |
-| Design system | core:designsystem tokens/theme/components, 4 tests | Complete (`1c387c9`) |
-| Track 2 app shell/lock/backup | not started | Next session (HANDOFF §5) |
+| Baseline recovery | Remote HEADs == S-004 SHAs; Python harness 46/46 reproduced; local toolchain rebuilt (JDK 21 + Android SDK in sandbox user space) | Complete |
+| Repo hygiene | Removed 4 tracked `.kotlin/` compiler-session artifacts; ignore rule added | Complete (`da5e258`, CI run 50221185510 green) |
+| Track 2.1 app shell | Four-tab nav, central hero-add, entry sheet, Hilt wiring, tests | Complete (`cb50104`, CI run 50227238229 green — all three jobs) |
 
-## Verified facts (S-004)
+## Verified facts (S-005)
 
-- CI: all three jobs green on `275ceaf` and `2779b12`
-  (`https://github.com/hello-aditya-dev/richy-rich-app/actions/runs/50157413378`);
-  later commits follow the same pipeline — check the Actions page for the
-  newest run.
-- Dev-repo tests at `40ecdaf`: 56 domain (48 harness + 8 gap-closers) +
-  30 database (11 schema + 2 migration baseline + 12 repository + 5
-  parity) + 3 app = **89 tests, 0 failures**.
-- Full local `./gradlew build` green (includes
-  `verifyMainRichyRichDatabaseMigration`), ktlint + detekt clean.
-- Merged-manifest Option A audit clean (no network permissions).
+- CI run `50227238229` on `cb50104`: **success** — build + unit tests,
+  ktlint + detekt, no-INTERNET permission audit all green.
+- Track 2.1 toolchain findings (recorded in the dev repo's version
+  catalog + gradle.properties): kapt is **incompatible with AGP 9
+  built-in Kotlin** — Hilt runs via **KSP 2.2.10-2.0.2**; repository
+  Kotlin unified at **2.2.10** (AGP 9.5.3's built-in version; a 2.5.0 mix
+  breaks `hiltJavaCompileDebug` with kotlin-metadata version errors);
+  `android.disallowKotlinSourceSets=false` enables KSP source
+  registration; detekt CI invocation now passes explicit source inputs so
+  SQLDelight generated code is never linted.
+- App tests at `cb50104`: 89 prior tests (56 domain + 30 database + 3
+  prototype) + 3 new shell tests (RRTabTest) = **92 unit tests green**;
+  one instrumented navigation smoke test added (device-pending).
+- The S-005 session ended mid-loop after the Track 2.1 push; the planning
+  checkpoint above was closed by S-006 (this update).
 
 ## Push status
 
-All commits in both repositories pushed and remote-verified at each
-checkpoint. Working credential: one-time push use only, chmod-600
-gitignored sandbox file, never in remote URLs/config/commits/logs —
-**exposed in chat during S-003; the owner must rotate it** (owner action
-required; not claimable by an agent).
+All commits in both repositories pushed and remote-verified. Working
+credential: one-time push use only, chmod-600 gitignored sandbox file,
+never in remote URLs/config/commits/logs — **exposed in chat during
+S-003; the owner must rotate it** (owner action required; not claimable
+by an agent).
 
 ## Approved decisions
 
@@ -70,10 +69,15 @@ ratification invited (unchanged).
 
 ## Exact next actions
 
-1. **Continuation of S-004:** the UI/UX reference audit
-   (`docs/research/UI_UX_REFERENCE_AUDIT.md`) and the Richy Rich design
-   system (core:designsystem: tokens, typography, motion, component
-   catalogue with previews), then Track 2 app shell/navigation, app lock,
-   backup, settings — per the continuation directive's §7/§8 sequence.
-2. Keep CI green on every push; keep the E1–E33 suite green on every
+1. **Track 2.2 — THE EXACT NEXT TASK (S-006):** app lock per
+   `docs/architecture/SECURITY_ARCHITECTURE.md` +
+   `docs/features/SECURITY_AND_PRIVACY.md`: PIN lock, BiometricPrompt,
+   FLAG_SECURE, failed-attempt lockout, no plaintext secrets, Keystore
+   integration, lock-state machine across backgrounding/process death,
+   lock-bypass tests, accessibility.
+2. Then Tracks 2.3 (encryption ADR + Argon2id calibration), 2.4
+   (RICHY-BACKUP + integrity self-check), 2.5 (settings + base currency),
+   2.6 (no-network hardening), then Track 3 P0 journeys (accounts →
+   entry flow → ledger → search → dashboard → recurring → CSV export).
+3. Keep CI green on every push; keep the E1–E33 suite green on every
    commit; update this repository's state files at every milestone.
