@@ -251,3 +251,50 @@ Development: `abe69aa` → `c6e2abc` → `be11f1f` → `cb41e02` → `affbb4f`
   log).
 - **Scope unchanged:** D-REFUND-1 / D-CSVIMPORT-1 stay owner-pending;
   no scope changes this session.
+
+## Session S-012 — 2026-12-18 — current handoff (supersedes entries above)
+
+### 1. Verified baseline at session start
+
+- App remote HEAD `4c72491` (CI run 50336837527: Build+unit tests,
+  No-network posture, ktlint+detekt — all success); planning HEAD
+  `6591efa` (docs-integrity 50337926441 success); no newer commits.
+- Local full-module baseline re-run: 226 tests / 0 failures (the
+  recorded build-level failure was a corrupted Gradle transform cache;
+  the KSP task re-ran clean — not a code failure).
+
+### 2. Landed this session (S-012 Sprint 1 — the guided onboarding journey)
+
+App commit `7d4a8d6`: `OnboardingViewModel` with a persisted step cursor
+(`onboarding.step`) that doubles as resume point and completion marker
+(process death / restart resumes at the exact step); `OnboardingScreen`
+implementing welcome (honest offline/privacy copy) → required base
+currency gate → appearance → first account + optional opening balance
+(AmountParser → BookService equity posting) → PIN create/confirm
+(mismatch/too-short validation; routed through the real
+PinVerifierStore via the new `PinStore` interface seam — no plaintext,
+raw PIN cleared from state after storage) → biometric offer with honest
+BiometricManager branches (available / none-enrolled / unavailable) →
+auto-lock timeout → dashboard. MainActivity shows the journey while the
+cursor is short of DONE; the pre-existing currency/account gates remain
+as enforcement. 10 VM tests on the real JournalRepository-backed
+settings + in-memory PinStore double; suite 237 / 0; ktlint + detekt
+clean. CI on `7d4a8d6` to be verified before further claims.
+
+### 3. Exact next task (S-012 Sprint 2)
+
+Category/tag/payee journeys per `docs/features/CATEGORIES_AND_TAGS.md`:
+D-012 (categories are accounts in the chart), tags many-to-many never
+affecting balances, minimum payee capture only (directory stays P1);
+wire Compose → ViewModel → repository → SQLDelight/SQLCipher with CRUD,
+assignment, search/filter integration and tests. Then Sprint 3 polish,
+then Sprint 4 VLM QA when capture hardware exists (protocol in
+`docs/qa/VLM_VISUAL_QA_S011.md`).
+
+### 4. Owner actions outstanding
+
+Unchanged from the section above (rotate the chat-exposed credential;
+confirm FOMO identity; ratify D-007/D-014; resolve D-REFUND-1 /
+D-CSVIMPORT-1; reference-hardware measurements incl. the SQLCipher
+FTS5 gate, SAF round-trip, P-06/P-01; release signing key via a secure
+channel when ready).

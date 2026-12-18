@@ -5,38 +5,39 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-010 start — both repos
-  re-recovered and remote-verified at the S-009 close SHAs: app `affbb4f`
-  CI run 50300018106 all three jobs success; ledger `e691285` docs
-  integrity run 50301514318 success; no newer commits on either remote.
-  This session first reconciles this file and `HANDOFF.md` with the
-  S-009 reality recorded in `docs/context/SESSION_LOG.md`, then continues
-  implementation: FTS5 search population, first-run onboarding with PIN/
-  biometric setup, category/tag/payee journeys, UX/accessibility QA.)
+- **Snapshot date:** 2026-12-18 (session S-012 start — both repos
+  remote-verified at the S-011 close SHAs: app `4c72491` CI run
+  50336837527 all three jobs success; ledger `6591efa` docs-integrity run
+  50337926441 success; no newer commits on either remote. S-011 repaired
+  the S-010 CI failure, landed FTS5 upgrade backfill + lifecycle
+  hardening + the SQLCipher FTS5 instrumented gate + the 10k JVM
+  benchmark; this session completes first-run onboarding/security setup,
+  then category/tag/payee journeys, then visual/motion QA.)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
   (public, branch `main`) — holds all application code, tests, CI and ADRs
 - **Overall phase:** Phase 1 implementation. **Track 0** complete except
   two hardware-only measurements; **Track 1 complete** (Gate 1 passed);
-  **Tracks 2.1–2.7 complete**: app shell (2.1), app lock engine (2.2),
-  encryption spike (2.3), RICHY-BACKUP v1 + integrity self-check (2.4),
-  settings + base currency (2.5), no-network hardening (2.6), and **live-DB
-  at-rest encryption (2.7): SQLCipher 4.22.0 page-level encryption landed
-  S-008 (`ab1528e`, ADR-0003 Rev.1 demoted Candidate B) with the S-009
-  audit fixes to the legacy-plaintext migration and wrong-key test
-  (`68a9b57`)**. On-device execution of the instrumented security suite
-  remains OPEN (hardware gate — see "Known problems" 2).
-- **S-009 P0 surfaces shipped** (all pushed, CI-verified): BookService
-  posting paths (opening balances → Equity, income/expense/transfer, void
-  as linked reversal, deterministic idempotency), AmountParser, CSV export,
-  dashboard/ledger/accounts/entry-sheet/first-account-setup screens, splits
-  (exact-sum enforcement + UI), transaction detail + void-with-reason,
-  recurring rules (confirm-before-post, pause/resume, per-occurrence
-  idempotency), per-account history, search UI over the LIKE query path.
-  Suite at close: 219 unit tests / 0 failures; ktlint + detekt clean;
-  Android lintDebug clean; unsigned release APK 10,973,747 bytes
-  SHA-256 `c4d89c24a5585ccbeba2dbf62485fc0e8c53ee0b578489f690b7944853558a94`.
+  **Tracks 2.1–2.7 complete** (incl. SQLCipher 4.22.0 at-rest encryption
+  with S-009 audit fixes; on-device execution of the instrumented
+  security suite remains OPEN — hardware gate).
+- **S-009 P0 surfaces shipped** (CI-verified): BookService posting
+  paths, AmountParser, CSV export, dashboard/ledger/accounts/entry-sheet
+  screens, splits, transaction detail + void, recurring rules,
+  per-account history. **S-010 shipped FTS5 search population** (atomic
+  journal-linked insert, sanitized MATCH, contentless-FTS5 semantics;
+  CI initially failed on three `core:backup` test call sites — repaired
+  in S-011 `afcb3b6`, all-jobs success). **S-011 shipped FTS5 upgrade
+  backfill** (`ensureSearchIndexBackfilled` at open, divergence self-heal),
+  lifecycle suite, `Fts5AvailabilityInstrumentedTest` (compiles; device
+  run OPEN), 10k JVM benchmark (~13 ms first-100, ~97–114 ms rebuild —
+  JVM numbers, not device claims). **S-012 shipped the guided onboarding
+  journey** (`7d4a8d6`): persisted step cursor (process-death-safe),
+  welcome→currency→appearance→first-account→PIN→biometric→auto-lock→
+  dashboard, real PinVerifierStore/LockGateViewModel wiring through a
+  `PinStore` interface seam, 10 VM tests. Suite now 237 unit tests /
+  0 failures; ktlint + detekt clean.
 
 ## Verified facts (S-010 start)
 
@@ -81,34 +82,31 @@ ratification invited (unchanged).
    instrumented SQLCipher/lock/SAF-backup suites on a real device; P-06
    10k-row scroll and P-01 cold-start measurements (methodology in
    dev-repo ADR-0001); airplane-mode install journey.
-3. **FTS5 not yet populated:** the `search_index` FTS5 virtual table
-   exists in the schema but the repository never inserts into it —
-   search currently uses a LIKE query path. S-010 Sprint 1 implements
-   population/update/delete/rebuild with tests.
-4. **Onboarding incomplete:** first-run base-currency and first-account
-   gates exist, but there is no welcome flow, no user-facing PIN setup,
-   and no biometric enrollment surface. S-010 Sprint 2 wires these to
-   the existing Track 2.2 lock engine.
-5. **Category/tag/payee management UI missing:** schema and payee table
-   exist; no CRUD/assignment journeys. S-010 Sprint 3.
-6. **Design-system tokens remain PROPOSALS** until the owner reviews the
+3. **Category/tag/payee management UI missing (S-012 Sprint 2 next):**
+   schema and payee table exist; category seeding exists from the
+   first-account path; no CRUD/assignment/filter journeys yet.
+4. **Onboarding landed S-012 but unverified on device:** the guided
+   journey + PIN/biometric/auto-lock steps are implemented with VM tests
+   (237/0) — Compose UI tests, TalkBack checks and device execution
+   remain open (sandbox has no emulator).
+5. **Design-system tokens remain PROPOSALS** until the owner reviews the
    visual direction (per the design plan) — implementation proceeds with
    the tokens marked as such.
-7. **No Compose screenshot/golden suite; no TalkBack test suite** (S-010
-   Sprint 5/6 scope).
+6. **No Compose screenshot/golden suite; no TalkBack test suite** (S-012
+   Sprint 3/4 scope; capture path absent in this sandbox — see
+   `docs/qa/VLM_VISUAL_QA_S011.md`).
 
 ## Exact next actions
 
-1. **S-010 Sprint 1 — THE EXACT NEXT TASK:** FTS5 population strategy
-   for `search_index` (atomic journal-linked insert/update/delete/rebuild)
-   + repository tests incl. restore/rebuild parity and edge cases.
-2. **S-010 Sprint 2:** first-run onboarding (welcome, base currency,
-   first account via BookService, PIN setup wired to
-   `PinVerifierStore`/`LockGateViewModel`, biometric enrollment states,
-   process-death-safe, truthfully-worded security education).
-3. **S-010 Sprint 3:** category/tag/payee P0 management journeys wired
-   to real data.
-4. Then: screen-by-screen UX/accessibility polish, automated QA suites,
-   release-prep audit; keep CI green on every push; keep the E1–E33
-   suite green on every commit; update this repository's state files at
-   every milestone.
+1. **S-012 Sprint 1 (landed `7d4a8d6`):** guided onboarding — DONE;
+   verify CI on the push, then Compose UI tests for each step remain
+   follow-up when a UI-test environment is available.
+2. **S-012 Sprint 2 — THE EXACT NEXT TASK:** category/tag/payee journeys
+   (D-012: categories are accounts; tags many-to-many; payees minimum
+   capture only, directory stays P1) wired end-to-end through
+   repository/SQLCipher with CRUD + assignment + search/filter tests.
+3. **S-012 Sprint 3:** screen-by-screen polish of all touched flows.
+4. **S-012 Sprint 4:** VLM screenshot/motion QA when capture hardware
+   exists; protocol ready in `docs/qa/VLM_VISUAL_QA_S011.md`.
+5. Keep CI green on every push; keep the E1–E33 suite green on every
+   commit; update this repository's state files at every milestone.

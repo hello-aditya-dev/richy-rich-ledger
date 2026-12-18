@@ -1018,3 +1018,32 @@ in fact a failure — corrected here.**
   PIN/biometric UX (HANDOFF.md); Sprint 3 categories/tags/payees; screen
   inventory + VLM QA on hardware; release-gate items (signing, hardware
   instrumented runs, D-REFUND-1/D-CSVIMPORT-1 owner decisions).
+
+### S-012 — session start (2026-12-18)
+
+- **Recovery verified:** remotes == S-011 close (app `4c72491` CI
+  50336837527 all-jobs success; ledger `6591efa` docs-integrity
+  50337926441 success); no newer commits; trees cleaned of recycle
+  mode-noise only.
+- **Full-module baseline re-run:** 226 tests / 0 failures (98 app +
+  66 domain + 38 database + 20 backup + 4 designsystem). The build-level
+  `StreamCorruptedException` was a corrupted Gradle transform cache —
+  the failing KSP task re-ran clean in isolation; not a code failure.
+- **Drift reconciliation (this commit):** PROJECT_STATE.md was still at
+  S-010-start (FTS5 "not populated", onboarding/PIN "incomplete");
+  IMPLEMENTATION_BACKLOG 3.7 still "IN PROGRESS". Both now state the
+  S-011/S-012 reality; HANDOFF gains the current-session section.
+
+### S-012 — Sprint 1: guided onboarding journey landed (app `7d4a8d6`)
+
+The complete vertical slice per SCREEN_SPECIFICATIONS § 15/16:
+persisted step cursor (resume-after-process-death proven by test),
+required base-currency gate, appearance, first account + opening
+balance through BookService/equity, PIN create/confirm through the
+real Keystore-backed store (new `PinStore` interface seam so JVM tests
+double it; LockGateViewModel/DI now inject the seam), honest biometric
+branches via BiometricManager, auto-lock timeout, dashboard arrival.
+10 OnboardingViewModelTest cases; suite 237 / 0; ktlint + detekt clean.
+CI on `7d4a8d6` pending at write time — verify before describing it
+green. Compose UI tests / device execution / VLM capture remain OPEN
+(no emulator in this sandbox).
