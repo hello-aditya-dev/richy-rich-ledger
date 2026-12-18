@@ -36,3 +36,39 @@ and the remote was verified (`git ls-remote` == local HEAD at `d821a2a`).
 Because the credential was shared in plaintext chat, it should now be
 revoked or rotated; no future session may reuse it. Exact state:
 `HANDOFF.md` § 10.
+
+
+## D-REFUND-1 (S-009, recorded 2026-12-18): Refund scope conflict
+
+**Conflict:** `docs/features/TRANSACTIONS.md` and the domain engine treat
+refunds as first-class linked contra-entries (implemented: `Txn.refunds`,
+`refund_of_txn_id` in the schema, engine tests in WorkedExamples/
+PropertyTests). `docs/product/FEATURE_CATALOG.md` line 28 labels the
+refund FEATURE P1. Engine logic and its acceptance examples exist and
+are green; the feature catalog defers the user-facing flow.
+
+**Why it needs the owner:** whether refunds ship in the MVP surface or
+after MVP affects P0 acceptance traceability, not correctness — the
+accounting semantics are already implemented and tested.
+
+**Agent position (not a decision):** keep the engine/tests exactly as
+they are (never downgrade); surface refunds in the UI per P1 timing
+unless the owner says otherwise. Until resolved, Gate A remains PARTIAL
+for refund traceability.
+
+## D-CSVIMPORT-1 (S-009, recorded 2026-12-18): CSV import scope conflict
+
+**Conflict:** `docs/features/REPORTS_AND_EXPORTS.md` § 1 states the
+round-trip acceptance criterion "Export → fresh install → import
+reproduces identical balances", while `docs/product/FEATURE_CATALOG.md`
+line 98 labels "CSV import with mapping" P1. Export exists (P0, free,
+RFC-4180, tested); import does not exist at all.
+
+**Why it needs the owner:** the round-trip criterion is untestable
+without import. Either import is MVP scope (then it must be built with
+preview-and-map, validation, duplicate handling, dry-run summary,
+explicit commit and rollback), or the round-trip criterion is deferred
+out of MVP and Gate A must say so honestly.
+
+**Agent position (not a decision):** no silent downgrade either way;
+MVP acceptance stays PARTIAL until the owner resolves this.
