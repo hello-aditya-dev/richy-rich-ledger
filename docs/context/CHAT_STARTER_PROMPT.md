@@ -6,8 +6,9 @@
 > project's only memory.
 
 ```
-I am the owner of Richy Rich — a premium personal accounting application
-currently in the planning phase.
+I am the owner of Richy Rich — a premium personal accounting application.
+Implementation is authorised and in progress (Phase 1): the development
+repository below contains the real Kotlin/Compose/SQLDelight codebase.
 
 Repository (the ONLY authoritative project memory):
 https://github.com/hello-aditya-dev/richy-rich-ledger

@@ -4,6 +4,23 @@
 > `docs/context/PENDING_DECISIONS.md` — nothing listed as "owner decision"
 > there may be decided by an agent.
 
+## S-008 (2026-12-18) — one-day launch-candidate sprint priorities
+
+Order of work per the S-008 master directive (repo work, not prose):
+
+1. **Track 2.7 closure (security hard gate):** threat-model Candidate B
+   under force-stop/process-kill (plaintext DB + WAL/SHM residue);
+   evaluate SQLCipher page-level encryption; Keystore key wrapping;
+   migration from plaintext DB; harden test claims to byte equality.
+2. **Track 3 P0 vertical slices:** accounts hub + opening balances,
+   entry flow (income/expense/transfer + splits), ledger + detail +
+   void, dashboard from real journal, search, CSV export.
+3. **UX hardening:** empty/loading/error/first-run states, real
+   accessibility checks, no placeholder surfaces.
+4. **Release engineering:** reproducible release APK, SHA-256, release
+   notes, install/rollback docs, airplane-mode verification plan.
+5. **Honest launch verdict** against Gates A–E at session end.
+
 ## 0 — Housekeeping: revoke/rotate the chat-shared credential
 
 The Phase 0.1 commits are **pushed and verified** (remote `main` ==

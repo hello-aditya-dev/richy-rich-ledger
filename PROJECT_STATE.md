@@ -5,9 +5,10 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-007 — Track 2.5 settings +
-  base currency AND Track 2.6 no-network hardening complete; Track 2.7
-  live-DB at-rest encryption is the exact next task)
+- **Snapshot date:** 2026-12-18 (session S-008 START — recovery
+  re-verified: app `b3beecc`, ledger `d0457ea`, CI green; Track 2.7
+  ENGINE landed, lifecycle wiring is the exact next task; then Track 3
+  P0 journeys)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
@@ -18,7 +19,10 @@
   **Track 2.3 spike landed** (ADR-0003, measurements recorded);
   **Track 2.4 complete** (RICHY-BACKUP v1 + integrity self-check);
   **Track 2.5 complete** (settings + base currency); **Track 2.6
-  complete** (no-network hardening: CI audits built artifacts).
+  complete** (no-network hardening: CI audits built artifacts);
+  **Track 2.7 ENGINE landed** (`b3beecc`: `EncryptedDatabase`
+  atomic seal/open + 8 tests — lifecycle wiring, Keystore wrapping and
+  on-device validation remain OPEN).
 
 ## Session S-007 progress
 

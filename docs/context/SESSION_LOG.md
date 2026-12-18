@@ -745,3 +745,24 @@ next; S-004 continues into that work.
   plaintext books) and the on-device measurements remain. ADR-0003
   stays Proposed; beta stays gated on this track.
 
+
+
+### S-008 — session start (2026-12-18, one-day launch-candidate sprint)
+
+- **Recovery re-verified:** remote HEADs equalled the S-007 close
+  exactly (app `b3beecc`, CI run 50256446193 success; ledger `d0457ea`,
+  docs-integrity run 50257013930 success). Sandbox had been recycled;
+  toolchain rebuilt (Temurin JDK 21.0.6, Android platform 37.2 +
+  build-tools 37.0.0) and the FULL baseline build reproduced green
+  locally: **154 unit tests, 0 failures** before any change.
+- **Document drift fixed** (identified in the S-008 directive):
+  PROJECT_STATE/HANDOFF now record the Track 2.7 ENGINE milestone;
+  MASTER_CONTEXT/CHAT_STARTER_PROMPT planning-phase language reconciled
+  below; CURRENT_PRIORITIES rewritten for the launch-candidate sprint.
+- **Sprint order (S-008 directive):** B (security closure of Track 2.7:
+  threat-model Candidate B under abrupt termination; likely move to
+  SQLCipher page-level encryption with Keystore-wrapped key; test-claim
+  hardening) → C (P0 vertical slices: accounts hub, entry flow, ledger,
+  dashboard, CSV) → D (UX hardening) → E (release candidate APK + gates).
+  Launch decision at the end is evidence-based; gates not met ⇒ honest
+  "not ready for public launch" verdict.

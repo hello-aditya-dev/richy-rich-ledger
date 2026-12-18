@@ -121,6 +121,14 @@ self-check (`75a06bd`, CI 50240447566). Full details preserved in
   PIN setup UI are device/Track-3 work; live DB at-rest encryption is
   NOT implemented (Track 2.7, gates customer beta).
 
+### Track 2.7 ENGINE — landed end of S-007 (`b3beecc`, CI 50256446193 green)
+
+`EncryptedDatabase` in `core:backup`: RRDBENC1 container, atomic seal
+(verify-then-rename) + atomic open (no plaintext on failure), typed
+errors, wipe, 8 tests on a real seeded SQLite journal. NOT closed:
+app lifecycle wiring, Keystore key wrap, process-death/WAL handling,
+migration, on-device measurements (ADR-0003 stays Proposed).
+
 ### Track 2.6 — also complete in S-007 (`b1ab1a5`, CI 50254994590 green)
 
 The CI no-network audit now gates the BUILT artifacts: merged manifests,
@@ -129,7 +137,7 @@ dependency-graph scans, main-source backstop; + NoEgressTest (3 tests).
 
 ### Exact next actions
 
-1. **Track 2.7 — THE EXACT NEXT TASK (S-008):** implement the live-database at-rest encryption
+1. **Track 2.7 — THE EXACT NEXT TASK (S-008, engine landed `b3beecc`):** complete the lifecycle — threat-model Candidate B under force-stop/process-kill (plaintext+WAL residue), evaluate SQLCipher page-level encryption, implement Keystore key wrapping + driver lifecycle + plaintext-DB migration, harden test claims (byte-equality), only then consider closing
    (ADR-0003 Candidate B: Keystore-wrapped AES-256-GCM whole-file);
    keep on-device measurement honestly OPEN; gate customer beta on it.
 3. **Track 3 P0 journeys** in backlog order: accounts hub → entry
