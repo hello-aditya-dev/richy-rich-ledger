@@ -766,3 +766,51 @@ next; S-004 continues into that work.
   dashboard, CSV) → D (UX hardening) → E (release candidate APK + gates).
   Launch decision at the end is evidence-based; gates not met ⇒ honest
   "not ready for public launch" verdict.
+
+
+### S-008 — Sprint B + C checkpoint (2026-12-18)
+
+**Sprint B — Track 2.7 live-DB security closure (app `ab1528e`):**
+- THREAT-MODEL VERDICT: Candidate B (file-layer decrypt-to-plain) leaves
+  plaintext DB + WAL/SHM residue after force-stop/process-kill — exactly
+  the threat at-rest encryption exists to stop. DEMOTED (ADR-0003
+  Revision 1 appended with the evidence; EncryptedDatabase stays as the
+  hardened container engine for backup-at-rest uses).
+- REPLACEMENT: SQLCipher 4.22.0 page-level encryption (net.zetetic,
+  Maven Central) wired through AndroidSqliteDriver(SupportOpenHelperFactory);
+  every page + WAL encrypted — no plaintext on disk at ANY lifecycle
+  point. DatabaseKeyManager: unique 256-bit CSPRNG DB key per book,
+  wrapped by a hardware Keystore key (StrongBox when available); the
+  backup passphrase key stays separate (portable). Legacy plaintext-DB
+  migration: rows copied in one transaction, plaintext deleted only
+  after commit.
+- Test overclaims fixed per the directive's review: round-trip identity
+  and failed-seal rollback now prove BYTE equality (were size).
+- DatabaseEncryptionInstrumentedTest (device-pending): not-plaintext
+  file bytes, canary absence, wrapped-blob never contains raw key,
+  encrypted-driver round-trip, wrong-key refusal.
+- CI on ab1528e initially failed: KSP Metaspace OOM on the 7 GB runner
+  with the SQLCipher native lib in the graph; fix = bounded daemon
+  memory in the build job (`7ae4211`).
+
+**Sprint C — P0 vertical slices (app `548d1d1`):**
+- BookService (use cases: opening balances to Equity, income/expense/
+  transfer sides, void-as-reversal, dashboard totals, deterministic
+  idempotency so double-taps replay (E14)); AmountParser (exact minor
+  units, per-currency exponents, Indian/western grouping, typed errors,
+  never silent rounding); CsvExport (RFC-4180, free per D-010).
+- Real screens replace placeholders: Dashboard (net worth/assets/
+  liabilities/month flows/recent — all journal-derived), Ledger (running
+  balances), Accounts hub, EntrySheet (income/expense/transfer + live
+  amount preview), FirstAccountSetup (opening balance posted properly).
+- Repo totals: 182 unit tests, 0 failures; full build green; ktlint +
+  detekt clean (one overlong line fixed at `2930d43`).
+- CI runs on ab1528e/548d1d1/7ae4211/2930d43 were still in progress or
+  failed-then-fixed at write time; final statuses must be re-verified at
+  the next session start (baseline = the last run with a conclusion).
+
+**Honestly open:** instrumented encryption gate + SAF round-trip run only
+on hardware; on-device benchmarks (P-06/P-01, ADR-0003 table) remain
+owner measurements; P0 journeys 5-9 (splits UI, recurring, search,
+per-account history) not yet built; CSV import is P1 and its round-trip
+scope stays unclaimed.

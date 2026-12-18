@@ -5,10 +5,11 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-008 START — recovery
-  re-verified: app `b3beecc`, ledger `d0457ea`, CI green; Track 2.7
-  ENGINE landed, lifecycle wiring is the exact next task; then Track 3
-  P0 journeys)
+- **Snapshot date:** 2026-12-18 (session S-008 — Sprint B: Track 2.7
+  live-DB encryption REPLANNED to SQLCipher page-level and implemented
+  (`ab1528e`, ADR-0003 Rev.1); Sprint C: first P0 vertical slices
+  (`548d1d1`); CI re-verification of these commits is the next
+  session's first task)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
