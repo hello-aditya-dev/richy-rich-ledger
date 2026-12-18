@@ -974,3 +974,25 @@ in fact a failure — corrected here.**
 - Sandbox note: full `build` target cannot complete here (KSP
   Metaspace OOM at 4 GB); module tests + static gates run instead —
   CI executes the full matrix on 7 GB runners.
+
+### S-011 — Sprint 1 completion checkpoint (app `4c72491`)
+
+- **CI REPAIRED AND VERIFIED:** `afcb3b6` CI run 50334405062 — all three
+  jobs (Build+unit tests, No-network posture, ktlint+detekt) **success**.
+  The S-010 failure is closed.
+- **FTS5 upgrade safety complete at JVM level:** backfill gate + 6-test
+  lifecycle suite as recorded above (in the S-011 start entry).
+- **SQLCipher FTS5 availability gate (instrumented):**
+  `Fts5AvailabilityInstrumentedTest` — proves on device that the SHIPPED
+  SQLCipher SQLite can create/query contentless FTS5 and that the
+  production search path works end-to-end through
+  SupportOpenHelperFactory. Compiles in CI; **execution remains a
+  hardware gate (OPEN)** — JVM availability is not claimed as device proof.
+- **10k corpus benchmark (JVM):** `SearchCorpusBenchmarkTest` — search
+  first-100 ~13 ms, uncapped 4000 rows ~22–28 ms, full index rebuild
+  ~97–114 ms, posting 10k txns ~8.9 s, all on file-backed SQLite.
+  Timings explicitly labeled JVM/not-device; **NFR-03 ≤100 ms first
+  results stays reference-device gated (OPEN)**.
+- Repo totals now 226 unit tests / 0 failures (37 database incl. the
+  lifecycle suite + benchmark). ktlint + detekt clean. CI on `4c72491`
+  (run 50336837527) queued at write time; verify before further claims.
