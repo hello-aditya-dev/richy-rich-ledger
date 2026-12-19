@@ -1337,6 +1337,14 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
 - **This ledger update:** planning r1 state + S-016 entries + this
   S-017 entry, committed and pushed with the same identity; docs
   integrity re-run before the push.
-- **Honest limits:** CI results for 4be0f2d recorded separately below
-  once complete; device/connected/VLM gates remain OPEN (no hardware);
-  CSV import remains D-CSVIMPORT-1; refunds remain D-REFUND-1.
+- **CI results (verified, both runs):** app run 50469164532 (push
+  4be0f2d) — **ALL JOBS SUCCESS**: "Build + unit tests" (11 steps),
+  "ktlint + detekt" (8 steps), "No-network posture (merged manifest +
+  APK + deps)" (15 steps); every step succeeded. Ledger run 50469397477
+  (push ac63eb6) — **SUCCESS** (docs integrity: 94 required / 98
+  checked). Links:
+  https://github.com/hello-aditya-dev/richy-rich-app/actions/runs/50469164532
+  https://github.com/hello-aditya-dev/richy-rich-ledger/actions/runs/50469397477
+- **Honest limits:** device/connected/VLM gates remain OPEN (no
+  hardware); CSV import remains D-CSVIMPORT-1; refunds remain
+  D-REFUND-1.
