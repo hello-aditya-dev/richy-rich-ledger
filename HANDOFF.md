@@ -1,10 +1,74 @@
 # HANDOFF.md
 
 > The handoff from the most recent work session. A completely fresh agent
-> must be able to continue immediately from this file. It is updated at the
-> end of every session and whenever the next-session state changes.
+> must be able to continue immediately from this file. It is updated at
+> the end of every session and whenever the next-session state changes.
 > Never write vague instructions like "continue developing the project" —
 > this file names exact files and tasks.
+
+## Session S-017 — 2026-12-19 — DELIVERED: app pushed 7b6f462 → 4be0f2d (current handoff)
+
+### 0. State ladder (post-delivery)
+
+| Work | Preserved | Verified locally | Committed | Pushed | CI | Device |
+|---|---|---|---|---|---|---|
+| S-015 (CSV v3 + fail-closed) | ✅ | ✅ 300/300 + gates | ✅ b5a3067 | ✅ | see S-017 log entry | ❌ |
+| S-016 audit (JSON tags, scrub) | ✅ | ✅ 300/300 + gates | ✅ 4bd905f | ✅ | same run | ❌ |
+| S-016 void+repost (3.3) | ✅ | ✅ 306/306 + gates | ✅ 4be0f2d | ✅ same run | ❌ |
+
+App remote main = `4be0f2d5276837cf4405c0faf44d74219e24723a` (three
+commits, author `hello-aditya-dev` per D-003, repo-local config).
+Local CI mirror before the push: 306/306, ktlint 0, detekt 0 (pinned
+jar SHA matches CI), lintDebug 0, androidTest compiles, assembleDebug,
+no-network posture fully green.
+
+### 1. How delivery happened (S-017)
+
+The sandbox was recycled between S-016 and S-017 and BOTH repos' trees
+were wiped. Everything was rebuilt from the S-016 recovery snapshots
+(checksum-verified first), the toolchain was re-provisioned (portable
+JDK 21; android-37.2 platform jar), the three commits were created with
+the owner's identity, the full CI-mirror battery re-run green on the
+exact pushed tree, and the push was a fast-forward. The chat-pasted
+token was used ONCE for the push (and API reads) via a self-deleting
+askpass helper — never stored anywhere. **The owner must still REVOKE
+it (chat exposure = compromised).**
+
+### 2. Blockers resolved / remaining
+
+- D-003 authorship: RESOLVED for these commits (repo-local
+  `user.name/user.email` = owner identity; nothing global was touched;
+  no history rewritten — verify each future session that the config
+  survived recycling).
+- Push channel: USED under explicit owner instruction (twice given).
+  For future sessions treat a chat-pasted token as unusable unless the
+  owner again explicitly instructs otherwise; recommend the owner
+  provision an out-of-band mechanism and revoke chat-exposed tokens.
+- Device/VLM gates: STILL OPEN (no hardware in any session so far):
+  connected Compose tests (incl. the void+repost journey), SQLCipher /
+  FTS5 instrumented, SAF round-trip, P-01/P-06 measurements, VLM
+  captures.
+
+### 3. Exact next task (S-018)
+
+1. Check CI for run `50469164532` (push 4be0f2d) if S-017's session
+   ended before it finished — record job-by-job results in the session
+   log; on any failure, fix-forward on a new commit (never rewrite
+   pushed history).
+2. Owner device gates (the standing OPEN list above).
+3. JVM-testable backlog: refunds stay D-REFUND-1-blocked; next
+   candidates per CURRENT_PRIORITIES.md and IMPLEMENTATION_BACKLOG.md
+   (payee directory P1 surface, reports/views track).
+
+### 4. Key artifacts
+
+- Recovery system: `/home/z/my-project/richy-rich-s016-recovery-2026-12-19/`
+  (README_RECOVERY.md; r1/r2/s016-worktree snapshot sets — STILL the
+  authoritative fallback for anything predating the push).
+- Scripts: `/home/z/my-project/scripts/s017_*` (verification, commits,
+  gates, push — all persisted and re-runnable).
+- After this ledger push, both repos are clean-of-secrets, committed
+  and pushed; `git status` in each should be clean.
 
 ## Session S-005 — 2026-12-18 — Track 2.1 app shell (closed out by S-006)
 
@@ -365,6 +429,104 @@ because it too was shared in chat, it must be ROTATED (owner).
 S-013 § 9 remaining matrix items (backup/restore parity tests for the
 new metadata are partially covered; CSV export columns untouched) and
 the owner-device gates (Compose connected tests, VLM QA).
+
+## Session S-015 — 2026-12-18 — current handoff (supersedes entries above)
+
+### 0. BLOCKERS — read first
+
+1. **D-003 authorship blocker:** the environment git identity is
+   `Z User <z@container>`; D-003 requires repo-local
+   `hello-aditya-dev <299453785+hello-aditya-dev@users.noreply.github.com>`
+   and forbids agent override. No S-015 commits were created (no
+   spoofing, no history rewrite). The S-014 closeout wrongly treated
+   `Z User` history-match as D-003 compliance — it is not; S-014's
+   published commits (app `7b6f462`, ledger `0e29775`, and earlier
+   `Z User` commits) remain authored by the wrong identity. Owner
+   decision needed: accept history as-is, or a one-time authored
+   follow-up (never a forced rewrite).
+2. **Push blocker:** no authorised channel (no gh auth/SSH/connector).
+   The S-014 chat-shared token is compromised and forbidden (§9).
+   S-015's verified work sits UNPUSHED in both working trees.
+
+### 1. Verified baseline at session start
+
+App remote HEAD `7b6f462` (CI 50379346922 all three jobs success);
+planning `0e29775` (docs-integrity 50379351748 success) — exactly the
+S-014 close; trees clean. Local baseline re-run BEFORE changes: 276
+tests / 0 failures; ktlint + pinned detekt 1.23.8 clean.
+
+### 2. Landed this session (LOCAL WORKING TREE ONLY — app repo)
+
+**P0-A — CSV schema v3 (split-category fidelity):** `category` is now
+posting-grain (each row's own category; empty on counterpart rows).
+v2's txn-grain repetition misstated multi-category splits (reproduced
+first: a Groceries+Coffee split exported "Groceries" on the Coffee and
+asset rows). Exporter + `docs/features/CSV_EXPORT_CONTRACT.md` + tests
+changed together; v2→v3 is a documented behavioral change (identical
+header; the app reads no CSV — import stays D-CSVIMPORT-1).
+
+**P0-B — logical row counts:** `CsvExport.Result(csv, dataRowCount)`;
+Settings and the ledger export report the exporter's exact record
+count, never newline counts (RFC-4180 quoted fields may contain CR/LF;
+covered by a multiline-note test).
+
+**P0-C — filtered export UX:** `BookViewModel.exportVisibleCsv(rows,
+writeBytes)` exports EXACTLY the visible filtered set (no re-query,
+no re-filter — export equals view by construction; the VM stays
+Context-free, the composable supplies the SAF write on Dispatchers.IO).
+LedgerScreen: "Export view as CSV" chip with busy state, exact
+rows/bytes completion, error surfacing, inert picker cancellation.
+
+**P1-D — name safety:** tag join = U+001F UNIT SEPARATOR; a single
+central seam (`requireTypeNameSafe`) rejects control characters in
+tag/category/payee names on every create/rename/post path AND in
+restore validation. Commas/quotes/semicolons/Unicode stay valid.
+
+**P1-E — fail-closed restore:** `validateRestoreMetadata` runs FIRST
+inside the transaction, BEFORE the wipe; rejects duplicate names,
+missing/self/cyclic parents, unresolvable merge targets, out-of-
+directory tag/payee references, unknown txn GUIDs in metadata,
+unresolvable journal link GUIDs, non-allowlisted settings keys
+(`book.*`/`recurring.v1.*` only — crafted payloads can no longer
+overwrite `app.*` state), and control characters in names. The S-014
+permissive fallbacks are REMOVED. Diagnostics are typed codes without
+names/values. ADR-0005 records the whole decision set.
+
+**Files:** `CsvExport.kt`, `BookViewModel.kt`, `LedgerScreen.kt`,
+`BackupService.kt`, `SettingsViewModel.kt`, `JournalRepository.kt`,
+`strings.xml`, `CSV_EXPORT_CONTRACT.md`, `BACKUP_TABLE_INVENTORY.md`,
+ADR-0005, `BackupRestoreCsvUiTest.kt`; new tests
+`BackupValidationFailClosedTest` (12), `TypeNameSafetyTest` (5),
+`FilteredCsvExportTest` (5), +2 CSV cases.
+
+### 3. Gates (LOCAL, after all changes)
+
+300 tests / 0 failures (domain 66 + database 59 + backup 38 +
+designsystem 4 + app 133 — +24 over the S-014 baseline; the androidTest
+suite also compiles). ktlint clean (after one `-F` pass over the
+session's scripted edits); pinned detekt 1.23.8 clean (exit 0); Android
+`lintDebug` clean; no-network posture green (APK permission set ==
+approved matrix; merged debug+release manifests clean; no network API
+in source). Planning docs-integrity green (94 required, 98 checked).
+NO CI ran for S-015 — nothing was pushed.
+
+### 4. Hardware gates (re-probed this session) — all OPEN
+
+No device, no USB bus, no system images, no AVDs, no `/dev/kvm`;
+`z-ai vision` available but no capture path. Zero screenshots/recordings
+captured or reviewed; no VLM claims. Connected-test execution of the
+S-013/S-014/S-015 suites remains owner-hardware work.
+
+### 5. Exact next task (S-016)
+
+1. Owner: configure the D-003 repo-local identity + an authorised push
+   channel outside chat; rotate the S-014 token.
+2. Session: commit the two preserved working trees (conventional
+   messages), push, verify CI job-by-job (app 3 jobs + ledger
+   docs-integrity).
+3. Then the owner device gates (connected tests, SQLCipher/FTS5
+   instrumented, SAF backup/restore round-trip incl. hostile payloads,
+   CSV device timing, VLM captures per docs/qa/VLM_VISUAL_QA_S011.md).
 
 ## Session S-014 — 2026-12-18 — current handoff (supersedes entries above)
 

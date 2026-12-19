@@ -5,21 +5,31 @@
 > conflicts with reality, **reality wins** — verify against the repository
 > and fix this file.
 
-- **Snapshot date:** 2026-12-18 (session S-014 close — both repos verified
-  at the S-013 baseline at session start: app `d2d2c1f` CI run 50365563792
-  all three jobs success; ledger `3e4f81a` docs-integrity run 50366455136
-  success. S-014 then closed the data-integrity gaps left open at S-013:
-  backup/restore metadata parity and the explicit CSV export contract.)
+- **Snapshot date:** 2026-12-19 (session S-017 — **DELIVERY**: under
+  explicit owner instruction, all preserved S-015/S-016 work was
+  committed with the owner identity and pushed. App `main` advanced
+  `7b6f462 → 4be0f2d` (S-015 b5a3067, S-016 audit 4bd905f, S-016
+  void+repost 4be0f2d — 306/306 tests and every static gate green on
+  the pushed tree; fast-forward, no history rewritten). The D-003
+  authorship blocker is satisfied via repo-local identity config; the
+  push used a chat-pasted token ONCE via a self-deleting askpass under
+  the owner's twice-given explicit instruction — the owner is on record
+  to REVOKE that token (chat-exposed). CI run for the push: 50469164532
+  (record its result in the S-017 session log). Between S-016 and
+  S-017 the sandbox recycled and wiped both repo trees; everything was
+  rebuilt byte-identically from the S-016 recovery snapshots — the
+  recovery system worked as designed. Device/VLM gates remain OPEN.)
 - **Planning repository:** https://github.com/hello-aditya-dev/richy-rich-ledger
   (public, branch `main`)
 - **Development repository:** https://github.com/hello-aditya-dev/richy-rich-app
   (public, branch `main`) — holds all application code, tests, CI and ADRs
 - **Overall phase:** Phase 1 implementation. Track 0 complete except
   two hardware-only measurements; Track 1 complete (Gate 1 passed);
-  Tracks 2.1–2.7 complete; Track 3.4 (categories/tags/payees) complete at
+  Tracks 2.1–2.7 complete; Track 3.3's edit half (void+repost) complete
+  at JVM level and PUSHED; Track 3.4 (categories/tags/payees) complete at
   repo/service level; 3.7 (search) complete at JVM level; 3.8 (dashboard)
   complete at JVM level; 3.9 (CSV export) complete at JVM + UI-wiring
-  level this session.
+  level — all now pushed.
 
 ## S-014 verified state (this session)
 

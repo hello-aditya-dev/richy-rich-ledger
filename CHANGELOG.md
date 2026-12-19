@@ -5,6 +5,86 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project's planning documentation tracks versions as
 `major.minor.patch` where `minor` marks a completed planning milestone.
 
+## [0.6.5] — 2026-12-19 (S-017: DELIVERY — app work committed & pushed; blockers resolved under owner instruction)
+
+### Delivered
+
+- **App repo pushed: `7b6f462 → 4be0f2d`** — three commits authored with
+  the D-003 owner identity (repo-local config): S-015 (b5a3067), S-016
+  audit fixes (4bd905f), S-016 void+repost (4be0f2d). Fast-forward; no
+  history rewritten. Committed tree byte-verified against the recovery
+  snapshots (167 files, 0 mismatches). Full local CI mirror green
+  before the push (306/306; ktlint 0; pinned detekt 0; lintDebug 0;
+  androidTest compiles; assembleDebug; no-network posture green).
+- **Disaster recovery proven in production:** the sandbox recycled and
+  wiped both repo trees between sessions; everything was rebuilt from
+  the S-016 recovery snapshots (checksum-verified) and the toolchain
+  re-provisioned, with no data loss.
+
+### Security
+
+- The chat-pasted token was used ONCE for the owner-instructed push via
+  a self-deleting askpass helper (never in argv, files, config, or
+  remote URL). **Owner action recorded: revoke it — chat exposure makes
+  it compromised regardless.**
+
+### Changed
+
+- `SESSION_LOG.md`: S-016 and S-017 entries (preservation, audit,
+  implementation, delivery details, honest limits).
+- `HANDOFF.md`: S-017 state ladder (pushed/CI/device columns) and the
+  S-018 next-task list.
+- `CURRENT_PRIORITIES.md`: delivery status; remaining owner actions
+  (token revocation, device gates).
+- `docs/context/IMPLEMENTATION_BACKLOG.md`: 3.3 marked with the S-016
+  void+repost addition (now pushed).
+
+## [0.6.4] — 2026-12-19 (S-016: preserve + verify + audit S-015; JSON tags fix; void+repost slice — all LOCAL ONLY)
+
+### Added
+
+- **Recovery system for unpushed work:** `richy-rich-s016-recovery-2026-12-19/`
+  — r1 (S-015) and r2 (post-audit) snapshots of both repos with
+  patches/untracked tars/manifests/SHA-256 checksums, byte-identical
+  reconstruction PROOF in disposable worktrees, README_RECOVERY.md and
+  the reconstructed S015_OWNER_REPORT.
+- **S-016 engineering (isolated worktree, unpushed at the time):** 3.3's
+  missing edit half — void + repost: `entryForRepost`/`RepostDraft`
+  (journal-truth prefill derivation), `EntrySheet(prefill)`,
+  `TxnDetailSheet(onVoidAndRepost)`, death-safe LedgerScreen hosting,
+  `RepostDraftTest` (6). Worktree battery 306/306, all static gates
+  green.
+
+### Fixed (audit findings in S-015's unreleased work)
+
+- CSV `tags` encoding: the S-015 U+001F join violated RFC-4180
+  `TEXTDATA` (raw control byte in a cell) — replaced with a JSON
+  array-of-strings (`tagsToJson`/`parseTags`), printable and
+  unambiguous for any tag value; contract + ADR-0005 + tests updated.
+- Security: two S-014-legacy restore exception messages embedded
+  payload-derived guid/account names — scrubbed to typed codes.
+
+## [0.6.3] — 2026-12-18 (S-015: S-014 fidelity fixes verified locally; authorship/push blockers recorded)
+
+### Added
+
+- **S-015 evidence (LOCAL ONLY — unpushed working tree):** CSV schema v3
+  (posting-grain categories — fixes multi-category split misstatement),
+  logical row counts in every export summary, ledger filtered-view CSV
+  export, fail-closed restore validation (ADR-0005), control-character
+  name safety at a single central seam. +24 tests (300/0 total), ktlint,
+  pinned detekt, lintDebug, no-network and docs-integrity all green
+  locally.
+
+### Changed
+
+- `PROJECT_STATE.md`, `HANDOFF.md`, `CURRENT_PRIORITIES.md`,
+  `SESSION_LOG.md`: S-015 status recorded; **D-003 authorship
+  discrepancy made visible** (the S-014 closeout wrongly claimed
+  compliance; S-014 commits are authored by the sandbox identity) and
+  the push blocker documented. No S-015 commits exist; both working
+  trees carry the verified work awaiting owner action.
+
 ## [0.6.2] — 2026-12-18 (Phase 1: S-014 backup/restore metadata parity + CSV contract)
 
 ### Added

@@ -1199,3 +1199,144 @@ green. Compose UI tests / device execution / VLM capture remain OPEN
   credential supplied with the S-014 directive — used once via a
   chmod-600 gitignored file, never in URLs/args/config/commits/logs;
   removed after push. It appeared in chat and MUST be rotated (owner).
+\n### S-015 — 2026-12-18 — S-014 fidelity fixes + fail-closed restore (LOCAL ONLY: authorship/push blockers)
+
+- **Recovery verified:** remotes == S-014 close exactly (app `7b6f462` CI
+  50379346922 all-jobs success; ledger `0e29775` docs-integrity
+  50379351748 success); trees clean; toolchain persisted from S-014.
+- **AUTHORSHIP BLOCKER (D-003, master prompt §10):** the environment's
+  git identity is still `Z User <z@container>`; D-003 requires the
+  owner's identity `hello-aditya-dev
+  <299453785+hello-aditya-dev@users.noreply.github.com>` via repo-local
+  config. Per §10.4 this session created NO commits and did NOT spoof
+  authorship or rewrite published history. The S-014 narrative's claim
+  that `Z User` commits matched remote history as D-003 compliance was
+  WRONG — S-014's commits do NOT satisfy D-003; recorded here so the
+  record is honest.
+- **PUSH BLOCKER (master prompt §9):** no authorised push channel exists
+  in this environment (no gh auth, no SSH agent, no stored credential);
+  reusing the S-014 chat-shared token is forbidden. All S-015 work is
+  verified locally and preserved UNPUSHED in the working tree; the owner
+  must configure an approved channel outside chat, then a future session
+  can commit/push (with the D-003 identity configured by the owner).
+- **Baseline re-run before changes:** 276 tests / 0 failures across all
+  five modules (matches S-014 exactly); ktlint + pinned detekt 1.23.8
+  clean. Hardware re-probe: still no device/USB/KVM/system-images/AVDs —
+  all connected/VLM gates OPEN; zero screenshots captured or reviewed.
+- **P0-A fixed (CSV split-category fidelity):** schema v3 — `category` is
+  now posting-grain (each row's own category; empty on counterpart
+  rows). The S-014 v2 form repeated ONE txn-grain category on every row
+  of a split, misstating multi-category splits; the defect was
+  reproduced first, then fixed in exporter + contract + tests together
+  (no silent schema change).
+- **P0-B fixed (logical row count):** `CsvExport.Result(csv,
+  dataRowCount)`; Settings and the new ledger export report the
+  exporter's exact record count — never physical newlines (RFC-4180
+  quoted fields may contain CR/LF; proven by a multiline-note test).
+- **P0-C delivered (filtered export UX):** `BookViewModel.exportVisibleCsv`
+  exports EXACTLY the visible filtered rows (no re-query/re-filter);
+  LedgerScreen gains an 'Export view as CSV' SAF flow with busy state,
+  exact rows/bytes completion and failure surfacing. The VM stays
+  Context-free (the composable supplies the SAF write).
+- **P1-D fixed (tag delimiter):** tag join separator is now U+001F UNIT
+  SEPARATOR, and a single central validation seam
+  (`requireTypeNameSafe`) rejects control characters in tag/category/
+  payee names on every create/rename/post path — commas, quotes,
+  semicolons and Unicode stay valid. ADR-0005 records the decision.
+- **P1-E fixed (fail-closed restore):** `validateRestoreMetadata` runs
+  FIRST inside the restore transaction, BEFORE the wipe; rejects
+  duplicate names, missing/self/cyclic parents, unresolvable merge
+  targets, tag/payee/link references outside the payload, journal link
+  GUIDs that do not resolve, non-allowlisted settings keys (a crafted
+  payload can no longer overwrite `app.*` state), and control
+  characters in carried names. The S-014 permissive fallbacks are
+  removed. Diagnostics are typed codes without names/values.
+- **Tests:** +24 (app 126→133, database 54→59, backup 26→38) —
+  `BackupValidationFailClosedTest` (12: every rejection leaves the live
+  book unchanged), `TypeNameSafetyTest` (5), `FilteredCsvExportTest`
+  (5: export==view, logical counts, empty set, failed write, dismiss),
+  +2 CSV cases (multi-category split under different posting orders;
+  hostile tag names round-trip). **Full suite: 300 tests / 0 failures.**
+- **Gates (local):** 300/300; ktlint clean (after a `-F` pass over the
+  session's scripted edits); pinned detekt 1.23.8 clean (the 10
+  post-edit findings were formatting artifacts the ktlint pass
+  resolved — no suppressions, no threshold changes); `lintDebug`
+  clean; no-network posture green (APK permissions == approved matrix,
+  merged manifests clean, no network API in source).
+- **Not done / honest limits:** no commits, no push, no CI runs for
+  S-015 within S-015 itself (both blocked above; delivered by S-017 —
+  see the S-017 entry); no device/connected/VLM evidence (hardware
+  absent); CSV import remains D-CSVIMPORT-1 (owner-pending); v2→v3 is a
+  documented behavioral change (the app reads no CSV; no consumer
+  migration exists).
+
+### S-016 — 2026-12-19 — preserve, verify, audit S-015; JSON tags fix; void+repost slice
+
+- **Sprint 0 preservation:** full git-state records for both repos;
+  recovery snapshots OUTSIDE the repos at
+  `richy-rich-s016-recovery-2026-12-19/` (staged/unstaged/tracked
+  patches, untracked tars, manifests, SHA-256 checksums, README,
+  reconstructed S015_OWNER_REPORT). Reconstruction TESTED in disposable
+  worktrees at the exact S-014 SHAs: byte-identical to the dirty trees.
+  Remotes re-verified equal to the baselines; secrets sweep clean.
+- **Sprint 1 reproduction:** the FULL S-015 gate battery re-run as-is —
+  300/300, ktlint 0, pinned detekt 1.23.8 exit 0 (jar SHA == CI pin),
+  lintDebug 0, androidTest compiles, no-network green, docs-integrity
+  green, accounting harness 46/0. The S-015 report reproduced exactly.
+- **§5.1 audit:** P0-A/B/C and P1-E verified correct in source. TWO
+  DEFECTS FOUND AND FIXED: (1) the S-015 U+001F tag join put a raw
+  control byte inside CSV cells — outside RFC-4180 TEXTDATA — replaced
+  with a JSON-array-of-strings encoding (tagsToJson/parseTags), fully
+  printable and unambiguous for ANY tag value; contract + ADR-0005 +
+  tests updated. (2) two S-014-legacy restore exception messages
+  embedded payload-derived guid/account names — scrubbed to typed
+  codes. Post-fix battery 300/300 all green; r2 snapshots taken.
+- **Sprint 2 selection (per §6.1 rule):** recurring (3.5) audited
+  complete at the confirm/pause/resume/rules level; refunds are
+  D-REFUND-1-blocked (not touched). Selected 3.3's missing edit half:
+  **void + repost**.
+- **Sprint 2 implementation (isolated worktree at 7b6f462 + the
+  S-015+audit changeset):** `BookService.entryForRepost(guid)` +
+  `RepostDraft` (journal-truth prefill; EntryDraft conventions:
+  primary = money place, secondary = category / transfer "To";
+  multi-debit splits return null), `BookViewModel.draftForRepost`,
+  `EntrySheet(prefill)`, `TxnDetailSheet(onVoidAndRepost)` with its own
+  confirm title (reason still required), LedgerScreen hosting with
+  process-death-safe saveable draft, `RepostDraftTest` (6). Worktree
+  battery 306/306, all gates green.
+- **Not done in S-016:** no commits/push (blockers), no
+  device/connected/VLM evidence; a sandbox shell outage interrupted the
+  final S-016 checksum regeneration (scripted for S-017).
+
+### S-017 — 2026-12-19 — owner-directed commit & push delivery
+
+- **Sandbox recycling survived:** between sessions the sandbox wiped
+  BOTH repos' entire contents (not just .git) and the S-016 worktree.
+  Phase 0 re-verified all five recovery snapshot sets against their
+  SHA-256 checksums, confirmed both remotes still at the S-014
+  baselines, and rebuilt everything from the snapshots. The toolchain
+  was also re-provisioned (portable JDK 21 from Adoptium; android-37.2
+  platform jar restored) before any gate ran.
+- **Commits (app):** three on main with the D-003 owner identity
+  (`hello-aditya-dev`, repo-local config only): b5a3067 (S-015),
+  4bd905f (S-016 audit), 4be0f2d (S-016 void+repost). The committed
+  final tree was byte-compared against the S-016 worktree
+  reconstruction: 167 files, 0 mismatches. One aborted empty commit
+  (a patch-application artifact) was reset before the real one.
+- **Full local CI mirror before push:** 306/306 (66/59/38/4/139 incl.
+  RepostDraftTest 6), ktlint 0, pinned detekt 0 (SHA == CI pin),
+  lintDebug 0, androidTest compiles, assembleDebug OK, APK permissions
+  == approved matrix, merged manifests clean, dependency graph clean of
+  network/telemetry, main-source no-network audit clean (a local-only
+  false positive from an over-broad grep was investigated and cleared
+  by reproducing CI's exact command).
+- **Push:** main advanced 7b6f462 → 4be0f2d (fast-forward, no history
+  rewritten). Token discipline: one-shot use via a self-deleting
+  GIT_ASKPASS helper — never in argv, files, config, or the remote URL.
+  **Owner instruction remains: revoke this chat-pasted token.**
+- **This ledger update:** planning r1 state + S-016 entries + this
+  S-017 entry, committed and pushed with the same identity; docs
+  integrity re-run before the push.
+- **Honest limits:** CI results for 4be0f2d recorded separately below
+  once complete; device/connected/VLM gates remain OPEN (no hardware);
+  CSV import remains D-CSVIMPORT-1; refunds remain D-REFUND-1.
